@@ -1,0 +1,301 @@
+"use client";
+
+import * as React from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUp, Bot, Download, Loader2, Sparkles, X } from "lucide-react";
+import { SUGGESTED_PROMPTS, offlineAnswer, RESUME_URL } from "@/lib/knowledge";
+import { useAudio } from "@/components/audio/audio-provider";
+
+type Msg = { id: string; role: "user" | "assistant"; content: string };
+
+const GREETING =
+  "Hi — I'm RiMo AI, Rishik's portfolio assistant. Ask me about his AI projects, internship, stack, or why he'd be a strong hire.";
+
+function uid() {
+  return Math.random().toString(36).slice(2);
+}
+
+export function AIAssistantWidget() {
+  const { play } = useAudio();
+  const [open, setOpen] = React.useState(false);
+  const [messages, setMessages] = React.useState<Msg[]>([
+    { id: "greeting", role: "assistant", content: GREETING },
+  ]);
+  const [input, setInput] = React.useState("");
+  const [streaming, setStreaming] = React.useState(false);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const inputRef = React.useRef<HTMLTextAreaElement>(null);
+
+  const scrollToBottom = React.useCallback(() => {
+    requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    });
+  }, []);
+
+  React.useEffect(() => {
+    if (open) scrollToBottom();
+  }, [messages, open, scrollToBottom]);
+
+  // Stream from the Claude route; gracefully fall back to the offline engine.
+  const ask = React.useCallback(
+    async (question: string) => {
+      const q = question.trim();
+      if (!q || streaming) return;
+
+      play("click");
+      const userMsg: Msg = { id: uid(), role: "user", content: q };
+      const assistantId = uid();
+      const history = [...messages, userMsg].filter((m) => m.id !== "greeting");
+
+      setMessages((prev) => [
+        ...prev,
+        userMsg,
+        { id: assistantId, role: "assistant", content: "" },
+      ]);
+      setInput("");
+      setStreaming(true);
+
+      const setAssistant = (updater: (prev: string) => string) =>
+        setMessages((prev) =>
+          prev.map((m) => (m.id === assistantId ? { ...m, content: updater(m.content) } : m)),
+        );
+
+      const typeOut = async (text: string) => {
+        // Smoothly reveal fallback text so it feels live too.
+        const words = text.split(" ");
+        for (let i = 0; i < words.length; i += 1) {
+          setAssistant((prev) => (prev ? prev + " " : "") + words[i]);
+          scrollToBottom();
+          await new Promise((r) => setTimeout(r, 18));
+        }
+      };
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            messages: history.map((m) => ({ role: m.role, content: m.content })),
+          }),
+        });
+
+        if (!res.ok || !res.body) {
+          await typeOut(offlineAnswer(q));
+          play("success");
+          return;
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let got = false;
+
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const events = buffer.split("\n\n");
+          buffer = events.pop() ?? "";
+          for (const evt of events) {
+            const line = evt.split("\n").find((l) => l.startsWith("data:"));
+            if (!line) continue;
+            const data = line.slice(5).trim();
+            if (data === "[DONE]") continue;
+            try {
+              const text = JSON.parse(data) as string;
+              got = true;
+              setAssistant((prev) => prev + text);
+              scrollToBottom();
+            } catch {
+              /* ignore */
+            }
+          }
+        }
+
+        if (!got) await typeOut(offlineAnswer(q));
+        play("success");
+      } catch {
+        await typeOut(offlineAnswer(q));
+      } finally {
+        setStreaming(false);
+        requestAnimationFrame(() => inputRef.current?.focus());
+      }
+    },
+    [messages, streaming, play, scrollToBottom],
+  );
+
+  const toggleOpen = () => {
+    setOpen((v) => {
+      play(v ? "close" : "open");
+      return !v;
+    });
+  };
+
+  return (
+    <div className="fixed bottom-5 right-5 z-40">
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            role="dialog"
+            aria-label="RiMo AI assistant"
+            className="mb-3 flex h-[min(34rem,calc(100vh-7rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-white/12 bg-black/65 shadow-glow-strong backdrop-blur-2xl"
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3">
+              <div className="flex items-center gap-2.5">
+                <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-200/30 bg-cyan-200/10">
+                  <Bot className="h-4 w-4 text-cyan-100" aria-hidden="true" />
+                  <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  </span>
+                </span>
+                <div>
+                  <p className="font-display text-sm font-semibold text-white">RiMo AI</p>
+                  <p className="text-[11px] text-cyan-100/60">Ask about Rishik</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="rounded-md p-2 text-white/50 transition hover:bg-white/10 hover:text-white"
+                onClick={toggleOpen}
+                aria-label="Close assistant"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Messages */}
+            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+              {messages.map((m) => (
+                <MessageBubble key={m.id} msg={m} streaming={streaming} />
+              ))}
+
+              {/* Suggested prompts (only before the first user turn) */}
+              {messages.length === 1 ? (
+                <div className="space-y-1.5 pt-1">
+                  {SUGGESTED_PROMPTS.slice(0, 5).map((p, i) => (
+                    <motion.button
+                      key={p}
+                      type="button"
+                      onClick={() => ask(p)}
+                      className="block w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-left text-[13px] text-white/72 transition hover:border-cyan-200/40 hover:bg-cyan-200/10 hover:text-white"
+                      initial={{ opacity: 0, x: 12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.15 + i * 0.06 }}
+                    >
+                      {p}
+                    </motion.button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+
+            {/* Resume quick action */}
+            <a
+              href={RESUME_URL}
+              download
+              onClick={() => play("click")}
+              className="mx-4 mb-2 flex items-center justify-center gap-2 rounded-lg border border-cyan-200/25 bg-cyan-200/8 px-3 py-2 text-[13px] font-semibold text-cyan-50 transition hover:bg-cyan-200/14"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              Download résumé
+            </a>
+
+            {/* Composer */}
+            <div className="border-t border-white/10 bg-white/[0.02] p-3">
+              <div className="flex items-end gap-2 rounded-xl border border-white/12 bg-black/40 px-3 py-2 focus-within:border-cyan-200/40">
+                <textarea
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      ask(input);
+                    }
+                  }}
+                  rows={1}
+                  placeholder="Ask anything about Rishik…"
+                  className="max-h-24 flex-1 resize-none bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none"
+                  aria-label="Message"
+                />
+                <button
+                  type="button"
+                  onClick={() => ask(input)}
+                  disabled={!input.trim() || streaming}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-200/30 bg-cyan-200/15 text-cyan-100 transition hover:bg-cyan-200/25 disabled:opacity-40"
+                  aria-label="Send message"
+                >
+                  {streaming ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      {/* Launcher */}
+      <motion.button
+        type="button"
+        onClick={toggleOpen}
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.94 }}
+        className="group flex items-center gap-2 rounded-full border border-cyan-200/30 bg-black/50 py-3 pl-3 pr-4 shadow-glow backdrop-blur-2xl transition hover:border-cyan-200/55 hover:bg-cyan-200/10"
+        aria-label="Open RiMo AI assistant"
+        aria-expanded={open}
+      >
+        <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-cyan-200/40 bg-cyan-200/15">
+          <Sparkles className="h-4 w-4 text-cyan-100" aria-hidden="true" />
+        </span>
+        <span className="font-display text-sm font-semibold text-white">Ask Rishik AI</span>
+      </motion.button>
+    </div>
+  );
+}
+
+function MessageBubble({ msg, streaming }: { msg: Msg; streaming: boolean }) {
+  const isUser = msg.role === "user";
+  const empty = msg.content.length === 0;
+
+  return (
+    <motion.div
+      className={`flex ${isUser ? "justify-end" : "justify-start"}`}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
+    >
+      <div
+        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
+          isUser
+            ? "border border-cyan-200/25 bg-cyan-200/12 text-white"
+            : "border border-white/10 bg-white/[0.05] text-white/82"
+        }`}
+      >
+        {empty && streaming ? (
+          <span className="flex items-center gap-1 py-0.5" aria-label="Thinking">
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className="h-1.5 w-1.5 rounded-full bg-cyan-200/70"
+                animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
+                transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
+              />
+            ))}
+          </span>
+        ) : (
+          <span className="whitespace-pre-wrap">{msg.content}</span>
+        )}
+      </div>
+    </motion.div>
+  );
+}

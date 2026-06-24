@@ -1,0 +1,165 @@
+"use client";
+
+import { skills } from "@/lib/data";
+import { Canvas, ThreeEvent, useFrame } from "@react-three/fiber";
+import { Html, OrbitControls, Sparkles } from "@react-three/drei";
+import * as React from "react";
+import * as THREE from "three";
+
+type Skill = (typeof skills)[number];
+
+function OrbitPath({ radius }: { radius: number }) {
+  return (
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <torusGeometry args={[radius, 0.004, 6, 160]} />
+      <meshBasicMaterial color="#45F3FF" transparent opacity={0.14} />
+    </mesh>
+  );
+}
+
+function SkillNode({
+  skill,
+  index,
+  total,
+  selected,
+  onSelect,
+}: {
+  skill: Skill;
+  index: number;
+  total: number;
+  selected: boolean;
+  onSelect: (skill: Skill) => void;
+}) {
+  const group = React.useRef<THREE.Group>(null);
+  const material = React.useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: skill.color,
+        emissive: skill.color,
+        emissiveIntensity: 0.46,
+        roughness: 0.26,
+        metalness: 0.35,
+        clearcoat: 1,
+      }),
+    [skill.color],
+  );
+
+  useFrame(({ clock, pointer }) => {
+    if (!group.current) return;
+    const t = clock.elapsedTime * (0.16 + index * 0.012);
+    const baseAngle = (index / total) * Math.PI * 2;
+    const radius = 1.32 + (index % 4) * 0.46;
+    group.current.position.x = Math.cos(baseAngle + t) * radius + pointer.x * 0.08;
+    group.current.position.z = Math.sin(baseAngle + t) * radius * 0.68;
+    group.current.position.y = Math.sin(t * 1.8 + index) * 0.46 + pointer.y * 0.06;
+    group.current.rotation.x += 0.008;
+    group.current.rotation.y += 0.012;
+    group.current.scale.setScalar(THREE.MathUtils.lerp(group.current.scale.x, selected ? 1.28 : 1, 0.06));
+  });
+
+  const stopAndSelect = (event: ThreeEvent<MouseEvent>) => {
+    event.stopPropagation();
+    onSelect(skill);
+  };
+
+  return (
+    <group ref={group} onClick={stopAndSelect} onPointerOver={(event) => event.stopPropagation()}>
+      <mesh material={material}>
+        <icosahedronGeometry args={[0.2 + skill.level / 900, 2]} />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[0.35, 32, 32]} />
+        <meshBasicMaterial color={skill.color} transparent opacity={selected ? 0.16 : 0.08} />
+      </mesh>
+      <Html center distanceFactor={7.4} zIndexRange={[20, 0]}>
+        <button
+          type="button"
+          className={`hidden rounded-md border px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition sm:block ${
+            selected
+              ? "border-cyan-200/70 bg-cyan-200/18 text-white shadow-glow"
+              : "border-white/14 bg-black/30 text-white/70 hover:border-cyan-200/50 hover:text-white"
+          }`}
+          onClick={() => onSelect(skill)}
+        >
+          {skill.name}
+        </button>
+      </Html>
+    </group>
+  );
+}
+
+function SkillGalaxy({
+  selectedSkill,
+  onSelect,
+}: {
+  selectedSkill: Skill;
+  onSelect: (skill: Skill) => void;
+}) {
+  const core = React.useRef<THREE.Group>(null);
+
+  useFrame(({ clock }) => {
+    if (!core.current) return;
+    core.current.rotation.y = clock.elapsedTime * 0.18;
+    core.current.rotation.x = Math.sin(clock.elapsedTime * 0.22) * 0.08;
+  });
+
+  return (
+    <>
+      <group ref={core}>
+        <mesh>
+          <sphereGeometry args={[0.4, 48, 48]} />
+          <meshPhysicalMaterial
+            color="#07111F"
+            emissive="#009DFF"
+            emissiveIntensity={1.1}
+            roughness={0.2}
+            metalness={0.4}
+            clearcoat={1}
+          />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[0.72, 48, 48]} />
+          <meshBasicMaterial color="#45F3FF" transparent opacity={0.09} />
+        </mesh>
+        {[1.32, 1.78, 2.24, 2.7].map((radius) => (
+          <OrbitPath key={radius} radius={radius} />
+        ))}
+      </group>
+      {skills.map((skill, index) => (
+        <SkillNode
+          key={skill.name}
+          skill={skill}
+          index={index}
+          total={skills.length}
+          selected={selectedSkill.name === skill.name}
+          onSelect={onSelect}
+        />
+      ))}
+      <Sparkles count={72} scale={[6, 4, 4]} size={2} speed={0.25} color="#45F3FF" opacity={0.42} />
+    </>
+  );
+}
+
+export function SkillsGalaxyScene({
+  selectedSkill,
+  onSelect,
+}: {
+  selectedSkill: Skill;
+  onSelect: (skill: Skill) => void;
+}) {
+  return (
+    <div className="h-[520px] w-full min-w-0 sm:h-[640px]" aria-label="Interactive floating skill galaxy">
+      <Canvas
+        camera={{ position: [0, 1.1, 6.45], fov: 46 }}
+        dpr={[1, 1.7]}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      >
+        <ambientLight intensity={0.34} />
+        <pointLight position={[2.6, 3, 3]} intensity={8} color="#45F3FF" />
+        <pointLight position={[-3, -1, 2]} intensity={4} color="#8B5CF6" />
+        <SkillGalaxy selectedSkill={selectedSkill} onSelect={onSelect} />
+        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.18} />
+      </Canvas>
+    </div>
+  );
+}

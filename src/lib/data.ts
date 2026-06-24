@@ -1,0 +1,342 @@
+import {
+  Bot,
+  BrainCircuit,
+  BriefcaseBusiness,
+  Code2,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
+
+export const navItems = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "GitHub", href: "#github" },
+  { label: "Journey", href: "#timeline" },
+  { label: "Hire", href: "#why-hire" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const heroSignals = [
+  "19 public GitHub repos",
+  "LLM evals + agents",
+  "YOLOv8 computer vision",
+  "Full stack systems",
+];
+
+export const skills = [
+  {
+    name: "Python",
+    category: "AI / Backend",
+    level: 94,
+    color: "#73F7B1",
+    summary: "FastAPI services, ML workflows, LLM evaluation, agent pipelines, and production automation.",
+  },
+  {
+    name: "TypeScript",
+    category: "Frontend",
+    level: 91,
+    color: "#77A7FF",
+    summary: "React interfaces, streaming state, typed product surfaces, and high-polish dashboard UX.",
+  },
+  {
+    name: "C++17",
+    category: "Systems",
+    level: 88,
+    color: "#45F3FF",
+    summary: "Compiler engineering with lexers, parsers, SSA, optimization passes, and x86-64 generation.",
+  },
+  {
+    name: "FastAPI",
+    category: "Backend",
+    level: 90,
+    color: "#4DE1B1",
+    summary: "Typed APIs for inference, SSE streams, async services, and AI orchestration backends.",
+  },
+  {
+    name: "AI Agents",
+    category: "Intelligence",
+    level: 93,
+    color: "#8B5CF6",
+    summary: "Multi-agent planning, debate, reviewer loops, confidence scoring, and human approval gates.",
+  },
+  {
+    name: "LLM Evals",
+    category: "Quality",
+    level: 92,
+    color: "#FFB86B",
+    summary: "Judge-model pipelines, adversarial red-teaming, RAG faithfulness, metrics, and regression gates.",
+  },
+  {
+    name: "Supabase",
+    category: "Platform",
+    level: 86,
+    color: "#73F7B1",
+    summary: "Auth-ready product storage, persisted AI reports, dashboards, and deployable app backends.",
+  },
+  {
+    name: "Infra",
+    category: "Delivery",
+    level: 87,
+    color: "#009DFF",
+    summary: "Docker, Redis, GitHub Actions, Prometheus, OpenTelemetry, CI/CD, and Vercel deployment.",
+  },
+];
+
+export const projects = [
+  {
+    title: "RiMo AI",
+    tagline: "Autonomous AI software engineering company",
+    description:
+      "A ten-agent engineering org that plans, builds, reviews, tests, secures, and ships software with memory, GitHub integration, approval gates, and an operations dashboard.",
+    stack: ["Python", "FastAPI", "Next.js", "Postgres", "Redis", "Docker"],
+    metric: "10 Agents",
+    color: "#45F3FF",
+    accent: "#8B5CF6",
+    repoUrl: "https://github.com/rishikmora/RiMo---An-autonomous-AI-software",
+  },
+  {
+    title: "MiniLang Compiler",
+    tagline: "Research-grade compiler in C++17",
+    description:
+      "A full compiler pipeline with lexer, recursive-descent parser, AST, SSA optimizations, graph-coloring register allocation, LLVM IR, bytecode VM, and x86-64 output.",
+    stack: ["C++17", "SSA", "x86-64", "LLVM IR", "CI/CD"],
+    metric: "Systems",
+    color: "#77A7FF",
+    accent: "#45F3FF",
+    repoUrl: "https://github.com/rishikmora/Compiler-for-mini-language",
+  },
+  {
+    title: "MARS Research",
+    tagline: "Six-agent research and debate system",
+    description:
+      "A real-time research assistant where planner, dual researchers, critic, skeptic, and synthesizer agents debate through SSE streams and surface confidence scores.",
+    stack: ["React", "TypeScript", "FastAPI", "Python", "SSE"],
+    metric: "6 Agents",
+    color: "#8B5CF6",
+    accent: "#45F3FF",
+    repoUrl: "https://github.com/rishikmora/multi-agent-research-assistant",
+  },
+  {
+    title: "LLM-EVAL",
+    tagline: "Evaluation and red-teaming framework",
+    description:
+      "An eval platform for adversarial prompts, LLM-as-judge scoring, eight quality metrics, MLflow tracking, Streamlit dashboards, tests, and regression alerts.",
+    stack: ["Python", "FastAPI", "Celery", "Redis", "FAISS", "MLflow"],
+    metric: "8 Metrics",
+    color: "#FFB86B",
+    accent: "#8B5CF6",
+    repoUrl: "https://github.com/rishikmora/LLM-EVAL",
+  },
+  {
+    title: "DevIQ Analyzer",
+    tagline: "GitHub developer intelligence platform",
+    description:
+      "A seven-agent platform that analyzes GitHub profiles across architecture, code quality, security, career readiness, resume bullets, and interview questions.",
+    stack: ["JavaScript", "Node.js", "Express", "Supabase", "Chart.js"],
+    metric: "7 Agents",
+    color: "#009DFF",
+    accent: "#73F7B1",
+    repoUrl: "https://github.com/rishikmora/Github-Analyzer",
+    liveUrl: "https://github-analyzer-orpin-three.vercel.app",
+  },
+  {
+    title: "VaccSafe",
+    tagline: "YOLOv8 veterinary image detection",
+    description:
+      "A Hexart internship build integrating annotated training data, YOLOv8 inference, full stack workflows, and a REST API returning image results in under two seconds.",
+    stack: ["YOLOv8", "Computer Vision", "REST API", "React", "FastAPI"],
+    metric: "500+ Images",
+    color: "#73F7B1",
+    accent: "#45F3FF",
+  },
+  {
+    title: "IPL Auction",
+    tagline: "Cricket auction strategy interface",
+    description:
+      "A deployed IPL auction experience from the public GitHub portfolio, built as a fast web interface for player comparison and franchise-style decision making.",
+    stack: ["HTML", "JavaScript", "Vercel", "Sports Analytics"],
+    metric: "Live Demo",
+    color: "#FFB86B",
+    accent: "#FF5F7E",
+    repoUrl: "https://github.com/rishikmora/IPL-AUCTION",
+    liveUrl: "https://ipl-auction-rho-ten.vercel.app",
+  },
+  {
+    title: "Distributed KV",
+    tagline: "Distributed systems engineering lab",
+    description:
+      "A Go-based distributed key-value store project showing systems thinking across storage primitives, reliability concerns, and backend architecture.",
+    stack: ["Go", "Distributed Systems", "Storage", "Concurrency"],
+    metric: "Go Systems",
+    color: "#45F3FF",
+    accent: "#FFB86B",
+    repoUrl: "https://github.com/rishikmora/Distributed-Key-Value-Store",
+  },
+];
+
+export const githubRepos = [
+  { name: "RiMo Autonomous AI Software", href: "https://github.com/rishikmora/RiMo---An-autonomous-AI-software", language: "Python", signal: "AI agents" },
+  { name: "RishFX Studio", href: "https://github.com/rishikmora/RishFX-Studio", language: "JavaScript", signal: "creative tooling" },
+  { name: "IPL Auction", href: "https://github.com/rishikmora/IPL-AUCTION", language: "HTML", signal: "live demo" },
+  { name: "AI Mock Interview", href: "https://github.com/rishikmora/AI-Mock-Interview", language: "HTML", signal: "career AI" },
+  { name: "MiniLang Compiler", href: "https://github.com/rishikmora/Compiler-for-mini-language", language: "C++", signal: "systems" },
+  { name: "GitHub Analyzer", href: "https://github.com/rishikmora/Github-Analyzer", language: "JavaScript", signal: "dev intelligence" },
+  { name: "LLM-EVAL", href: "https://github.com/rishikmora/LLM-EVAL", language: "Python", signal: "eval ops" },
+  { name: "Threat Intel Platform", href: "https://github.com/rishikmora/threat-intel-platform", language: "Python", signal: "security" },
+  { name: "MARS Research Assistant", href: "https://github.com/rishikmora/multi-agent-research-assistant", language: "Python", signal: "multi-agent" },
+  { name: "Skin Disease Predictor", href: "https://github.com/rishikmora/Skin_Disease_predictor", language: "Python", signal: "medical AI" },
+  { name: "Perovskite Bandgap Predictor", href: "https://github.com/rishikmora/Perovskite-Materials-Bandgap-Predictor", language: "Python", signal: "materials ML" },
+  { name: "Google Workshop CMRCET", href: "https://github.com/rishikmora/Google_Workshop_CMRCET", language: "TypeScript", signal: "workshop" },
+  { name: "AlgoLens", href: "https://github.com/rishikmora/AlgoLens", language: "HTML", signal: "algorithms" },
+  { name: "IPL Player Predictor", href: "https://github.com/rishikmora/IPL-player-to-player-predictor", language: "HTML", signal: "sports ML" },
+  { name: "Fulfillment System", href: "https://github.com/rishikmora/Fullfillment-system", language: "Python", signal: "backend ops" },
+  { name: "Aura Calculator", href: "https://github.com/rishikmora/Aura-Calculator", language: "HTML", signal: "interface" },
+  { name: "MeshWave", href: "https://github.com/rishikmora/MeshWave", language: "Dart", signal: "mobile" },
+  { name: "Profile README", href: "https://github.com/rishikmora/rishikmora", language: "Markdown", signal: "identity" },
+  { name: "Distributed Key-Value Store", href: "https://github.com/rishikmora/Distributed-Key-Value-Store", language: "Go", signal: "distributed systems" },
+];
+
+export const journey = [
+  {
+    stage: "Student",
+    title: "CMR College of Engineering and Technology",
+    description: "B.Tech in Computer Science and Engineering, CGPA 8.4/10.0, building toward a May 2027 graduation.",
+  },
+  {
+    stage: "Developer",
+    title: "Full stack and systems foundation",
+    description: "Built across React, Node, FastAPI, Python, C++17, SQL, and GitHub Actions while sharpening DSA, OOP, and system design.",
+  },
+  {
+    stage: "Intern",
+    title: "Hexart full stack developer and ML intern",
+    description: "Worked on VaccSafe, a YOLOv8 veterinary image classification system integrating ML, backend APIs, and frontend workflows.",
+  },
+  {
+    stage: "Delivery Owner",
+    title: "Computer vision delivery owner",
+    description: "Annotated 500+ training images, handled low-light and partial-record edge cases, and helped reduce model misclassification by about 18%.",
+  },
+  {
+    stage: "AI Builder",
+    title: "LLM systems and agent platforms",
+    description: "Shipped multi-agent research, developer intelligence, autonomous software engineering, and LLM evaluation projects.",
+  },
+  {
+    stage: "Future Founder",
+    title: "AI-native product ambition",
+    description: "Aiming to turn engineering taste, autonomous agents, and reliable eval loops into company-scale products.",
+  },
+];
+
+export const achievements = [
+  {
+    title: "Hexart Internship",
+    description: "Full Stack Developer and ML Intern, owning VaccSafe end-to-end from November 2025 onward.",
+    icon: BriefcaseBusiness,
+    color: "#45F3FF",
+  },
+  {
+    title: "CMR CSE",
+    description: "B.Tech CSE student with 8.4/10.0 CGPA and a systems-heavy project portfolio.",
+    icon: GraduationCap,
+    color: "#FFB86B",
+  },
+  {
+    title: "Multi-Agent Systems",
+    description: "Built six-agent research and seven-agent developer intelligence systems with live streaming UX.",
+    icon: Users,
+    color: "#73F7B1",
+  },
+  {
+    title: "LLM Evaluation",
+    description: "Created eval and red-teaming workflows across faithfulness, relevance, toxicity, bias, ASR, latency, tokens, and precision.",
+    icon: ShieldCheck,
+    color: "#8B5CF6",
+  },
+  {
+    title: "Compiler Engineering",
+    description: "Implemented a C++17 compiler pipeline with SSA, register allocation, LLVM IR, bytecode, and native code generation.",
+    icon: Code2,
+    color: "#77A7FF",
+  },
+  {
+    title: "GitHub Portfolio",
+    description: "Maintains 19 public repositories across AI agents, ML, systems, security, mobile, and full stack apps.",
+    icon: Github,
+    color: "#45F3FF",
+  },
+];
+
+export const dashboardMetrics = [
+  { label: "Public GitHub Repos", value: 19, suffix: "", tone: "#45F3FF" },
+  { label: "VaccSafe Training Images", value: 500, suffix: "+", tone: "#73F7B1" },
+  { label: "Model Error Reduction", value: 18, suffix: "%", tone: "#8B5CF6" },
+  { label: "DevIQ Real Users", value: 100, suffix: "+", tone: "#FFB86B" },
+];
+
+export const signalPanels = [
+  { label: "LLM Quality", value: "8 eval metrics", icon: BrainCircuit },
+  { label: "Backend", value: "Under 2s CV API", icon: Code2 },
+  { label: "Automation", value: "10 RiMo agents", icon: Bot },
+  { label: "Launch", value: "Vercel + Docker ready", icon: Sparkles },
+];
+
+export const pipelineSignals = [
+  "LLM evaluation",
+  "Multi-agent debate",
+  "YOLOv8 inference",
+  "Compiler optimization",
+];
+
+export const testimonials = [
+  {
+    name: "Engineering Signal",
+    role: "Systems + AI Portfolio",
+    quote:
+      "Rishik's work moves beyond tutorial projects: compilers, eval platforms, AI agents, and production-minded dashboards all point to real engineering range.",
+  },
+  {
+    name: "Builder Signal",
+    role: "Full Stack Execution",
+    quote:
+      "He pairs frontend polish with backend substance, using APIs, streaming interfaces, CI/CD, and data persistence as part of the core product story.",
+  },
+  {
+    name: "Ownership Signal",
+    role: "Hexart · VaccSafe",
+    quote:
+      "The strongest pattern is ownership: ambiguous ML work, edge-case data, API delivery, and product presentation brought into one coherent system.",
+  },
+];
+
+export const contactLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/rishikmora",
+    icon: Linkedin,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/rishikmora",
+    icon: Github,
+  },
+  {
+    label: "Email",
+    href: "mailto:2005rishik@gmail.com",
+    icon: Mail,
+  },
+];
+
+export const resumeHighlights = [
+  "B.Tech CSE at CMR College of Engineering and Technology",
+  "Hexart Full Stack Developer and ML Intern (VaccSafe owner)",
+  "VaccSafe YOLOv8 system with 500+ annotated images and under-2s API responses",
+  "MiniLang Compiler, MARS, LLM-EVAL, DevIQ, RiMo, and distributed systems projects",
+];
