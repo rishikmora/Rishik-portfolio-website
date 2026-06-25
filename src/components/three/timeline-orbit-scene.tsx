@@ -87,7 +87,7 @@ export function TimelineOrbitScene() {
     <div className="h-[360px] w-full min-w-0 sm:h-[460px]" aria-label="Scroll driven timeline orbit">
       <Canvas
         camera={{ position: [0, 1.4, 5.7], fov: 45 }}
-        dpr={[1, 1.6]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.36} />

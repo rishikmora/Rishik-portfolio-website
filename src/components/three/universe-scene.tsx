@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Sparkles, Stars } from "@react-three/drei";
 import * as React from "react";
 import * as THREE from "three";
+import { useDevice } from "@/hooks/use-device";
 
 function AuroraVeil() {
   const material = React.useMemo(
@@ -181,19 +182,19 @@ function ShootingStars() {
   );
 }
 
-function OrbitingSatellites() {
+function OrbitingSatellites({ count = 5 }: { count?: number }) {
   const group = React.useRef<THREE.Group>(null);
   const satellites = React.useMemo(
     () =>
-      Array.from({ length: 5 }, (_, i) => ({
+      Array.from({ length: count }, (_, i) => ({
         radius: 4.5 + i * 1.6,
         speed: 0.12 - i * 0.014,
-        tilt: (i / 5) * Math.PI,
+        tilt: (i / Math.max(count, 1)) * Math.PI,
         phase: i * 1.3,
         size: 0.04 + (i % 2) * 0.02,
         color: i % 2 === 0 ? "#45F3FF" : "#8B5CF6",
       })),
-    [],
+    [count],
   );
 
   useFrame(({ clock }) => {
@@ -287,15 +288,58 @@ function CameraRig() {
 }
 
 export function UniverseScene() {
+  const { tier, isMobile, reducedMotion } = useDevice();
+
+  // Scale scene complexity to the device so phones stay smooth and cool.
+  const settings = React.useMemo(() => {
+    switch (tier) {
+      case "low":
+        return {
+          particles: 500,
+          sparkles: 24,
+          stars: 320,
+          satellites: 3,
+          showAurora: false,
+          showPulses: false,
+          dpr: [1, 1.3] as [number, number],
+          fov: 62,
+        };
+      case "mid":
+        return {
+          particles: 950,
+          sparkles: 45,
+          stars: 550,
+          satellites: 4,
+          showAurora: true,
+          showPulses: true,
+          dpr: [1, 1.5] as [number, number],
+          fov: 58,
+        };
+      default:
+        return {
+          particles: 1800,
+          sparkles: 80,
+          stars: 900,
+          satellites: 5,
+          showAurora: true,
+          showPulses: true,
+          dpr: [1, 1.8] as [number, number],
+          fov: 55,
+        };
+    }
+  }, [tier]);
+
   return (
     <div className="pointer-events-none fixed inset-0 z-0">
       <Canvas
-        camera={{ position: [0, 0, 6.2], fov: 55 }}
-        dpr={[1, 1.6]}
+        camera={{ position: [0, 0, isMobile ? 7 : 6.2], fov: settings.fov }}
+        dpr={settings.dpr}
+        // On reduced-motion, render on demand so the scene is near-static and cheap.
+        frameloop={reducedMotion ? "demand" : "always"}
         gl={{
-          antialias: true,
+          antialias: tier !== "low",
           alpha: true,
-          powerPreference: "high-performance",
+          powerPreference: tier === "low" ? "low-power" : "high-performance",
         }}
       >
         <color attach="background" args={["#03050C"]} />
@@ -303,15 +347,30 @@ export function UniverseScene() {
         <ambientLight intensity={0.32} />
         <pointLight position={[3, 3, 4]} intensity={4} color="#45F3FF" />
         <pointLight position={[-4, -2, 3]} intensity={2.6} color="#8B5CF6" />
-        <AuroraVeil />
-        <ParticleField />
+        {settings.showAurora ? <AuroraVeil /> : null}
+        <ParticleField count={settings.particles} />
         <ConstellationWeb />
-        <ShootingStars />
-        <OrbitingSatellites />
-        <EnergyPulses />
-        <Sparkles count={80} scale={[12, 6, 8]} size={2.2} speed={0.22} color="#45F3FF" opacity={0.35} />
-        <Stars radius={48} depth={18} count={900} factor={2.2} saturation={0} fade speed={0.18} />
-        <CameraRig />
+        {!reducedMotion ? <ShootingStars /> : null}
+        <OrbitingSatellites count={settings.satellites} />
+        {settings.showPulses && !reducedMotion ? <EnergyPulses /> : null}
+        <Sparkles
+          count={settings.sparkles}
+          scale={[12, 6, 8]}
+          size={2.2}
+          speed={reducedMotion ? 0 : 0.22}
+          color="#45F3FF"
+          opacity={0.35}
+        />
+        <Stars
+          radius={48}
+          depth={18}
+          count={settings.stars}
+          factor={2.2}
+          saturation={0}
+          fade
+          speed={reducedMotion ? 0 : 0.18}
+        />
+        {!reducedMotion ? <CameraRig /> : null}
       </Canvas>
     </div>
   );

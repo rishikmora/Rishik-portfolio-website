@@ -124,7 +124,7 @@ export function AvatarHologram() {
     <div className="h-[440px] w-full min-w-0 sm:h-[520px]" aria-label="Interactive holographic avatar">
       <Canvas
         camera={{ position: [0, 0.2, 4.2], fov: 42 }}
-        dpr={[1, 1.7]}
+        dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.38} />

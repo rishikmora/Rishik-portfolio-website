@@ -32,7 +32,10 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
   background:
     radial-gradient(circle at 22% -10%, rgba(0, 157, 255, 0.18), transparent 32rem),
     radial-gradient(circle at 92% 8%, rgba(139, 92, 246, 0.16), transparent 30rem),
@@ -112,13 +115,34 @@ canvas {
     position: relative;
     z-index: 10;
     width: 100%;
-    padding: 6rem 0;
+    padding: 3.5rem 0;
+  }
+
+  @media (min-width: 480px) {
+    .section-shell {
+      padding: 5rem 0;
+    }
   }
 
   @media (min-width: 768px) {
     .section-shell {
       padding: 8rem 0;
     }
+  }
+
+  /* Fluid heading helpers — scale smoothly between phone and desktop. */
+  .fluid-display {
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    line-height: 1.05;
+  }
+
+  .fluid-heading {
+    font-size: clamp(1.5rem, 5vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  .fluid-sub {
+    font-size: clamp(0.95rem, 2.5vw, 1.125rem);
   }
 }
 

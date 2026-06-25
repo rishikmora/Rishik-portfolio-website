@@ -151,7 +151,7 @@ export function SkillsGalaxyScene({
     <div className="h-[520px] w-full min-w-0 sm:h-[640px]" aria-label="Interactive floating skill galaxy">
       <Canvas
         camera={{ position: [0, 1.1, 6.45], fov: 46 }}
-        dpr={[1, 1.7]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.34} />

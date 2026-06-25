@@ -133,13 +133,16 @@ export function AIAssistantWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
+    <div
+      className="fixed bottom-5 right-4 z-40 sm:right-5"
+      style={{ bottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
+    >
       <AnimatePresence>
         {open ? (
           <motion.div
             role="dialog"
             aria-label="RiMo AI assistant"
-            className="mb-3 flex h-[min(34rem,calc(100vh-7rem))] w-[min(23rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-white/12 bg-black/65 shadow-glow-strong backdrop-blur-2xl"
+            className="mb-3 flex h-[min(34rem,calc(100dvh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-white/12 bg-black/65 shadow-glow-strong backdrop-blur-2xl"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -179,7 +182,7 @@ export function AIAssistantWidget() {
               {/* Suggested prompts (only before the first user turn) */}
               {messages.length === 1 ? (
                 <div className="space-y-1.5 pt-1">
-                  {SUGGESTED_PROMPTS.slice(0, 5).map((p, i) => (
+                  {SUGGESTED_PROMPTS.slice(0, 6).map((p, i) => (
                     <motion.button
                       key={p}
                       type="button"
@@ -257,7 +260,9 @@ export function AIAssistantWidget() {
         <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-cyan-200/40 bg-cyan-200/15">
           <Sparkles className="h-4 w-4 text-cyan-100" aria-hidden="true" />
         </span>
-        <span className="font-display text-sm font-semibold text-white">Ask Rishik AI</span>
+        <span className="font-display text-sm font-semibold text-white">
+          Ask Rishik AI
+        </span>
       </motion.button>
     </div>
   );

@@ -11,7 +11,8 @@ export function AudioControl() {
 
   return (
     <div
-      className="fixed bottom-5 left-5 z-40 flex items-center gap-2"
+      className="fixed bottom-5 left-4 z-40 flex items-center gap-2 sm:left-5"
+      style={{ bottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
       onMouseEnter={() => setShowSlider(true)}
       onMouseLeave={() => setShowSlider(false)}
     >

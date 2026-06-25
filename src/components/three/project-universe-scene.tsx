@@ -183,7 +183,7 @@ export function ProjectUniverseScene({
     <div className="h-[540px] w-full min-w-0 sm:h-[680px]" aria-label="Interactive project universe">
       <Canvas
         camera={{ position: [0, 1.4, 7.2], fov: 43 }}
-        dpr={[1, 1.7]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.38} />

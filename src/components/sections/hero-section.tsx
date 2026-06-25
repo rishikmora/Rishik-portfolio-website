@@ -29,11 +29,11 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Badge variant="glow" className="mb-6">
+          <Badge variant="glow" className="mb-6 text-[11px] sm:text-xs">
             AI Engineer / Full Stack Developer / Builder
           </Badge>
           <h1
-            className="mx-auto max-w-6xl font-display text-[clamp(4rem,15vw,12rem)] font-bold leading-[0.82] tracking-normal text-white"
+            className="mx-auto max-w-6xl font-display text-[clamp(3rem,15vw,12rem)] font-bold leading-[0.82] tracking-normal text-white"
             aria-label="Rishik Mora"
           >
             {titleWords.map((word, index) => (
@@ -49,7 +49,7 @@ export function HeroSection() {
             ))}
           </h1>
           <motion.p
-            className="mx-auto mt-8 max-w-3xl text-balance text-lg leading-8 text-white/70 sm:text-xl"
+            className="mx-auto mt-8 max-w-3xl text-balance text-base leading-7 text-white/70 sm:text-xl sm:leading-8"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55, duration: 0.8 }}
@@ -60,21 +60,21 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          className="mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75, duration: 0.75 }}
         >
-          <Magnetic>
-            <Button asChild size="lg" variant="default" onClick={() => play("click")}>
+          <Magnetic className="w-full sm:w-auto">
+            <Button asChild size="lg" variant="default" className="w-full sm:w-auto" onClick={() => play("click")}>
               <a href="#projects" {...hoverSound}>
                 <Rocket className="h-5 w-5" aria-hidden="true" />
                 Explore Projects
               </a>
             </Button>
           </Magnetic>
-          <Magnetic>
-            <Button asChild size="lg" variant="secondary" onClick={() => play("click")}>
+          <Magnetic className="w-full sm:w-auto">
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto" onClick={() => play("click")}>
               <a href="#contact" {...hoverSound}>
                 <Mail className="h-5 w-5" aria-hidden="true" />
                 Open Contact Portal

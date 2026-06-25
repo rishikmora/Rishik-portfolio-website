@@ -17,7 +17,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mx-auto mb-10 max-w-3xl",
+        "mx-auto mb-8 max-w-3xl sm:mb-10",
         align === "center" ? "text-center" : "text-left",
         className,
       )}
@@ -25,10 +25,10 @@ export function SectionHeading({
       <Badge variant="glow" className="mb-4">
         {eyebrow}
       </Badge>
-      <h2 className="font-display text-3xl font-bold tracking-normal text-white sm:text-4xl md:text-5xl">
+      <h2 className="fluid-heading font-display font-bold tracking-normal text-white">
         {title}
       </h2>
-      <p className="mt-4 text-base leading-7 text-white/64 sm:text-lg">{description}</p>
+      <p className="fluid-sub mt-4 leading-7 text-white/64">{description}</p>
     </div>
   );
 }

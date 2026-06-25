@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Orbit, Radar } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
+import { LazyMount } from "@/components/effects/lazy-mount";
 import { skills } from "@/lib/data";
 
 const SkillsGalaxyScene = dynamic(
@@ -41,7 +42,11 @@ export function SkillsSection() {
               <Orbit className="h-4 w-4 text-cyan-200" aria-hidden="true" />
               Orbit Mode
             </div>
-            <SkillsGalaxyScene selectedSkill={selectedSkill} onSelect={setSelectedSkill} />
+            <LazyMount
+              fallback={<div className="h-[520px] w-full animate-pulse rounded-lg bg-white/[0.03] sm:h-[640px]" />}
+            >
+              <SkillsGalaxyScene selectedSkill={selectedSkill} onSelect={setSelectedSkill} />
+            </LazyMount>
           </motion.div>
 
           <motion.aside

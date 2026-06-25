@@ -59,13 +59,29 @@ at desktop widths):
 
 - **Ask Rishik AI** (bottom-right) — a streaming recruiter assistant. With an Anthropic key
   it answers live via Claude, grounded strictly in Rishik's real facts; without one it uses
-  a smart offline engine so it never looks broken. Typing animation, suggested prompts,
-  glassmorphism, full mobile support.
+  a **24-topic weighted-scoring offline engine** that answers a wide range of questions
+  (education, individual projects, each skill area, availability, goals, contact, greetings)
+  so it never looks broken. Typing animation, suggested prompts, glassmorphism, full mobile support.
 - **Ambient audio** (bottom-left) — opt-in Web Audio synthesis (no audio files). Subtle
   hover/click/transition sounds + an atmospheric drone, with a mute toggle and volume slider.
   Off by default to respect autoplay policies.
 - **Premium micro-interactions** — magnetic buttons, custom cursor, scroll progress, smooth
   Lenis scrolling, and reveal animations throughout.
+
+## Fully responsive & device-adaptive
+
+The experience is hardened for phones, tablets, and desktops:
+
+- A `useDevice` hook detects screen size, touch, and a performance tier (from CPU cores +
+  device memory + reduced-motion preference).
+- The background 3D universe **scales its complexity to the device** — particle counts,
+  orbiting satellites, render resolution (DPR), and post effects all step down on low-end
+  phones (1800 → 500 particles), and the scene switches to on-demand rendering when the user
+  prefers reduced motion. Battery- and FPS-friendly.
+- Fluid typography (`clamp()`-based headings), mobile-scaled section padding, dynamic
+  viewport height (`dvh`), and safe-area insets for notched phones (nav, chatbot, audio control).
+- Full-width hero CTAs on mobile for big tap targets; all embedded 3D scenes are DPR-capped;
+  the heaviest WebGL canvas is gated behind a `LazyMount` so scenes don't all initialize at once.
 
 ## Architecture notes
 
