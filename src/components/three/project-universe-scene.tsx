@@ -2,9 +2,11 @@
 
 import { projects } from "@/lib/data";
 import { Canvas, ThreeEvent, useFrame } from "@react-three/fiber";
-import { Html, OrbitControls, Sparkles } from "@react-three/drei";
+import { Html, OrbitControls, Sparkles, useVideoTexture } from "@react-three/drei";
 import * as React from "react";
 import * as THREE from "three";
+import * as easing from "maath/easing";
+import { useRenderQuality } from "@/hooks/use-render-quality";
 
 type Project = (typeof projects)[number];
 
@@ -66,7 +68,7 @@ function Planet({
   const planet = React.useRef<THREE.Mesh>(null);
   const texture = React.useMemo(() => createPlanetTexture(project.color, project.accent), [project.accent, project.color]);
 
-  useFrame(({ clock, pointer }) => {
+  useFrame(({ clock, pointer }, delta) => {
     if (!group.current || !planet.current) return;
     const orbit = clock.elapsedTime * (0.08 + index * 0.006);
     const base = (index / projects.length) * Math.PI * 2;
@@ -74,7 +76,7 @@ function Planet({
     group.current.position.x = Math.cos(base + orbit) * radius + pointer.x * 0.08;
     group.current.position.z = Math.sin(base + orbit) * radius * 0.62;
     group.current.position.y = Math.sin(orbit * 1.7 + index) * 0.45;
-    group.current.scale.setScalar(THREE.MathUtils.lerp(group.current.scale.x, selected ? 1.26 : 1, 0.05));
+    easing.damp3(group.current.scale, selected ? 1.26 : 1, 0.3, delta);
     planet.current.rotation.y += 0.01 + index * 0.001;
     planet.current.rotation.x = Math.sin(clock.elapsedTime * 0.2 + index) * 0.08;
   });
@@ -123,14 +125,70 @@ function Planet({
   );
 }
 
+const CORE_RINGS = [1.34, 1.9, 2.46, 3.02];
+
+function CoreOrb() {
+  return (
+    <>
+      <mesh>
+        <sphereGeometry args={[0.36, 48, 48]} />
+        <meshPhysicalMaterial
+          color="#0B1222"
+          emissive="#45F3FF"
+          emissiveIntensity={1.2}
+          roughness={0.18}
+          metalness={0.35}
+          clearcoat={1}
+        />
+      </mesh>
+      {CORE_RINGS.map((radius, index) => (
+        <mesh key={radius} rotation={[Math.PI / 2, 0, index * 0.25]}>
+          <torusGeometry args={[radius, 0.0035, 6, 180]} />
+          <meshBasicMaterial color={index % 2 ? "#8B5CF6" : "#45F3FF"} transparent opacity={0.12} />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
+// Bezeled screen at the scene center that plays a project's demo clip as a
+// video texture. Drop clips in public/videos/ and point a project's
+// `videoUrl` (src/lib/data.ts) at them to activate this for that project.
+function ProjectMonitor({ videoUrl }: { videoUrl: string }) {
+  const texture = useVideoTexture(videoUrl, { muted: true, loop: true, start: true, playsInline: true });
+
+  return (
+    <group>
+      <mesh position={[0, 0, -0.03]}>
+        <boxGeometry args={[1.02, 0.68, 0.06]} />
+        <meshStandardMaterial color="#0B1222" roughness={0.5} metalness={0.4} />
+      </mesh>
+      <mesh position={[0, 0, 0.01]}>
+        <planeGeometry args={[0.92, 0.58]} />
+        <meshBasicMaterial map={texture} toneMapped={false} />
+      </mesh>
+      {CORE_RINGS.map((radius, index) => (
+        <mesh key={radius} rotation={[Math.PI / 2, 0, index * 0.25]}>
+          <torusGeometry args={[radius, 0.0035, 6, 180]} />
+          <meshBasicMaterial color={index % 2 ? "#8B5CF6" : "#45F3FF"} transparent opacity={0.12} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function ProjectSystem({
   selectedIndex,
   onSelect,
+  quality,
 }: {
   selectedIndex: number;
   onSelect: (index: number) => void;
+  quality: ReturnType<typeof useRenderQuality>;
 }) {
   const core = React.useRef<THREE.Group>(null);
+  const selectedProject = projects[selectedIndex];
+  const showMonitor = Boolean(selectedProject.videoUrl) && quality.videoAllowed;
 
   useFrame(({ clock }) => {
     if (!core.current) return;
@@ -140,23 +198,13 @@ function ProjectSystem({
   return (
     <>
       <group ref={core}>
-        <mesh>
-          <sphereGeometry args={[0.36, 48, 48]} />
-          <meshPhysicalMaterial
-            color="#0B1222"
-            emissive="#45F3FF"
-            emissiveIntensity={1.2}
-            roughness={0.18}
-            metalness={0.35}
-            clearcoat={1}
-          />
-        </mesh>
-        {[1.34, 1.9, 2.46, 3.02].map((radius, index) => (
-          <mesh key={radius} rotation={[Math.PI / 2, 0, index * 0.25]}>
-            <torusGeometry args={[radius, 0.0035, 6, 180]} />
-            <meshBasicMaterial color={index % 2 ? "#8B5CF6" : "#45F3FF"} transparent opacity={0.12} />
-          </mesh>
-        ))}
+        {showMonitor ? (
+          <React.Suspense fallback={<CoreOrb />}>
+            <ProjectMonitor key={selectedProject.videoUrl} videoUrl={selectedProject.videoUrl!} />
+          </React.Suspense>
+        ) : (
+          <CoreOrb />
+        )}
       </group>
       {projects.map((project, index) => (
         <Planet
@@ -167,7 +215,16 @@ function ProjectSystem({
           onSelect={onSelect}
         />
       ))}
-      <Sparkles count={96} scale={[7, 4.5, 4.5]} size={2} speed={0.2} color="#45F3FF" opacity={0.38} />
+      {quality.effectsEnabled ? (
+        <Sparkles
+          count={Math.round(96 * quality.particleScale)}
+          scale={[7, 4.5, 4.5]}
+          size={2}
+          speed={0.2}
+          color="#45F3FF"
+          opacity={0.38}
+        />
+      ) : null}
     </>
   );
 }
@@ -179,18 +236,26 @@ export function ProjectUniverseScene({
   selectedIndex: number;
   onSelect: (index: number) => void;
 }) {
+  const quality = useRenderQuality();
+
   return (
     <div className="h-[540px] w-full min-w-0 sm:h-[680px]" aria-label="Interactive project universe">
       <Canvas
         camera={{ position: [0, 1.4, 7.2], fov: 43 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={quality.dpr}
+        frameloop={quality.frameloop}
+        gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.38} />
         <pointLight position={[3.4, 4, 4]} intensity={9} color="#45F3FF" />
         <pointLight position={[-4, -1, 3]} intensity={5} color="#8B5CF6" />
-        <ProjectSystem selectedIndex={selectedIndex} onSelect={onSelect} />
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.12} />
+        <ProjectSystem selectedIndex={selectedIndex} onSelect={onSelect} quality={quality} />
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          autoRotate={!quality.reducedMotion}
+          autoRotateSpeed={0.12}
+        />
       </Canvas>
     </div>
   );

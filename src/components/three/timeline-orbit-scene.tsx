@@ -5,8 +5,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Html, Sparkles } from "@react-three/drei";
 import * as React from "react";
 import * as THREE from "three";
+import * as easing from "maath/easing";
+import { useRenderQuality } from "@/hooks/use-render-quality";
 
-function TimelineBeacons() {
+function TimelineBeacons({ quality }: { quality: ReturnType<typeof useRenderQuality> }) {
   const group = React.useRef<THREE.Group>(null);
   const [scrollProgress, setScrollProgress] = React.useState(0);
 
@@ -27,11 +29,14 @@ function TimelineBeacons() {
     };
   }, []);
 
-  useFrame(({ camera, clock }) => {
+  useFrame(({ camera, clock }, delta) => {
     const active = scrollProgress * (journey.length - 1);
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, Math.sin(active * 0.8) * 1.2, 0.04);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, 1.4 + Math.cos(active * 0.6) * 0.38, 0.04);
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, 5.7 - scrollProgress * 1.4, 0.04);
+    easing.damp3(
+      camera.position,
+      [Math.sin(active * 0.8) * 1.2, 1.4 + Math.cos(active * 0.6) * 0.38, 5.7 - scrollProgress * 1.4],
+      0.4,
+      delta,
+    );
     camera.lookAt(0, 0, 0);
     if (!group.current) return;
     group.current.rotation.y = clock.elapsedTime * 0.08 + scrollProgress * 1.2;
@@ -77,23 +82,35 @@ function TimelineBeacons() {
         <torusGeometry args={[2.1, 0.006, 8, 180]} />
         <meshBasicMaterial color="#45F3FF" transparent opacity={0.14} />
       </mesh>
-      <Sparkles count={54} scale={[5, 3, 3]} size={1.8} speed={0.24} color="#45F3FF" opacity={0.34} />
+      {quality.effectsEnabled ? (
+        <Sparkles
+          count={Math.round(54 * quality.particleScale)}
+          scale={[5, 3, 3]}
+          size={1.8}
+          speed={0.24}
+          color="#45F3FF"
+          opacity={0.34}
+        />
+      ) : null}
     </group>
   );
 }
 
 export function TimelineOrbitScene() {
+  const quality = useRenderQuality();
+
   return (
     <div className="h-[360px] w-full min-w-0 sm:h-[460px]" aria-label="Scroll driven timeline orbit">
       <Canvas
         camera={{ position: [0, 1.4, 5.7], fov: 45 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={quality.dpr}
+        frameloop={quality.frameloop}
+        gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.36} />
         <pointLight position={[3, 3, 3]} intensity={7} color="#45F3FF" />
         <pointLight position={[-3, -1, 2]} intensity={4} color="#8B5CF6" />
-        <TimelineBeacons />
+        <TimelineBeacons quality={quality} />
       </Canvas>
     </div>
   );

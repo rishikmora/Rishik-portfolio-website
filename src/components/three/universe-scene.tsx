@@ -4,6 +4,8 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Sparkles, Stars } from "@react-three/drei";
 import * as React from "react";
 import * as THREE from "three";
+import * as easing from "maath/easing";
+import { inSphere } from "maath/random";
 import { useDevice } from "@/hooks/use-device";
 
 function AuroraVeil() {
@@ -65,7 +67,12 @@ function AuroraVeil() {
 function ParticleField({ count = 1800 }: { count?: number }) {
   const points = React.useRef<THREE.Points>(null);
   const [positions, colors] = React.useMemo(() => {
+    // Fill a unit-radius sphere via maath, then push each point out into the
+    // same 8–28 shell (squished on Y, offset in Z) the original hand-rolled
+    // trig produced.
     const positionArray = new Float32Array(count * 3);
+    inSphere(positionArray, { radius: 20 });
+
     const colorArray = new Float32Array(count * 3);
     const palette = [
       new THREE.Color("#45F3FF"),
@@ -76,13 +83,15 @@ function ParticleField({ count = 1800 }: { count?: number }) {
     ];
 
     for (let i = 0; i < count; i += 1) {
-      const radius = 8 + Math.random() * 20;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
       const idx = i * 3;
-      positionArray[idx] = radius * Math.sin(phi) * Math.cos(theta);
-      positionArray[idx + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.62;
-      positionArray[idx + 2] = radius * Math.cos(phi) - 8;
+      const x = positionArray[idx];
+      const y = positionArray[idx + 1];
+      const z = positionArray[idx + 2];
+      const length = Math.sqrt(x * x + y * y + z * z) || 1;
+      const push = (length + 8) / length;
+      positionArray[idx] = x * push;
+      positionArray[idx + 1] = y * push * 0.62;
+      positionArray[idx + 2] = z * push - 8;
 
       const color = palette[Math.floor(Math.random() * palette.length)];
       colorArray[idx] = color.r;
@@ -257,29 +266,29 @@ function CameraRig() {
   const lastScroll = React.useRef(0);
   const velocity = React.useRef(0);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, frameDelta) => {
     const doc = document.documentElement;
     const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
     const scrollY = window.scrollY;
     const progress = scrollY / maxScroll;
 
     // Track scroll velocity for a subtle cinematic camera roll ("banking").
-    const delta = scrollY - lastScroll.current;
+    const scrollDelta = scrollY - lastScroll.current;
     lastScroll.current = scrollY;
-    velocity.current = THREE.MathUtils.lerp(velocity.current, delta, 0.1);
+    easing.damp(velocity, "current", scrollDelta, 0.15, frameDelta);
 
     const targetX = pointer.x * 0.72;
     const targetY = pointer.y * 0.42 + Math.sin(clock.elapsedTime * 0.18) * 0.08;
     // Camera flies "inward" through space as you descend, then settles.
     const targetZ = 6.2 - progress * 3.4 + Math.sin(progress * Math.PI) * 0.6;
 
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.04);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.04);
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.025);
+    easing.damp(camera.position, "x", targetX, 0.35, frameDelta);
+    easing.damp(camera.position, "y", targetY, 0.35, frameDelta);
+    easing.damp(camera.position, "z", targetZ, 0.5, frameDelta);
 
     // Gentle roll proportional to scroll velocity — feels like a craft turning.
     const targetRoll = THREE.MathUtils.clamp(velocity.current * 0.0012, -0.05, 0.05);
-    camera.rotation.z = THREE.MathUtils.lerp(camera.rotation.z, targetRoll, 0.05);
+    easing.damp(camera.rotation, "z", targetRoll, 0.28, frameDelta);
 
     camera.lookAt(pointer.x * 0.28, pointer.y * 0.18, -3.2);
   });

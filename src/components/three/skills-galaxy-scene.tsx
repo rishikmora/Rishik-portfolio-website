@@ -5,6 +5,8 @@ import { Canvas, ThreeEvent, useFrame } from "@react-three/fiber";
 import { Html, OrbitControls, Sparkles } from "@react-three/drei";
 import * as React from "react";
 import * as THREE from "three";
+import * as easing from "maath/easing";
+import { useRenderQuality } from "@/hooks/use-render-quality";
 
 type Skill = (typeof skills)[number];
 
@@ -44,7 +46,7 @@ function SkillNode({
     [skill.color],
   );
 
-  useFrame(({ clock, pointer }) => {
+  useFrame(({ clock, pointer }, delta) => {
     if (!group.current) return;
     const t = clock.elapsedTime * (0.16 + index * 0.012);
     const baseAngle = (index / total) * Math.PI * 2;
@@ -54,7 +56,7 @@ function SkillNode({
     group.current.position.y = Math.sin(t * 1.8 + index) * 0.46 + pointer.y * 0.06;
     group.current.rotation.x += 0.008;
     group.current.rotation.y += 0.012;
-    group.current.scale.setScalar(THREE.MathUtils.lerp(group.current.scale.x, selected ? 1.28 : 1, 0.06));
+    easing.damp3(group.current.scale, selected ? 1.28 : 1, 0.25, delta);
   });
 
   const stopAndSelect = (event: ThreeEvent<MouseEvent>) => {
@@ -91,9 +93,11 @@ function SkillNode({
 function SkillGalaxy({
   selectedSkill,
   onSelect,
+  quality,
 }: {
   selectedSkill: Skill;
   onSelect: (skill: Skill) => void;
+  quality: ReturnType<typeof useRenderQuality>;
 }) {
   const core = React.useRef<THREE.Group>(null);
 
@@ -135,7 +139,16 @@ function SkillGalaxy({
           onSelect={onSelect}
         />
       ))}
-      <Sparkles count={72} scale={[6, 4, 4]} size={2} speed={0.25} color="#45F3FF" opacity={0.42} />
+      {quality.effectsEnabled ? (
+        <Sparkles
+          count={Math.round(72 * quality.particleScale)}
+          scale={[6, 4, 4]}
+          size={2}
+          speed={0.25}
+          color="#45F3FF"
+          opacity={0.42}
+        />
+      ) : null}
     </>
   );
 }
@@ -147,18 +160,26 @@ export function SkillsGalaxyScene({
   selectedSkill: Skill;
   onSelect: (skill: Skill) => void;
 }) {
+  const quality = useRenderQuality();
+
   return (
     <div className="h-[520px] w-full min-w-0 sm:h-[640px]" aria-label="Interactive floating skill galaxy">
       <Canvas
         camera={{ position: [0, 1.1, 6.45], fov: 46 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={quality.dpr}
+        frameloop={quality.frameloop}
+        gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.34} />
         <pointLight position={[2.6, 3, 3]} intensity={8} color="#45F3FF" />
         <pointLight position={[-3, -1, 2]} intensity={4} color="#8B5CF6" />
-        <SkillGalaxy selectedSkill={selectedSkill} onSelect={onSelect} />
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.18} />
+        <SkillGalaxy selectedSkill={selectedSkill} onSelect={onSelect} quality={quality} />
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          autoRotate={!quality.reducedMotion}
+          autoRotateSpeed={0.18}
+        />
       </Canvas>
     </div>
   );

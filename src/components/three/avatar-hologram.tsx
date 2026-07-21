@@ -4,17 +4,19 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Float, Sparkles } from "@react-three/drei";
 import * as React from "react";
 import * as THREE from "three";
+import * as easing from "maath/easing";
+import { useRenderQuality } from "@/hooks/use-render-quality";
 
 function AvatarModel() {
   const group = React.useRef<THREE.Group>(null);
   const chest = React.useRef<THREE.Mesh>(null);
   const { pointer } = useThree();
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     if (!group.current) return;
     const breath = Math.sin(clock.elapsedTime * 1.6) * 0.025;
-    group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, pointer.x * 0.38, 0.05);
-    group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, -pointer.y * 0.08, 0.05);
+    easing.damp(group.current.rotation, "y", pointer.x * 0.38, 0.28, delta);
+    easing.damp(group.current.rotation, "x", -pointer.y * 0.08, 0.28, delta);
     group.current.position.y = Math.sin(clock.elapsedTime * 0.9) * 0.045;
     if (chest.current) chest.current.scale.y = 1 + breath;
   });
@@ -120,20 +122,33 @@ function HologramRings() {
 }
 
 export function AvatarHologram() {
+  const quality = useRenderQuality();
+
   return (
     <div className="h-[440px] w-full min-w-0 sm:h-[520px]" aria-label="Interactive holographic avatar">
       <Canvas
         camera={{ position: [0, 0.2, 4.2], fov: 42 }}
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        dpr={quality.dpr}
+        frameloop={quality.frameloop}
+        gl={{ alpha: true, antialias: quality.antialias, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.38} />
         <spotLight position={[2.8, 4, 3]} angle={0.45} penumbra={0.6} intensity={7} color="#45F3FF" />
         <pointLight position={[-3, 0.5, 2]} intensity={3.2} color="#8B5CF6" />
         <AvatarModel />
         <HologramRings />
-        <Sparkles count={58} scale={[3, 3, 3]} size={2.1} speed={0.24} color="#45F3FF" />
-        <ContactShadows position={[0, -1.78, 0]} opacity={0.26} blur={2.8} scale={4.2} color="#45F3FF" />
+        {quality.effectsEnabled ? (
+          <>
+            <Sparkles
+              count={Math.round(58 * quality.particleScale)}
+              scale={[3, 3, 3]}
+              size={2.1}
+              speed={0.24}
+              color="#45F3FF"
+            />
+            <ContactShadows position={[0, -1.78, 0]} opacity={0.26} blur={2.8} scale={4.2} color="#45F3FF" />
+          </>
+        ) : null}
       </Canvas>
     </div>
   );

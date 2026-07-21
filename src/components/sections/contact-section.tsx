@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Magnetic } from "@/components/effects/magnetic";
+import { ContactForm } from "@/components/sections/contact-form";
 import { contactLinks } from "@/lib/data";
 
 export function ContactSection() {
@@ -74,35 +75,38 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="grid gap-3">
-              {contactLinks.map((link, index) => {
-                const Icon = link.icon;
-                return (
-                  <motion.a
-                    key={link.label}
-                    href={link.href}
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="group flex items-center justify-between rounded-lg border border-white/10 bg-black/22 p-4 transition hover:border-cyan-200/40 hover:bg-white/[0.07]"
-                    initial={{ opacity: 0, x: 24 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.08, duration: 0.62 }}
-                    whileHover={{ x: 4 }}
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-md border border-cyan-200/25 bg-cyan-200/10">
-                        <Icon className="h-5 w-5 text-cyan-100" aria-hidden="true" />
+            <div className="flex flex-col gap-6">
+              <ContactForm />
+              <div className="grid gap-3">
+                {contactLinks.map((link, index) => {
+                  const Icon = link.icon;
+                  return (
+                    <motion.a
+                      key={link.label}
+                      href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                      className="group flex items-center justify-between rounded-lg border border-white/10 bg-black/22 p-4 transition hover:border-cyan-200/40 hover:bg-white/[0.07]"
+                      initial={{ opacity: 0, x: 24 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.08, duration: 0.62 }}
+                      whileHover={{ x: 4 }}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-md border border-cyan-200/25 bg-cyan-200/10">
+                          <Icon className="h-5 w-5 text-cyan-100" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="block font-display text-lg font-semibold text-white">{link.label}</span>
+                          <span className="mt-1 block text-sm text-white/46">Launch channel</span>
+                        </span>
                       </span>
-                      <span>
-                        <span className="block font-display text-lg font-semibold text-white">{link.label}</span>
-                        <span className="mt-1 block text-sm text-white/46">Launch channel</span>
-                      </span>
-                    </span>
-                    <Sparkles className="h-5 w-5 text-white/32 transition group-hover:text-cyan-100" aria-hidden="true" />
-                  </motion.a>
-                );
-              })}
+                      <Sparkles className="h-5 w-5 text-white/32 transition group-hover:text-cyan-100" aria-hidden="true" />
+                    </motion.a>
+                  );
+                })}
+              </div>
             </div>
           </div>
           {copied ? (

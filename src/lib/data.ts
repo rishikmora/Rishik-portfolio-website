@@ -88,7 +88,22 @@ export const skills = [
   },
 ];
 
-export const projects = [
+type Project = {
+  title: string;
+  tagline: string;
+  description: string;
+  stack: string[];
+  metric: string;
+  color: string;
+  accent: string;
+  repoUrl?: string;
+  liveUrl?: string;
+  // Optional demo clip for the 3D project monitor (project-universe-scene.tsx).
+  // Drop the file in public/videos/ and point this at it, e.g. "/videos/rimo-ai.mp4".
+  videoUrl?: string;
+};
+
+export const projects: Project[] = [
   {
     title: "RiMo AI",
     tagline: "Autonomous AI software engineering company",
