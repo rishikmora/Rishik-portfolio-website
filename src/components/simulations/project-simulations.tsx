@@ -49,24 +49,24 @@ function VaccSafeSim() {
 
   return (
     <div className="grid gap-5 md:grid-cols-[1.1fr_0.9fr]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1322] to-[#060912]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-gradient-to-br from-card to-muted">
         {/* synthetic specimen */}
         <div className="absolute inset-0 grid-mask opacity-20" aria-hidden="true" />
-        <div className="absolute left-[22%] top-[26%] h-[38%] w-[28%] rounded-lg bg-gradient-to-b from-cyan-300/30 to-cyan-300/5 blur-[1px]" />
-        <div className="absolute left-[62%] top-[48%] h-[26%] w-[20%] rounded-md bg-gradient-to-b from-violet-400/30 to-violet-400/5 blur-[1px]" />
-        <div className="absolute left-[32%] top-[66%] h-[18%] w-[16%] rounded-full bg-gradient-to-b from-emerald-300/30 to-emerald-300/5 blur-[1px]" />
+        <div className="absolute left-[22%] top-[26%] h-[38%] w-[28%] rounded-lg bg-gradient-to-b from-primary/30 to-primary/5 blur-[1px]" />
+        <div className="absolute left-[62%] top-[48%] h-[26%] w-[20%] rounded-md bg-gradient-to-b from-portal-sand/40 to-portal-sand/5 blur-[1px]" />
+        <div className="absolute left-[32%] top-[66%] h-[18%] w-[16%] rounded-full bg-gradient-to-b from-emerald-500/30 to-emerald-500/5 blur-[1px]" />
 
         {/* scan line */}
         <AnimatePresence>
           {phase === "scanning" ? (
             <motion.div
-              className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-cyan-300/30 to-transparent"
+              className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-primary/30 to-transparent"
               initial={{ top: "-20%" }}
               animate={{ top: "110%" }}
               exit={{ opacity: 0 }}
               transition={{ duration: 2, ease: "linear" }}
             >
-              <div className="absolute bottom-0 h-px w-full bg-cyan-300 shadow-[0_0_12px_2px_rgba(69,243,255,0.8)]" />
+              <div className="absolute bottom-0 h-px w-full bg-primary shadow-[0_0_12px_2px_rgba(201,100,66,0.5)]" />
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -77,13 +77,13 @@ function VaccSafeSim() {
             ? boxes.map((b, i) => (
                 <motion.div
                   key={b.label}
-                  className="absolute rounded border-2 border-cyan-300"
+                  className="absolute rounded border-2 border-primary"
                   style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }}
                   initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: i * 0.12 }}
                 >
-                  <span className="absolute -top-5 left-0 whitespace-nowrap rounded bg-cyan-300 px-1.5 py-0.5 text-[10px] font-bold text-black">
+                  <span className="absolute -top-5 left-0 whitespace-nowrap rounded bg-primary px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground">
                     {b.label} {Math.round(b.conf * 100)}%
                   </span>
                 </motion.div>
@@ -93,7 +93,7 @@ function VaccSafeSim() {
 
         {phase === "idle" ? (
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="rounded-full border border-white/15 bg-black/40 px-3 py-1 text-xs text-white/55 backdrop-blur">
+            <span className="rounded-full border border-border bg-card/80 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
               Sample specimen loaded
             </span>
           </div>
@@ -102,8 +102,8 @@ function VaccSafeSim() {
 
       <div className="flex flex-col justify-center">
         <Badge variant="glow">YOLOv8 · &lt;2s inference</Badge>
-        <h4 className="mt-4 font-display text-xl font-semibold text-white">Object detection demo</h4>
-        <p className="mt-2 text-sm leading-6 text-white/60">
+        <h4 className="mt-4 font-display text-xl font-semibold text-foreground">Object detection demo</h4>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
           A simulation of the VaccSafe pipeline: run inference on a sample specimen and watch the model localize and classify regions with confidence scores.
         </p>
 
@@ -111,12 +111,12 @@ function VaccSafeSim() {
           {phase === "done" ? (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-1.5">
               {boxes.map((b) => (
-                <div key={b.label} className="flex items-center justify-between rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm">
-                  <span className="flex items-center gap-2 text-white/75">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                <div key={b.label} className="flex items-center justify-between rounded-md border border-border bg-card px-3 py-1.5 text-sm">
+                  <span className="flex items-center gap-2 text-foreground/75">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                     {b.label}
                   </span>
-                  <span className="font-mono text-cyan-200">{Math.round(b.conf * 100)}%</span>
+                  <span className="font-mono text-portal-terracotta-dark">{Math.round(b.conf * 100)}%</span>
                 </div>
               ))}
             </motion.div>
@@ -127,7 +127,7 @@ function VaccSafeSim() {
           type="button"
           onClick={phase === "done" ? () => setPhase("idle") : run}
           disabled={phase === "scanning"}
-          className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-cyan-200/30 bg-cyan-200/12 px-4 py-2.5 text-sm font-semibold text-cyan-50 transition hover:bg-cyan-200/20 disabled:opacity-50"
+          className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-primary/30 bg-primary/12 px-4 py-2.5 text-sm font-semibold text-portal-terracotta-dark transition hover:bg-primary/20 disabled:opacity-50"
         >
           {phase === "scanning" ? (
             <>
@@ -181,15 +181,15 @@ function IplSim() {
     <div className="grid gap-5 md:grid-cols-2">
       <div className="flex flex-col justify-center">
         <Badge variant="glow">34 engineered features</Badge>
-        <h4 className="mt-4 font-display text-xl font-semibold text-white">Match win predictor</h4>
-        <p className="mt-2 text-sm leading-6 text-white/60">
+        <h4 className="mt-4 font-display text-xl font-semibold text-foreground">Match win predictor</h4>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Select two franchises and run a simulated win-probability model — echoing the gradient-boosting + quantile regression approach from Rishik&apos;s IPL projects.
         </p>
 
         <div className="mt-5 grid grid-cols-2 gap-3">
           {([["Team A", teamA, setTeamA], ["Team B", teamB, setTeamB]] as const).map(([label, val, setter]) => (
             <div key={label}>
-              <p className="mb-1.5 text-xs uppercase tracking-wider text-white/45">{label}</p>
+              <p className="mb-1.5 text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
               <div className="grid grid-cols-4 gap-1.5">
                 {TEAMS.map((t) => (
                   <button
@@ -203,8 +203,8 @@ function IplSim() {
                     }}
                     className={`rounded-md border px-1 py-1.5 text-xs font-bold transition ${
                       val === t
-                        ? "border-cyan-200/60 bg-cyan-200/15 text-white"
-                        : "border-white/10 bg-white/[0.03] text-white/55 hover:border-white/25"
+                        ? "border-primary/60 bg-primary/15 text-foreground"
+                        : "border-border bg-card text-muted-foreground hover:border-primary/25"
                     }`}
                   >
                     {t}
@@ -219,7 +219,7 @@ function IplSim() {
           type="button"
           onClick={predict}
           disabled={teamA === teamB || computing}
-          className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-cyan-200/30 bg-cyan-200/12 px-4 py-2.5 text-sm font-semibold text-cyan-50 transition hover:bg-cyan-200/20 disabled:opacity-50"
+          className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-primary/30 bg-primary/12 px-4 py-2.5 text-sm font-semibold text-portal-terracotta-dark transition hover:bg-primary/20 disabled:opacity-50"
         >
           {computing ? (
             <>
@@ -231,10 +231,10 @@ function IplSim() {
             </>
           )}
         </button>
-        {teamA === teamB ? <p className="mt-2 text-xs text-amber-300/80">Pick two different teams.</p> : null}
+        {teamA === teamB ? <p className="mt-2 text-xs text-amber-700">Pick two different teams.</p> : null}
       </div>
 
-      <div className="flex items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1322] to-[#060912] p-6">
+      <div className="flex items-center justify-center rounded-xl border border-border bg-gradient-to-br from-card to-muted p-6">
         <AnimatePresence mode="wait">
           {result ? (
             <motion.div
@@ -245,41 +245,41 @@ function IplSim() {
               exit={{ opacity: 0 }}
             >
               <div className="mb-4 flex items-center justify-between text-sm font-bold">
-                <span className={result.a >= result.b ? "text-cyan-200" : "text-white/55"}>{teamA}</span>
-                <span className={result.b > result.a ? "text-violet-300" : "text-white/55"}>{teamB}</span>
+                <span className={result.a >= result.b ? "text-portal-terracotta-dark" : "text-muted-foreground"}>{teamA}</span>
+                <span className={result.b > result.a ? "text-[#8A7B52]" : "text-muted-foreground"}>{teamB}</span>
               </div>
-              <div className="flex h-4 overflow-hidden rounded-full bg-white/8">
+              <div className="flex h-4 overflow-hidden rounded-full bg-border">
                 <motion.div
-                  className="bg-gradient-to-r from-cyan-300 to-cyan-400"
+                  className="bg-gradient-to-r from-primary to-portal-terracotta-dark"
                   initial={{ width: 0 }}
                   animate={{ width: `${result.a}%` }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 />
                 <motion.div
-                  className="bg-gradient-to-r from-violet-400 to-violet-500"
+                  className="bg-gradient-to-r from-portal-sand to-[#8A7B52]"
                   initial={{ width: 0 }}
                   animate={{ width: `${result.b}%` }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
-              <div className="mt-2 flex items-center justify-between text-xs text-white/55">
+              <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
                 <span>{result.a}% win prob</span>
                 <span>{result.b}% win prob</span>
               </div>
-              <p className="mt-5 text-center font-display text-lg font-bold text-white">
+              <p className="mt-5 text-center font-display text-lg font-bold text-foreground">
                 {result.a >= result.b ? teamA : teamB} favored
               </p>
             </motion.div>
           ) : (
             <motion.div
               key="placeholder"
-              className="text-center text-sm text-white/40"
+              className="text-center text-sm text-muted-foreground/70"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
               {computing ? (
-                <Loader2 className="mx-auto h-8 w-8 animate-spin text-cyan-200/70" aria-hidden="true" />
+                <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary/70" aria-hidden="true" />
               ) : (
                 <span>Prediction output appears here</span>
               )}
@@ -327,19 +327,19 @@ function DevIqSim() {
     <div className="grid gap-5 md:grid-cols-2">
       <div className="flex flex-col justify-center">
         <Badge variant="glow">7-agent analysis</Badge>
-        <h4 className="mt-4 font-display text-xl font-semibold text-white">Profile intelligence scan</h4>
-        <p className="mt-2 text-sm leading-6 text-white/60">
+        <h4 className="mt-4 font-display text-xl font-semibold text-foreground">Profile intelligence scan</h4>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
           DevIQ runs a sample GitHub profile through specialized agents that grade architecture, code quality, security, and career readiness in real time.
         </p>
-        <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-white/60">
-          <Github className="h-4 w-4 text-cyan-200" aria-hidden="true" />
+        <div className="mt-4 flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
+          <Github className="h-4 w-4 text-primary" aria-hidden="true" />
           <span className="font-mono">github.com/rishikmora</span>
         </div>
         <button
           type="button"
           onClick={run}
           disabled={running}
-          className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-cyan-200/30 bg-cyan-200/12 px-4 py-2.5 text-sm font-semibold text-cyan-50 transition hover:bg-cyan-200/20 disabled:opacity-50"
+          className="mt-5 inline-flex w-fit items-center gap-2 rounded-lg border border-primary/30 bg-primary/12 px-4 py-2.5 text-sm font-semibold text-portal-terracotta-dark transition hover:bg-primary/20 disabled:opacity-50"
         >
           {running ? (
             <>
@@ -353,26 +353,26 @@ function DevIqSim() {
         </button>
       </div>
 
-      <div className="space-y-2.5 rounded-xl border border-white/10 bg-gradient-to-br from-[#0a1322] to-[#060912] p-5">
+      <div className="space-y-2.5 rounded-xl border border-border bg-gradient-to-br from-card to-muted p-5">
         {AGENTS.map((agent, i) => (
           <motion.div
             key={agent.name}
-            className="rounded-lg border border-white/10 bg-white/[0.04] p-3"
+            className="rounded-lg border border-border bg-card p-3"
             initial={{ opacity: 0.25 }}
             animate={{ opacity: i < revealed ? 1 : 0.25 }}
             transition={{ duration: 0.3 }}
           >
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-sm font-semibold text-white/80">
+              <span className="flex items-center gap-2 text-sm font-semibold text-foreground/80">
                 {i < revealed ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 ) : (
-                  <span className="h-4 w-4 rounded-full border border-white/20" />
+                  <span className="h-4 w-4 rounded-full border border-border" />
                 )}
                 {agent.name}
               </span>
               {i < revealed ? (
-                <span className="font-mono text-sm text-cyan-200">{agent.score}</span>
+                <span className="font-mono text-sm text-portal-terracotta-dark">{agent.score}</span>
               ) : null}
             </div>
             <AnimatePresence>
@@ -380,7 +380,7 @@ function DevIqSim() {
                 <motion.p
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
-                  className="mt-1.5 pl-6 text-xs text-white/50"
+                  className="mt-1.5 pl-6 text-xs text-muted-foreground"
                 >
                   {agent.verdict}
                 </motion.p>
@@ -392,7 +392,7 @@ function DevIqSim() {
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-1 rounded-lg border border-cyan-200/25 bg-cyan-200/10 px-3 py-2 text-center text-sm font-bold text-cyan-50"
+            className="mt-1 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-center text-sm font-bold text-portal-terracotta-dark"
           >
             Overall: 89/100 · Strong hire signal
           </motion.div>
@@ -408,11 +408,11 @@ export function ProjectSimulations() {
   const { play } = useAudio();
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-xl sm:p-7">
+    <div className="rounded-2xl border border-border bg-card p-5 backdrop-blur-xl sm:p-7">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Badge variant="glow">Interactive Demos</Badge>
-          <h3 className="mt-3 font-display text-2xl font-semibold text-white">
+          <h3 className="mt-3 font-display text-2xl font-semibold text-foreground">
             Don&apos;t just read the projects — run them.
           </h3>
         </div>
@@ -433,8 +433,8 @@ export function ProjectSimulations() {
               }}
               className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
                 isActive
-                  ? "border-cyan-200/50 bg-cyan-200/12 text-white"
-                  : "border-white/10 bg-white/[0.03] text-white/55 hover:border-white/25 hover:text-white"
+                  ? "border-primary/50 bg-primary/12 text-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/25 hover:text-foreground"
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />

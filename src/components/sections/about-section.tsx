@@ -7,11 +7,11 @@ import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { resumeHighlights } from "@/lib/data";
 
-const AvatarHologram = dynamic(
-  () => import("@/components/three/avatar-hologram").then((mod) => mod.AvatarHologram),
+const PortraitParallax = dynamic(
+  () => import("@/components/three/portrait-parallax").then((mod) => mod.PortraitParallax),
   {
     ssr: false,
-    loading: () => <div className="h-[440px] w-full animate-pulse rounded-lg border border-white/10 bg-white/[0.04]" />,
+    loading: () => <div className="h-[440px] w-full animate-pulse rounded-lg border border-border bg-card" />,
   },
 );
 
@@ -35,8 +35,8 @@ export function AboutSection() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="absolute inset-x-10 bottom-10 h-28 rounded-full bg-cyan-300/20 blur-3xl" aria-hidden="true" />
-            <AvatarHologram />
+            <div className="absolute inset-x-10 bottom-10 h-28 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
+            <PortraitParallax className="h-[440px] w-full min-w-0 sm:h-[520px]" />
           </motion.div>
 
           <div>
@@ -61,22 +61,22 @@ export function AboutSection() {
                 return (
                   <motion.div
                     key={trait.label}
-                    className="hologram-border rounded-lg bg-white/[0.055] p-4 backdrop-blur-xl"
+                    className="hologram-border rounded-lg bg-card p-4 backdrop-blur-xl"
                     variants={{
                       hidden: { opacity: 0, y: 20 },
                       show: { opacity: 1, y: 0 },
                     }}
                   >
-                    <Icon className="mb-4 h-5 w-5 text-cyan-200" aria-hidden="true" />
-                    <p className="font-display text-lg font-semibold text-white">{trait.label}</p>
+                    <Icon className="mb-4 h-5 w-5 text-primary" aria-hidden="true" />
+                    <p className="font-display text-lg font-semibold text-foreground">{trait.label}</p>
                   </motion.div>
                 );
               })}
             </motion.div>
-            <div className="mt-6 space-y-2 rounded-lg border border-white/10 bg-white/[0.045] p-4 backdrop-blur-xl">
+            <div className="mt-6 space-y-2 rounded-lg border border-border bg-card p-4 backdrop-blur-xl">
               {resumeHighlights.map((highlight) => (
-                <div key={highlight} className="flex gap-3 text-sm leading-6 text-white/66">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-200 shadow-glow" aria-hidden="true" />
+                <div key={highlight} className="flex gap-3 text-sm leading-6 text-muted-foreground">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-glow" aria-hidden="true" />
                   <span>{highlight}</span>
                 </div>
               ))}

@@ -37,14 +37,14 @@ function AuroraVeil() {
             float waveB = sin((uv.y * 9.0) - uTime * 0.42 + uPointer.y * 1.8) * 0.5 + 0.5;
             float ribbon = smoothstep(0.82, 0.2, abs(uv.y - 0.5 - (waveA - 0.5) * 0.22));
             float pulse = smoothstep(0.95, 0.12, distance(uv, vec2(0.5 + uPointer.x * 0.08, 0.5 + uPointer.y * 0.08)));
-            vec3 cyan = vec3(0.27, 0.95, 1.0);
-            vec3 blue = vec3(0.0, 0.43, 1.0);
-            vec3 violet = vec3(0.55, 0.36, 0.96);
-            vec3 amber = vec3(1.0, 0.72, 0.42);
-            vec3 color = mix(blue, cyan, waveA);
-            color = mix(color, violet, waveB * 0.58);
-            color = mix(color, amber, smoothstep(0.76, 1.0, uv.x) * 0.22);
-            float alpha = (ribbon * 0.16 + pulse * 0.045) * smoothstep(0.0, 0.25, uv.y) * smoothstep(1.0, 0.58, uv.y);
+            vec3 terracotta = vec3(0.79, 0.39, 0.26);
+            vec3 clay = vec3(0.71, 0.32, 0.18);
+            vec3 sand = vec3(0.66, 0.60, 0.42);
+            vec3 gold = vec3(0.85, 0.63, 0.36);
+            vec3 color = mix(clay, terracotta, waveA);
+            color = mix(color, sand, waveB * 0.58);
+            color = mix(color, gold, smoothstep(0.76, 1.0, uv.x) * 0.22);
+            float alpha = (ribbon * 0.07 + pulse * 0.02) * smoothstep(0.0, 0.25, uv.y) * smoothstep(1.0, 0.58, uv.y);
             gl_FragColor = vec4(color, alpha);
           }
         `,
@@ -75,11 +75,11 @@ function ParticleField({ count = 1800 }: { count?: number }) {
 
     const colorArray = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color("#45F3FF"),
-      new THREE.Color("#009DFF"),
-      new THREE.Color("#8B5CF6"),
-      new THREE.Color("#FFB86B"),
-      new THREE.Color("#FFFFFF"),
+      new THREE.Color("#C96442"),
+      new THREE.Color("#B5532F"),
+      new THREE.Color("#A99A6B"),
+      new THREE.Color("#D9A05B"),
+      new THREE.Color("#8A7B52"),
     ];
 
     for (let i = 0; i < count; i += 1) {
@@ -118,8 +118,8 @@ function ParticleField({ count = 1800 }: { count?: number }) {
         vertexColors
         transparent
         depthWrite={false}
-        opacity={0.74}
-        size={0.035}
+        opacity={0.42}
+        size={0.032}
         sizeAttenuation
       />
     </points>
@@ -150,7 +150,7 @@ function ConstellationWeb() {
 
   return (
     <lineSegments ref={lines} geometry={geometry}>
-      <lineBasicMaterial transparent opacity={0.18} color="#45F3FF" />
+      <lineBasicMaterial transparent opacity={0.1} color="#8A7B52" />
     </lineSegments>
   );
 }
@@ -184,7 +184,7 @@ function ShootingStars() {
       {stars.map((star, index) => (
         <mesh key={`${star.x}-${index}`} rotation={[0, 0, -0.42]}>
           <boxGeometry args={[1.05, 0.012, 0.012]} />
-          <meshBasicMaterial color="#BDFBFF" transparent opacity={0.7} />
+          <meshBasicMaterial color="#D9A05B" transparent opacity={0.4} />
         </mesh>
       ))}
     </group>
@@ -201,7 +201,7 @@ function OrbitingSatellites({ count = 5 }: { count?: number }) {
         tilt: (i / Math.max(count, 1)) * Math.PI,
         phase: i * 1.3,
         size: 0.04 + (i % 2) * 0.02,
-        color: i % 2 === 0 ? "#45F3FF" : "#8B5CF6",
+        color: i % 2 === 0 ? "#C96442" : "#A99A6B",
       })),
     [count],
   );
@@ -224,7 +224,7 @@ function OrbitingSatellites({ count = 5 }: { count?: number }) {
       {satellites.map((sat, i) => (
         <mesh key={i}>
           <octahedronGeometry args={[sat.size, 0]} />
-          <meshBasicMaterial color={sat.color} transparent opacity={0.85} />
+          <meshBasicMaterial color={sat.color} transparent opacity={0.5} />
         </mesh>
       ))}
     </group>
@@ -234,7 +234,7 @@ function OrbitingSatellites({ count = 5 }: { count?: number }) {
 function EnergyPulses() {
   const rings = React.useRef<THREE.Group>(null);
   const data = React.useMemo(
-    () => Array.from({ length: 3 }, (_, i) => ({ delay: i * 2.2, color: i === 1 ? "#8B5CF6" : "#45F3FF" })),
+    () => Array.from({ length: 3 }, (_, i) => ({ delay: i * 2.2, color: i === 1 ? "#A99A6B" : "#C96442" })),
     [],
   );
 
@@ -245,7 +245,7 @@ function EnergyPulses() {
       const scale = 0.5 + cycle * 6;
       child.scale.setScalar(scale);
       const mat = (child as THREE.Mesh).material as THREE.MeshBasicMaterial;
-      mat.opacity = Math.max(0, 0.32 * (1 - cycle));
+      mat.opacity = Math.max(0, 0.16 * (1 - cycle));
     });
   });
 
@@ -254,7 +254,7 @@ function EnergyPulses() {
       {data.map((d, i) => (
         <mesh key={i}>
           <torusGeometry args={[1, 0.012, 8, 80]} />
-          <meshBasicMaterial color={d.color} transparent opacity={0.3} />
+          <meshBasicMaterial color={d.color} transparent opacity={0.15} />
         </mesh>
       ))}
     </group>
@@ -304,9 +304,9 @@ export function UniverseScene() {
     switch (tier) {
       case "low":
         return {
-          particles: 500,
-          sparkles: 24,
-          stars: 320,
+          particles: 320,
+          sparkles: 14,
+          stars: 200,
           satellites: 3,
           showAurora: false,
           showPulses: false,
@@ -315,9 +315,9 @@ export function UniverseScene() {
         };
       case "mid":
         return {
-          particles: 950,
-          sparkles: 45,
-          stars: 550,
+          particles: 560,
+          sparkles: 24,
+          stars: 340,
           satellites: 4,
           showAurora: true,
           showPulses: true,
@@ -326,9 +326,9 @@ export function UniverseScene() {
         };
       default:
         return {
-          particles: 1800,
-          sparkles: 80,
-          stars: 900,
+          particles: 1000,
+          sparkles: 40,
+          stars: 550,
           satellites: 5,
           showAurora: true,
           showPulses: true,
@@ -351,11 +351,11 @@ export function UniverseScene() {
           powerPreference: tier === "low" ? "low-power" : "high-performance",
         }}
       >
-        <color attach="background" args={["#03050C"]} />
-        <fog attach="fog" args={["#03050C", 7, 28]} />
-        <ambientLight intensity={0.32} />
-        <pointLight position={[3, 3, 4]} intensity={4} color="#45F3FF" />
-        <pointLight position={[-4, -2, 3]} intensity={2.6} color="#8B5CF6" />
+        <color attach="background" args={["#F7F4EC"]} />
+        <fog attach="fog" args={["#F7F4EC", 7, 26]} />
+        <ambientLight intensity={0.62} />
+        <pointLight position={[3, 3, 4]} intensity={1.4} color="#C96442" />
+        <pointLight position={[-4, -2, 3]} intensity={1} color="#A99A6B" />
         {settings.showAurora ? <AuroraVeil /> : null}
         <ParticleField count={settings.particles} />
         <ConstellationWeb />
@@ -365,16 +365,16 @@ export function UniverseScene() {
         <Sparkles
           count={settings.sparkles}
           scale={[12, 6, 8]}
-          size={2.2}
+          size={1.8}
           speed={reducedMotion ? 0 : 0.22}
-          color="#45F3FF"
-          opacity={0.35}
+          color="#D9A05B"
+          opacity={0.2}
         />
         <Stars
           radius={48}
           depth={18}
           count={settings.stars}
-          factor={2.2}
+          factor={1.4}
           saturation={0}
           fade
           speed={reducedMotion ? 0 : 0.18}

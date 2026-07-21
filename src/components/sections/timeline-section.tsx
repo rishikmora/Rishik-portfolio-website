@@ -12,7 +12,7 @@ const TimelineOrbitScene = dynamic(
   () => import("@/components/three/timeline-orbit-scene").then((mod) => mod.TimelineOrbitScene),
   {
     ssr: false,
-    loading: () => <div className="h-[360px] rounded-lg border border-white/10 bg-white/[0.04]" />,
+    loading: () => <div className="h-[360px] rounded-lg border border-border bg-card" />,
   },
 );
 
@@ -54,27 +54,27 @@ export function TimelineSection() {
           align="center"
         />
         <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="sticky top-28 min-w-0 overflow-hidden rounded-lg border border-white/10 bg-black/20 shadow-glow backdrop-blur-xl max-lg:static">
+          <div className="sticky top-28 min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-glow backdrop-blur-xl max-lg:static">
             <TimelineOrbitScene />
           </div>
           <div className="relative">
-            <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-cyan-300 via-violet-400 to-transparent" aria-hidden="true" />
+            <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-primary via-portal-sand to-transparent" aria-hidden="true" />
             <div className="space-y-5 pl-10">
               {journey.map((item, index) => (
                 <motion.article
                   key={item.stage}
-                  className="timeline-card rounded-lg border border-white/10 bg-white/[0.055] p-5 backdrop-blur-xl"
+                  className="timeline-card rounded-lg border border-border bg-card p-5 backdrop-blur-xl"
                   whileHover={{ y: -4, rotateX: 2, rotateY: -2 }}
                   transition={{ type: "spring", stiffness: 240, damping: 22 }}
                 >
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-md border border-cyan-200/30 bg-cyan-200/10 font-display text-sm font-bold text-cyan-100">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-md border border-primary/30 bg-primary/10 font-display text-sm font-bold text-portal-terracotta-dark">
                       {index + 1}
                     </span>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100">{item.stage}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-portal-terracotta-dark">{item.stage}</p>
                   </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-normal text-white">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-white/64">{item.description}</p>
+                  <h3 className="font-display text-2xl font-semibold tracking-normal text-foreground">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
                 </motion.article>
               ))}
             </div>

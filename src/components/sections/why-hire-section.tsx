@@ -22,37 +22,37 @@ const reasons = [
     icon: BrainCircuit,
     title: "AI Engineering Depth",
     body: "Multi-agent systems, LLM evaluation, red-teaming, and RAG pipelines — built and shipped, not just studied.",
-    color: "#45F3FF",
+    color: "#C96442",
   },
   {
     icon: Layers3,
     title: "True Full Stack",
     body: "Frontend polish paired with real backend substance: FastAPI, streaming, Postgres, Redis, and typed product UIs.",
-    color: "#8B5CF6",
+    color: "#A99A6B",
   },
   {
     icon: Zap,
     title: "Real-World Projects",
     body: "Production habits across CI/CD, Docker, Kubernetes, and observability. Projects that actually deploy and run.",
-    color: "#73F7B1",
+    color: "#8FA37E",
   },
   {
     icon: Users,
     title: "End-to-End Ownership",
     body: "Owned VaccSafe end-to-end at Hexart — ambiguous ML, edge-case data, API delivery, and product presentation.",
-    color: "#FFB86B",
+    color: "#D9A05B",
   },
   {
     icon: GitBranch,
     title: "Systems Thinking",
     body: "A C++17 compiler with SSA and register allocation, plus distributed systems work in Go. Range across the stack.",
-    color: "#77A7FF",
+    color: "#8A7B52",
   },
   {
     icon: Rocket,
     title: "Founder-Grade Speed",
     body: "Learns fast and ships faster, operating with the intensity of someone already preparing for company-scale work.",
-    color: "#FF8FA3",
+    color: "#B5532F",
   },
 ];
 
@@ -83,7 +83,7 @@ function ReasonCard({ item, index }: { item: (typeof reasons)[number]; index: nu
   return (
     <motion.article
       {...hoverSound}
-      className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.05] p-6 backdrop-blur-xl"
+      className="group relative overflow-hidden rounded-xl border border-border bg-card p-6 backdrop-blur-xl"
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -100,8 +100,8 @@ function ReasonCard({ item, index }: { item: (typeof reasons)[number]; index: nu
       >
         <Icon className="h-6 w-6" style={{ color: item.color }} aria-hidden="true" />
       </div>
-      <h3 className="relative font-display text-lg font-semibold text-white">{item.title}</h3>
-      <p className="relative mt-2.5 text-sm leading-6 text-white/62">{item.body}</p>
+      <h3 className="relative font-display text-lg font-semibold text-foreground">{item.title}</h3>
+      <p className="relative mt-2.5 text-sm leading-6 text-muted-foreground">{item.body}</p>
       <div
         className="absolute bottom-0 left-0 h-0.5 w-0 transition-all duration-500 group-hover:w-full"
         style={{ background: `linear-gradient(90deg, ${item.color}, transparent)` }}
@@ -126,7 +126,7 @@ export function WhyHireSection() {
 
         {/* Metrics band */}
         <motion.div
-          className="mb-6 grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl sm:grid-cols-4 sm:gap-4 sm:p-6"
+          className="mb-6 grid grid-cols-2 gap-3 rounded-2xl border border-border bg-card p-5 backdrop-blur-xl sm:grid-cols-4 sm:gap-4 sm:p-6"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -134,10 +134,10 @@ export function WhyHireSection() {
         >
           {metrics.map((m) => (
             <div key={m.label} className="text-center">
-              <p className="font-display text-4xl font-bold text-white sm:text-5xl" style={{ textShadow: "0 0 28px rgba(69,243,255,0.4)" }}>
+              <p className="font-display text-4xl font-bold text-foreground sm:text-5xl" style={{ textShadow: "0 0 20px rgba(201,100,66,0.25)" }}>
                 <Metric value={m.value} suffix={m.suffix} />
               </p>
-              <p className="mt-1.5 text-xs text-white/55 sm:text-sm">{m.label}</p>
+              <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">{m.label}</p>
             </div>
           ))}
         </motion.div>
@@ -151,18 +151,18 @@ export function WhyHireSection() {
 
         {/* CTA */}
         <motion.div
-          className="relative mt-6 overflow-hidden rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-300/[0.08] via-transparent to-violet-400/[0.08] p-8 text-center backdrop-blur-xl"
+          className="relative mt-6 overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.06] via-transparent to-portal-sand/[0.08] p-8 text-center backdrop-blur-xl"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
         >
-          <div className="absolute left-1/2 top-0 h-40 w-2/3 -translate-x-1/2 rounded-full bg-cyan-300/14 blur-3xl" aria-hidden="true" />
-          <ShieldCheck className="relative mx-auto mb-4 h-8 w-8 text-cyan-200" aria-hidden="true" />
-          <h3 className="relative font-display text-2xl font-bold text-white sm:text-3xl">
+          <div className="absolute left-1/2 top-0 h-40 w-2/3 -translate-x-1/2 rounded-full bg-primary/12 blur-3xl" aria-hidden="true" />
+          <ShieldCheck className="relative mx-auto mb-4 h-8 w-8 text-primary" aria-hidden="true" />
+          <h3 className="relative font-display text-2xl font-bold text-foreground sm:text-3xl">
             Ready to add this to your team?
           </h3>
-          <p className="relative mx-auto mt-3 max-w-xl text-sm leading-6 text-white/64 sm:text-base">
+          <p className="relative mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
             Rishik is open to AI engineering roles, internships, and ambitious product work. The fastest path is a direct message.
           </p>
           <div className="relative mt-6 flex flex-wrap items-center justify-center gap-3">

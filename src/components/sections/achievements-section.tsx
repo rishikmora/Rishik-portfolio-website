@@ -19,7 +19,7 @@ function AchievementCard({ item }: { item: (typeof achievements)[number] }) {
 
   return (
     <motion.article
-      className="group relative min-h-[220px] overflow-hidden rounded-lg border border-white/10 bg-white/[0.055] p-5 backdrop-blur-xl"
+      className="group relative min-h-[220px] overflow-hidden rounded-lg border border-border bg-card p-5 backdrop-blur-xl"
       onMouseMove={onMouseMove}
       whileHover={{ y: -8, rotateX: 3, rotateY: -3 }}
       transition={{ type: "spring", stiffness: 230, damping: 22 }}
@@ -31,8 +31,8 @@ function AchievementCard({ item }: { item: (typeof achievements)[number] }) {
       >
         <Icon className="h-6 w-6" style={{ color: item.color }} aria-hidden="true" />
       </div>
-      <h3 className="relative font-display text-xl font-semibold tracking-normal text-white">{item.title}</h3>
-      <p className="relative mt-3 text-sm leading-6 text-white/62">{item.description}</p>
+      <h3 className="relative font-display text-xl font-semibold tracking-normal text-foreground">{item.title}</h3>
+      <p className="relative mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
     </motion.article>
   );
 }

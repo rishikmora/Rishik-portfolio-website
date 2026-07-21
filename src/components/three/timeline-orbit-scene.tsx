@@ -55,21 +55,21 @@ function TimelineBeacons({ quality }: { quality: ReturnType<typeof useRenderQual
             <mesh>
               <sphereGeometry args={[active ? 0.2 : 0.14, 32, 32]} />
               <meshPhysicalMaterial
-                color={active ? "#45F3FF" : "#8B5CF6"}
-                emissive={active ? "#45F3FF" : "#8B5CF6"}
-                emissiveIntensity={active ? 0.9 : 0.38}
-                roughness={0.24}
-                metalness={0.3}
+                color={active ? "#C96442" : "#A99A6B"}
+                emissive={active ? "#C96442" : "#A99A6B"}
+                emissiveIntensity={active ? 0.6 : 0.24}
+                roughness={0.3}
+                metalness={0.25}
               />
             </mesh>
             <mesh>
               <sphereGeometry args={[active ? 0.42 : 0.3, 24, 24]} />
-              <meshBasicMaterial color={active ? "#45F3FF" : "#8B5CF6"} transparent opacity={active ? 0.12 : 0.06} />
+              <meshBasicMaterial color={active ? "#C96442" : "#A99A6B"} transparent opacity={active ? 0.14 : 0.07} />
             </mesh>
             <Html center distanceFactor={8}>
               <span
                 className={`rounded-md border px-2 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md ${
-                  active ? "border-cyan-200/60 bg-cyan-200/14 text-white" : "border-white/10 bg-black/25 text-white/55"
+                  active ? "border-primary/60 bg-primary/14 text-foreground" : "border-border bg-card/80 text-muted-foreground"
                 }`}
               >
                 {item.stage}
@@ -80,16 +80,16 @@ function TimelineBeacons({ quality }: { quality: ReturnType<typeof useRenderQual
       })}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[2.1, 0.006, 8, 180]} />
-        <meshBasicMaterial color="#45F3FF" transparent opacity={0.14} />
+        <meshBasicMaterial color="#A99A6B" transparent opacity={0.2} />
       </mesh>
       {quality.effectsEnabled ? (
         <Sparkles
           count={Math.round(54 * quality.particleScale)}
           scale={[5, 3, 3]}
-          size={1.8}
+          size={1.5}
           speed={0.24}
-          color="#45F3FF"
-          opacity={0.34}
+          color="#D9A05B"
+          opacity={0.18}
         />
       ) : null}
     </group>
@@ -107,9 +107,9 @@ export function TimelineOrbitScene() {
         frameloop={quality.frameloop}
         gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
-        <ambientLight intensity={0.36} />
-        <pointLight position={[3, 3, 3]} intensity={7} color="#45F3FF" />
-        <pointLight position={[-3, -1, 2]} intensity={4} color="#8B5CF6" />
+        <ambientLight intensity={0.62} />
+        <pointLight position={[3, 3, 3]} intensity={2.2} color="#C96442" />
+        <pointLight position={[-3, -1, 2]} intensity={1.2} color="#A99A6B" />
         <TimelineBeacons quality={quality} />
       </Canvas>
     </div>

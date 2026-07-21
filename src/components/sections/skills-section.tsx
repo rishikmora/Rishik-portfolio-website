@@ -13,7 +13,7 @@ const SkillsGalaxyScene = dynamic(
   () => import("@/components/three/skills-galaxy-scene").then((mod) => mod.SkillsGalaxyScene),
   {
     ssr: false,
-    loading: () => <div className="h-[520px] rounded-lg border border-white/10 bg-white/[0.04]" />,
+    loading: () => <div className="h-[520px] rounded-lg border border-border bg-card" />,
   },
 );
 
@@ -32,25 +32,25 @@ export function SkillsSection() {
 
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <motion.div
-            className="relative min-w-0 overflow-hidden rounded-lg border border-white/10 bg-black/20 shadow-glow backdrop-blur-xl"
+            className="relative min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-glow backdrop-blur-xl"
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="absolute left-5 top-5 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-black/35 px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/64 backdrop-blur-xl">
-              <Orbit className="h-4 w-4 text-cyan-200" aria-hidden="true" />
+            <div className="absolute left-5 top-5 z-10 flex items-center gap-2 rounded-md border border-border bg-card/90 px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground backdrop-blur-xl">
+              <Orbit className="h-4 w-4 text-primary" aria-hidden="true" />
               Orbit Mode
             </div>
             <LazyMount
-              fallback={<div className="h-[520px] w-full animate-pulse rounded-lg bg-white/[0.03] sm:h-[640px]" />}
+              fallback={<div className="h-[520px] w-full animate-pulse rounded-lg bg-card sm:h-[640px]" />}
             >
               <SkillsGalaxyScene selectedSkill={selectedSkill} onSelect={setSelectedSkill} />
             </LazyMount>
           </motion.div>
 
           <motion.aside
-            className="hologram-border rounded-lg bg-white/[0.055] p-6 backdrop-blur-xl"
+            className="hologram-border rounded-lg bg-card p-6 backdrop-blur-xl"
             initial={{ opacity: 0, x: 32 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -58,16 +58,16 @@ export function SkillsSection() {
           >
             <div className="flex items-center justify-between gap-4">
               <Badge variant="glow">{selectedSkill.category}</Badge>
-              <Radar className="h-5 w-5 text-cyan-200" aria-hidden="true" />
+              <Radar className="h-5 w-5 text-primary" aria-hidden="true" />
             </div>
-            <h3 className="mt-5 font-display text-4xl font-bold tracking-normal text-white">{selectedSkill.name}</h3>
-            <p className="mt-4 text-base leading-7 text-white/66">{selectedSkill.summary}</p>
+            <h3 className="mt-5 font-display text-4xl font-bold tracking-normal text-foreground">{selectedSkill.name}</h3>
+            <p className="mt-4 text-base leading-7 text-muted-foreground">{selectedSkill.summary}</p>
             <div className="mt-7">
-              <div className="mb-2 flex justify-between text-sm text-white/58">
+              <div className="mb-2 flex justify-between text-sm text-muted-foreground">
                 <span>Operational depth</span>
                 <span>{selectedSkill.level}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-2 overflow-hidden rounded-full bg-border">
                 <motion.div
                   key={selectedSkill.name}
                   className="h-full rounded-full"
@@ -87,8 +87,8 @@ export function SkillsSection() {
                   type="button"
                   className={`rounded-md border px-3 py-2 text-left text-sm transition ${
                     selectedSkill.name === skill.name
-                      ? "border-cyan-200/50 bg-cyan-200/12 text-white"
-                      : "border-white/10 bg-white/[0.035] text-white/58 hover:border-white/22 hover:text-white"
+                      ? "border-primary/50 bg-primary/12 text-foreground"
+                      : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"
                   }`}
                   onClick={() => setSelectedSkill(skill)}
                 >

@@ -19,7 +19,7 @@ export function AudioControl() {
       <AnimatePresence>
         {enabled && showSlider ? (
           <motion.div
-            className="flex items-center rounded-lg border border-white/10 bg-black/55 px-3 py-2.5 shadow-glow backdrop-blur-2xl"
+            className="flex items-center rounded-lg border border-border bg-card/95 px-3 py-2.5 shadow-glow backdrop-blur-2xl"
             initial={{ opacity: 0, x: -8, width: 0 }}
             animate={{ opacity: 1, x: 0, width: "auto" }}
             exit={{ opacity: 0, x: -8, width: 0 }}
@@ -33,7 +33,7 @@ export function AudioControl() {
               value={volume}
               onChange={(e) => setVolume(parseFloat(e.target.value))}
               aria-label="Ambient volume"
-              className="h-1 w-24 cursor-pointer appearance-none rounded-full bg-white/15 accent-cyan-300 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-cyan-300"
+              className="h-1 w-24 cursor-pointer appearance-none rounded-full bg-border accent-primary [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary"
             />
           </motion.div>
         ) : null}
@@ -45,8 +45,8 @@ export function AudioControl() {
         whileTap={{ scale: 0.92 }}
         className={`flex h-12 w-12 items-center justify-center rounded-lg border backdrop-blur-2xl transition ${
           enabled
-            ? "border-cyan-300/40 bg-cyan-300/12 text-cyan-100 shadow-glow"
-            : "border-white/10 bg-black/40 text-white/55 hover:border-white/25 hover:text-white"
+            ? "border-primary/40 bg-primary/12 text-portal-terracotta-dark shadow-glow"
+            : "border-border bg-card/80 text-muted-foreground hover:border-primary/25 hover:text-foreground"
         }`}
         aria-label={enabled ? "Mute ambient audio" : "Enable ambient audio"}
         aria-pressed={enabled}
@@ -55,8 +55,8 @@ export function AudioControl() {
           <span className="relative">
             <Volume2 className="h-5 w-5" aria-hidden="true" />
             <span className="absolute -right-1 -top-1 flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300/70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-300" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
           </span>
         ) : (

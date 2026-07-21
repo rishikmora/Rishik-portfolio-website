@@ -34,7 +34,7 @@ export function CustomCursor() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-50 hidden h-8 w-8 rounded-full border border-cyan-200/45 mix-blend-screen shadow-glow md:block"
+      className="pointer-events-none fixed left-0 top-0 z-50 hidden h-8 w-8 rounded-full border border-primary/45 mix-blend-multiply shadow-glow md:block"
       style={{
         x: springX,
         y: springY,
@@ -43,7 +43,7 @@ export function CustomCursor() {
         opacity: visible ? 1 : 0,
       }}
     >
-      <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-200" />
+      <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
     </motion.div>
   );
 }

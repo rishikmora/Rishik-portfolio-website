@@ -30,21 +30,21 @@ export function ContactSection() {
         />
 
         <motion.div
-          className="relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.06] p-5 shadow-glow-strong backdrop-blur-2xl sm:p-8"
+          className="relative overflow-hidden rounded-lg border border-border bg-card p-5 shadow-glow-strong backdrop-blur-2xl sm:p-8"
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8 }}
         >
           <div className="absolute inset-0 bg-space-noise opacity-60" aria-hidden="true" />
-          <div className="absolute left-1/2 top-0 h-40 w-2/3 -translate-x-1/2 rounded-full bg-cyan-300/16 blur-3xl" aria-hidden="true" />
+          <div className="absolute left-1/2 top-0 h-40 w-2/3 -translate-x-1/2 rounded-full bg-primary/12 blur-3xl" aria-hidden="true" />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_0.85fr]">
             <div>
               <Badge variant="glow">Transmission Ready</Badge>
-              <h3 className="mt-5 font-display text-4xl font-bold tracking-normal text-white sm:text-5xl">
+              <h3 className="mt-5 font-display text-4xl font-bold tracking-normal text-foreground sm:text-5xl">
                 Build something that deserves attention.
               </h3>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-white/66">
+              <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
                 Rishik is open to AI engineering opportunities, full stack product work, technical collaborations, and
                 projects that reward taste as much as technical range.
               </p>
@@ -86,7 +86,7 @@ export function ContactSection() {
                       href={link.href}
                       target={link.href.startsWith("http") ? "_blank" : undefined}
                       rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                      className="group flex items-center justify-between rounded-lg border border-white/10 bg-black/22 p-4 transition hover:border-cyan-200/40 hover:bg-white/[0.07]"
+                      className="group flex items-center justify-between rounded-lg border border-border bg-card p-4 transition hover:border-primary/40 hover:bg-card/80"
                       initial={{ opacity: 0, x: 24 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -94,15 +94,15 @@ export function ContactSection() {
                       whileHover={{ x: 4 }}
                     >
                       <span className="flex items-center gap-3">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-md border border-cyan-200/25 bg-cyan-200/10">
-                          <Icon className="h-5 w-5 text-cyan-100" aria-hidden="true" />
+                        <span className="flex h-11 w-11 items-center justify-center rounded-md border border-primary/25 bg-primary/10">
+                          <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
                         </span>
                         <span>
-                          <span className="block font-display text-lg font-semibold text-white">{link.label}</span>
-                          <span className="mt-1 block text-sm text-white/46">Launch channel</span>
+                          <span className="block font-display text-lg font-semibold text-foreground">{link.label}</span>
+                          <span className="mt-1 block text-sm text-muted-foreground">Launch channel</span>
                         </span>
                       </span>
-                      <Sparkles className="h-5 w-5 text-white/32 transition group-hover:text-cyan-100" aria-hidden="true" />
+                      <Sparkles className="h-5 w-5 text-muted-foreground/50 transition group-hover:text-primary" aria-hidden="true" />
                     </motion.a>
                   );
                 })}
@@ -120,7 +120,7 @@ export function ContactSection() {
               {Array.from({ length: 18 }, (_, index) => (
                 <motion.span
                   key={index}
-                  className="absolute left-1/2 top-1/2 h-1.5 w-1.5 rounded-full bg-cyan-200"
+                  className="absolute left-1/2 top-1/2 h-1.5 w-1.5 rounded-full bg-primary"
                   initial={{ x: 0, y: 0, scale: 0.4, opacity: 1 }}
                   animate={{
                     x: Math.cos(index) * (80 + index * 7),

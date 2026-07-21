@@ -75,17 +75,17 @@ export function ChapterRail() {
             <AnimatePresence>
               {isActive ? (
                 <motion.span
-                  className="flex items-center gap-2 rounded-full border border-cyan-200/30 bg-black/50 py-1 pl-2.5 pr-3 text-[11px] font-semibold text-cyan-100 backdrop-blur-xl"
+                  className="flex items-center gap-2 rounded-full border border-primary/30 bg-card/90 py-1 pl-2.5 pr-3 text-[11px] font-semibold text-portal-terracotta-dark backdrop-blur-xl"
                   initial={{ opacity: 0, x: 8 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 8 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <span className="font-display text-cyan-200/70">{c.chapter}</span>
+                  <span className="font-display text-primary/70">{c.chapter}</span>
                   {c.label}
                 </motion.span>
               ) : (
-                <span className="pointer-events-none whitespace-nowrap rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white/0 opacity-0 backdrop-blur-xl transition-all duration-200 group-hover:text-white/70 group-hover:opacity-100">
+                <span className="pointer-events-none whitespace-nowrap rounded-full border border-border bg-card/80 px-2.5 py-1 text-[11px] font-medium text-muted-foreground/0 opacity-0 backdrop-blur-xl transition-all duration-200 group-hover:text-muted-foreground group-hover:opacity-100">
                   {c.label}
                 </span>
               )}
@@ -98,8 +98,8 @@ export function ChapterRail() {
               <span
                 className={`absolute inset-0 rounded-full transition-all duration-300 ${
                   isActive
-                    ? "bg-cyan-300 shadow-[0_0_10px_2px_rgba(69,243,255,0.7)]"
-                    : "bg-white/25 group-hover:bg-white/50"
+                    ? "bg-primary shadow-[0_0_10px_2px_rgba(201,100,66,0.5)]"
+                    : "bg-muted-foreground/25 group-hover:bg-muted-foreground/50"
                 }`}
               />
             </span>

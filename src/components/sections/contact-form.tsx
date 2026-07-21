@@ -13,7 +13,7 @@ const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 const isConfigured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
 const fieldClass =
-  "w-full rounded-xl border border-white/12 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 transition focus:border-cyan-200/40 focus:outline-none";
+  "w-full rounded-xl border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition focus:border-primary/50 focus:outline-none";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -49,11 +49,11 @@ export function ContactForm() {
   return (
     <form
       onSubmit={submit}
-      className="hologram-border rounded-lg bg-white/[0.055] p-6 backdrop-blur-xl"
+      className="hologram-border rounded-lg bg-card p-6 backdrop-blur-xl"
       aria-label="Contact form"
     >
-      <h4 className="font-display text-lg font-semibold text-white">Send a direct message</h4>
-      <p className="mt-1 text-sm text-white/56">Goes straight to Rishik&apos;s inbox.</p>
+      <h4 className="font-display text-lg font-semibold text-foreground">Send a direct message</h4>
+      <p className="mt-1 text-sm text-muted-foreground">Goes straight to Rishik&apos;s inbox.</p>
 
       <input
         type="text"
@@ -101,7 +101,7 @@ export function ContactForm() {
       </div>
 
       {!isConfigured ? (
-        <p className="mt-4 rounded-lg border border-amber-300/25 bg-amber-300/10 px-3 py-2 text-xs text-amber-200/90">
+        <p className="mt-4 rounded-lg border border-amber-600/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-700">
           Email delivery isn&apos;t configured yet — use the direct links instead.
         </p>
       ) : null}
@@ -113,7 +113,7 @@ export function ContactForm() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-4 flex items-center gap-2 text-sm text-emerald-300"
+            className="mt-4 flex items-center gap-2 text-sm text-emerald-700"
           >
             <CircleCheck className="h-4 w-4" aria-hidden="true" />
             Message sent — thanks for reaching out.
@@ -124,7 +124,7 @@ export function ContactForm() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-4 flex items-center gap-2 text-sm text-red-300"
+            className="mt-4 flex items-center gap-2 text-sm text-red-700"
           >
             <CircleAlert className="h-4 w-4" aria-hidden="true" />
             Something went wrong — try the direct email link instead.

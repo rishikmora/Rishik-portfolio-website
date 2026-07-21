@@ -9,13 +9,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-glow hover:bg-primary/90 hover:shadow-glow-strong",
+          "bg-primary text-primary-foreground shadow-glow hover:bg-portal-terracotta-dark hover:shadow-glow-strong",
         secondary:
-          "border border-white/12 bg-white/[0.06] text-white backdrop-blur-xl hover:border-cyan-300/50 hover:bg-white/[0.1]",
-        ghost: "text-white/78 hover:bg-white/[0.07] hover:text-white",
-        link: "text-cyan-200 underline-offset-4 hover:text-white hover:underline",
+          "border border-border bg-card text-foreground backdrop-blur-xl hover:border-primary/50 hover:bg-card/80",
+        ghost: "text-muted-foreground hover:bg-card hover:text-foreground",
+        link: "text-primary underline-offset-4 hover:text-portal-terracotta-dark hover:underline",
         hologram:
-          "hologram-border bg-white/[0.06] text-white shadow-glow backdrop-blur-xl hover:-translate-y-0.5 hover:bg-white/[0.1]",
+          "hologram-border bg-card text-foreground shadow-glow backdrop-blur-xl hover:-translate-y-0.5 hover:bg-card/80",
       },
       size: {
         default: "h-11 px-5 py-2",

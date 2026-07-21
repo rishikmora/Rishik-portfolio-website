@@ -23,7 +23,7 @@ export function TestimonialsSection() {
           {testimonials.map((testimonial, index) => (
             <motion.article
               key={testimonial.name}
-              className="relative min-h-[260px] overflow-hidden rounded-lg border border-white/10 bg-white/[0.055] p-6 backdrop-blur-xl"
+              className="relative min-h-[260px] overflow-hidden rounded-lg border border-border bg-card p-6 backdrop-blur-xl"
               style={{ y: index === 1 ? y1 : y2 }}
               initial={{ opacity: 0, y: 38 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -31,13 +31,13 @@ export function TestimonialsSection() {
               transition={{ delay: index * 0.1, duration: 0.7 }}
               whileHover={{ y: -8, rotateX: 3, rotateY: index === 1 ? 3 : -3 }}
             >
-              <div className="absolute right-5 top-5 text-cyan-200/26">
+              <div className="absolute right-5 top-5 text-primary/26">
                 <Quote className="h-10 w-10" aria-hidden="true" />
               </div>
-              <p className="relative text-lg leading-8 text-white/78">&ldquo;{testimonial.quote}&rdquo;</p>
+              <p className="relative text-lg leading-8 text-foreground/80">&ldquo;{testimonial.quote}&rdquo;</p>
               <div className="relative mt-8">
-                <p className="font-display text-lg font-semibold text-white">{testimonial.name}</p>
-                <p className="mt-1 text-sm text-cyan-100/70">{testimonial.role}</p>
+                <p className="font-display text-lg font-semibold text-foreground">{testimonial.name}</p>
+                <p className="mt-1 text-sm text-portal-terracotta-dark/80">{testimonial.role}</p>
               </div>
             </motion.article>
           ))}

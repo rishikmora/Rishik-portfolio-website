@@ -19,12 +19,12 @@ export function SiteNav() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-lg border border-white/10 bg-black/35 px-3 shadow-glow backdrop-blur-2xl sm:px-4"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-lg border border-border bg-card/85 px-3 shadow-glow backdrop-blur-2xl sm:px-4"
         aria-label="Primary navigation"
       >
-        <a href="#top" className="flex min-w-0 items-center gap-2 font-display text-sm font-bold text-white" {...hoverSound}>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-cyan-200/30 bg-cyan-200/10 shadow-glow">
-            <Sparkles className="h-4 w-4 text-cyan-100" aria-hidden="true" />
+        <a href="#top" className="flex min-w-0 items-center gap-2 font-display text-sm font-bold text-foreground" {...hoverSound}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary/10 shadow-glow">
+            <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
           </span>
           <span className="hidden sm:inline">Rishik Mora</span>
         </a>
@@ -36,7 +36,7 @@ export function SiteNav() {
               href={item.href}
               {...hoverSound}
               onClick={() => play("click")}
-              className="rounded-md px-3 py-2 text-sm font-medium text-white/66 transition hover:bg-white/[0.07] hover:text-white"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-card hover:text-foreground"
             >
               {item.label}
             </a>

@@ -25,10 +25,10 @@ export function SectionHeading({
       <Badge variant="glow" className="mb-4">
         {eyebrow}
       </Badge>
-      <h2 className="fluid-heading font-display font-bold tracking-normal text-white">
+      <h2 className="fluid-heading font-display font-bold tracking-normal text-foreground">
         {title}
       </h2>
-      <p className="fluid-sub mt-4 leading-7 text-white/64">{description}</p>
+      <p className="fluid-sub mt-4 leading-7 text-muted-foreground">{description}</p>
     </div>
   );
 }

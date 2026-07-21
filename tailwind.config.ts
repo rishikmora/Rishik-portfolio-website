@@ -43,26 +43,26 @@ const config: Config = {
           foreground: "hsl(var(--card-foreground))",
         },
         portal: {
-          blue: "#009DFF",
-          cyan: "#45F3FF",
-          violet: "#8B5CF6",
-          ember: "#FFB86B",
-          mint: "#73F7B1",
-          black: "#03050C",
+          terracotta: "#C96442",
+          "terracotta-dark": "#B5532F",
+          sand: "#A99A6B",
+          cream: "#F7F4EC",
+          paper: "#FFFDF8",
+          ink: "#28241D",
         },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        display: ["var(--font-space-grotesk)", "Space Grotesk", "sans-serif"],
+        display: ["var(--font-fraunces)", "Fraunces", "serif"],
       },
       boxShadow: {
-        glow: "0 0 44px rgba(69, 243, 255, 0.22)",
-        "glow-strong": "0 0 80px rgba(0, 157, 255, 0.34)",
-        violet: "0 0 56px rgba(139, 92, 246, 0.28)",
+        glow: "0 10px 34px rgba(70, 55, 30, 0.10)",
+        "glow-strong": "0 20px 60px rgba(70, 55, 30, 0.16)",
+        violet: "0 10px 34px rgba(70, 55, 30, 0.10)",
       },
       backgroundImage: {
         "space-noise":
-          "radial-gradient(circle at 15% 15%, rgba(0,157,255,0.22), transparent 28%), radial-gradient(circle at 85% 20%, rgba(139,92,246,0.18), transparent 30%), radial-gradient(circle at 50% 100%, rgba(69,243,255,0.12), transparent 36%)",
+          "radial-gradient(circle at 15% 15%, rgba(201,100,66,0.10), transparent 28%), radial-gradient(circle at 85% 20%, rgba(169,154,107,0.12), transparent 30%), radial-gradient(circle at 50% 100%, rgba(201,100,66,0.06), transparent 36%)",
       },
       animation: {
         "pulse-glow": "pulse-glow 2.8s ease-in-out infinite",
