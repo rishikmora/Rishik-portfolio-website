@@ -13,7 +13,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed left-0 top-0 z-50 h-0.5 w-full origin-left bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400"
+      className="rainbow-bar fixed left-0 top-0 z-50 h-2 w-full origin-left border-b-[3px] border-border"
       style={{ scaleX }}
     />
   );

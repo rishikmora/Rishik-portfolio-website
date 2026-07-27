@@ -28,18 +28,19 @@ export function SkillsSection() {
           title="A live map of the stack behind the resume."
           description="Each node maps to a real build: compiler internals, FastAPI inference, SSE agent streams, LLM eval gates, Supabase dashboards, and production deployment habits."
           align="center"
+          tone="lime"
         />
 
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <motion.div
-            className="relative min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-glow backdrop-blur-xl"
+            className="relative min-w-0 overflow-hidden rounded-lg border-[3px] border-border bg-card shadow-brutal-lg"
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="absolute left-5 top-5 z-10 flex items-center gap-2 rounded-md border border-border bg-card/90 px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground backdrop-blur-xl">
-              <Orbit className="h-4 w-4 text-primary" aria-hidden="true" />
+            <div className="absolute left-5 top-5 z-10 flex -rotate-2 items-center gap-2 rounded-full border-[3px] border-border bg-pop-lime px-3 py-1.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-pop-ink shadow-brutal-sm">
+              <Orbit className="h-4 w-4" aria-hidden="true" />
               Orbit Mode
             </div>
             <LazyMount
@@ -60,41 +61,48 @@ export function SkillsSection() {
               <Badge variant="glow">{selectedSkill.category}</Badge>
               <Radar className="h-5 w-5 text-primary" aria-hidden="true" />
             </div>
-            <h3 className="mt-5 font-display text-4xl font-bold tracking-normal text-foreground">{selectedSkill.name}</h3>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">{selectedSkill.summary}</p>
+            <h3
+              className="mt-5 font-display text-5xl font-bold text-foreground"
+              style={{ textShadow: `4px 4px 0 ${selectedSkill.color}` }}
+            >
+              {selectedSkill.name}
+            </h3>
+            <p className="mt-4 text-base font-medium leading-7 text-muted-foreground">{selectedSkill.summary}</p>
             <div className="mt-7">
-              <div className="mb-2 flex justify-between text-sm text-muted-foreground">
+              <div className="mb-2 flex justify-between font-display text-sm font-bold text-foreground">
                 <span>Operational depth</span>
                 <span>{selectedSkill.level}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-border">
+              {/* Outlined meter so the fill reads as a solid block, not a gradient. */}
+              <div className="h-5 overflow-hidden rounded-full border-[3px] border-border bg-card">
                 <motion.div
                   key={selectedSkill.name}
-                  className="h-full rounded-full"
-                  style={{
-                    background: `linear-gradient(90deg, ${selectedSkill.color}, #FFFFFF)`,
-                  }}
+                  className="h-full border-r-[3px] border-border"
+                  style={{ backgroundColor: selectedSkill.color }}
                   initial={{ width: 0 }}
                   animate={{ width: `${selectedSkill.level}%` }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
             </div>
-            <div className="mt-7 grid grid-cols-2 gap-2">
-              {skills.map((skill) => (
-                <button
-                  key={skill.name}
-                  type="button"
-                  className={`rounded-md border px-3 py-2 text-left text-sm transition ${
-                    selectedSkill.name === skill.name
-                      ? "border-primary/50 bg-primary/12 text-foreground"
-                      : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"
-                  }`}
-                  onClick={() => setSelectedSkill(skill)}
-                >
-                  {skill.name}
-                </button>
-              ))}
+            <div className="mt-7 grid grid-cols-2 gap-2.5">
+              {skills.map((skill) => {
+                const active = selectedSkill.name === skill.name;
+                return (
+                  <button
+                    key={skill.name}
+                    type="button"
+                    aria-pressed={active}
+                    className={`rounded-full border-[3px] border-border px-3 py-2 text-left font-display text-sm font-bold transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal ${
+                      active ? "text-pop-ink shadow-brutal" : "bg-card text-foreground shadow-brutal-sm"
+                    }`}
+                    style={active ? { backgroundColor: skill.color } : undefined}
+                    onClick={() => setSelectedSkill(skill)}
+                  >
+                    {skill.name}
+                  </button>
+                );
+              })}
             </div>
           </motion.aside>
         </div>

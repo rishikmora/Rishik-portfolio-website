@@ -21,6 +21,7 @@ import { TestimonialsSection } from "@/components/sections/testimonials-section"
 import { ContactSection } from "@/components/sections/contact-section";
 import { Footer } from "@/components/sections/footer";
 import { AIAssistantWidget } from "@/components/sections/ai-assistant-widget";
+import { Marquee } from "@/components/ui/marquee";
 
 const UniverseScene = dynamic(
   () => import("@/components/three/universe-scene").then((mod) => mod.UniverseScene),
@@ -44,10 +45,24 @@ export function HomeExperience() {
           <HeroSection />
           {/* Chapter II — Meet Rishik */}
           <AboutSection />
+          {/* Ticker strips break up the chapters — a signature Y2K divider. */}
+          <Marquee
+            items={["Skills", "Stack", "Systems", "Shipped"]}
+            className="-rotate-1 scale-105 bg-pop-lime"
+            separator="●"
+            speed={30}
+          />
           {/* Chapter III — Skill Galaxy */}
           <SkillsSection />
           {/* Chapter IV — Project Universe (now with interactive simulations) */}
           <ProjectsSection />
+          <Marquee
+            items={["Real Code", "Real Users", "Real Metrics", "Open Source"]}
+            className="rotate-1 scale-105 bg-pop-pink"
+            reverse
+            separator="◆"
+            speed={34}
+          />
           {/* Chapter V — Live GitHub Intelligence */}
           <GithubIntelligenceSection />
           {/* Chapter VI — Experience Timeline */}
@@ -56,6 +71,12 @@ export function HomeExperience() {
           <AchievementsSection />
           {/* AI Command Center dashboard */}
           <AIDashboardSection />
+          <Marquee
+            items={["Hire Rishik", "Available Now", "Let's Talk", "AI × Full Stack"]}
+            className="-rotate-1 scale-105 bg-pop-violet text-pop-paper"
+            separator="★"
+            speed={26}
+          />
           {/* Chapter VII — Why Hire (recruiter conversion) */}
           <WhyHireSection />
           <TestimonialsSection />

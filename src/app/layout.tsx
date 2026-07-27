@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import { Nunito, Fredoka } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+// Friendly pairing: Fredoka's chunky rounded terminals for display, Nunito's
+// warm humanist shapes for body copy.
+const nunito = Nunito({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-nunito",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const fredoka = Fredoka({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-fredoka",
   display: "swap",
 });
 
@@ -61,7 +63,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   colorScheme: "light",
-  themeColor: "#F7F4EC",
+  themeColor: "#FFF3D6",
 };
 
 export default function RootLayout({
@@ -70,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${nunito.variable} ${fredoka.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

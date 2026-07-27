@@ -29,6 +29,25 @@ the features below degrade gracefully.
 |---------------------|-------------------------------------|------------|
 | `ANTHROPIC_API_KEY` | Live "Ask Rishik AI" assistant      | Falls back to a built-in offline answer engine (still answers every suggested prompt) |
 | `GITHUB_TOKEN`      | Higher GitHub API rate limit        | Uses public unauthenticated requests; shows a curated snapshot if rate-limited |
+| `RESEND_API_KEY`    | Contact form → your inbox           | Falls back to EmailJS, then to a pre-filled mail draft |
+| `CONTACT_TO_EMAIL`  | Where messages land                 | Defaults to `2005rishik@gmail.com` |
+| `CONTACT_FROM_EMAIL`| The sender address                  | Defaults to Resend's zero-setup `onboarding@resend.dev` |
+
+### Receiving email from the site
+
+The contact form tries three paths in order, so a visitor's message is never lost:
+
+1. **`POST /api/contact` → Resend** (recommended). Server-side, so the key is never
+   exposed. Validates input, blocks header injection, throttles to 5 messages per IP
+   per 10 minutes, and sets `reply_to` to the visitor so you can just hit reply.
+2. **EmailJS**, if the three `NEXT_PUBLIC_EMAILJS_*` vars are set.
+3. **A pre-filled `mailto:` draft** in the visitor's own mail client.
+
+To turn on path 1: sign up free at [resend.com](https://resend.com) (3,000 emails/month),
+create an API key, and put it in `.env.local` as `RESEND_API_KEY`. The default sender
+(`onboarding@resend.dev`) needs no DNS setup but only delivers to your own Resend account
+address — which is exactly what this form needs. On Vercel, add the same variable under
+Project → Settings → Environment Variables.
 
 Get an Anthropic key at https://console.anthropic.com. On Vercel, add these under
 Project → Settings → Environment Variables.

@@ -2,22 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+   Y2K / neo-brutalist maximalism.
+   Ink outlines, hard offset shadows, clashing candy fills, tiled patterns,
+   and rounded corners so the whole thing reads friendly rather than severe.
+   --------------------------------------------------------------------------- */
+
 :root {
-  --background: 42 32% 93%;
-  --foreground: 30 14% 14%;
-  --card: 40 45% 99%;
-  --card-foreground: 30 14% 14%;
-  --primary: 16 52% 49%;
-  --primary-foreground: 40 45% 99%;
-  --secondary: 45 24% 55%;
-  --secondary-foreground: 30 14% 14%;
-  --muted: 40 24% 88%;
-  --muted-foreground: 33 12% 42%;
-  --accent: 16 52% 49%;
-  --accent-foreground: 40 45% 99%;
-  --border: 38 26% 84%;
-  --input: 38 26% 84%;
-  --ring: 16 52% 49%;
+  --background: 45 100% 92%;
+  --foreground: 34 21% 6%;
+  --card: 47 100% 98%;
+  --card-foreground: 34 21% 6%;
+  --primary: 9 100% 59%;
+  --primary-foreground: 34 21% 6%;
+  --secondary: 182 81% 52%;
+  --secondary-foreground: 34 21% 6%;
+  --muted: 45 62% 87%;
+  --muted-foreground: 40 14% 32%;
+  --accent: 77 100% 62%;
+  --accent-foreground: 34 21% 6%;
+  --border: 34 21% 6%;
+  --input: 34 21% 6%;
+  --ring: 261 86% 59%;
+
+  --ink: #14110d;
+  --coral: #ff4d2e;
+  --pink: #ff2e93;
+  --lime: #c7ff3d;
+  --cyan: #22e0e8;
+  --violet: #7a3cf0;
+  --marigold: #ffc53d;
 }
 
 * {
@@ -27,7 +41,7 @@
 html {
   min-width: 320px;
   scroll-behavior: auto;
-  background: #f7f4ec;
+  background: #fff3d6;
 }
 
 body {
@@ -37,15 +51,31 @@ body {
   overscroll-behavior-y: none;
   -webkit-text-size-adjust: 100%;
   background:
-    radial-gradient(circle at 22% -10%, rgba(201, 100, 66, 0.08), transparent 32rem),
-    radial-gradient(circle at 92% 8%, rgba(169, 154, 107, 0.10), transparent 30rem),
-    linear-gradient(180deg, #f9f6ef 0%, #f7f4ec 48%, #f3efe3 100%);
+    radial-gradient(circle at 18% -8%, rgba(255, 77, 46, 0.22), transparent 30rem),
+    radial-gradient(circle at 88% 6%, rgba(34, 224, 232, 0.24), transparent 28rem),
+    radial-gradient(circle at 70% 55%, rgba(255, 46, 147, 0.14), transparent 32rem),
+    radial-gradient(circle at 10% 88%, rgba(199, 255, 61, 0.22), transparent 30rem),
+    linear-gradient(180deg, #fff7e2 0%, #fff3d6 45%, #ffeccb 100%);
   color: hsl(var(--foreground));
+  font-feature-settings: "ss01", "ss03";
 }
 
-body::selection {
-  background: rgba(201, 100, 66, 0.22);
-  color: #28241d;
+/* Fixed grain + halftone dots over everything — the maximalist texture layer. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(20, 17, 13, 0.14) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  mix-blend-mode: multiply;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
 }
 
 a {
@@ -66,37 +96,228 @@ canvas {
   touch-action: pan-y;
 }
 
+/* Chunky candy scrollbar. */
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: #ffeccb;
+  border-left: 3px solid var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--coral);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink);
+}
+
 @layer utilities {
+  /* ---- Surfaces ------------------------------------------------------- */
+
+  /* Powers <Card>. No longer glass — a hard-outlined paper block. */
   .glass-panel {
-    border: 1px solid rgba(40, 36, 29, 0.08);
-    background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.28)),
-      rgba(255, 253, 248, 0.72);
-    box-shadow: 0 20px 60px rgba(70, 55, 30, 0.10);
-    backdrop-filter: blur(18px);
+    border: 3px solid var(--ink);
+    background: hsl(var(--card));
+    box-shadow: 5px 5px 0 0 var(--ink);
   }
 
+  .brutal-card {
+    border: 3px solid var(--ink);
+    background: hsl(var(--card));
+    box-shadow: 6px 6px 0 0 var(--ink);
+    transition:
+      transform 0.18s cubic-bezier(0.34, 1.4, 0.64, 1),
+      box-shadow 0.18s ease;
+  }
+
+  .brutal-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 0 var(--ink);
+  }
+
+  /* Was a faint holographic hairline; now a hard outline with a colour
+     shim peeking out behind it. */
   .hologram-border {
     position: relative;
     isolation: isolate;
-    border: 1px solid rgba(201, 100, 66, 0.22);
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 0 var(--coral);
   }
 
+  /* Neo-brutalist press: the shadow collapses under the element. */
+  .press {
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--ink) !important;
+  }
+
+  /* ---- Type ----------------------------------------------------------- */
+
   .text-gradient {
-    background: linear-gradient(100deg, #28241d 5%, #c96442 46%, #a99a6b 92%);
-    background-size: 200% 100%;
+    background: linear-gradient(
+      100deg,
+      #ff4d2e 0%,
+      #ff2e93 26%,
+      #7a3cf0 48%,
+      #22e0e8 72%,
+      #c7ff3d 100%
+    );
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: shimmer 9s linear infinite;
   }
 
+  /* Outlined display type — pure Y2K poster energy. */
+  .text-outline {
+    color: hsl(var(--card));
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+  }
+
+  .text-shadow-pop {
+    text-shadow:
+      3px 3px 0 var(--ink),
+      6px 6px 0 rgba(255, 77, 46, 0.35);
+  }
+
+  .fluid-display {
+    font-size: clamp(2.25rem, 8.5vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .fluid-heading {
+    font-size: clamp(1.75rem, 5.6vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+  }
+
+  .fluid-sub {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+  }
+
+  /* ---- Patterns ------------------------------------------------------- */
+
+  /* Was a faint line grid; now a checkerboard tile. */
   .grid-mask {
     background-image:
-      linear-gradient(rgba(40, 36, 29, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(40, 36, 29, 0.05) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(to bottom, transparent, black 20%, black 70%, transparent);
+      linear-gradient(
+        45deg,
+        rgba(20, 17, 13, 0.09) 25%,
+        transparent 25% 75%,
+        rgba(20, 17, 13, 0.09) 75%
+      ),
+      linear-gradient(
+        45deg,
+        rgba(20, 17, 13, 0.09) 25%,
+        transparent 25% 75%,
+        rgba(20, 17, 13, 0.09) 75%
+      );
+    background-size: 28px 28px;
+    background-position:
+      0 0,
+      14px 14px;
+    mask-image: linear-gradient(to bottom, transparent, black 18%, black 72%, transparent);
   }
+
+  .pattern-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(20, 17, 13, 0.12) 0 8px,
+      transparent 8px 16px
+    );
+  }
+
+  .pattern-dots {
+    background-image: radial-gradient(rgba(20, 17, 13, 0.22) 2px, transparent 2.2px);
+    background-size: 16px 16px;
+  }
+
+  .rainbow-bar {
+    background: linear-gradient(
+      90deg,
+      #ff4d2e 0 20%,
+      #ffc53d 20% 40%,
+      #c7ff3d 40% 60%,
+      #22e0e8 60% 80%,
+      #ff2e93 80% 100%
+    );
+  }
+
+  /* ---- Stickers & marquee -------------------------------------------- */
+
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 0 var(--ink);
+    transform: rotate(var(--sticker-rotate, -3deg));
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* ---- 3D ------------------------------------------------------------- */
+
+  .scene-3d {
+    perspective: 1100px;
+    perspective-origin: 50% 50%;
+  }
+
+  /* Real 3D transform layering for cards — pairs with the WebGL scenes. */
+  .tilt-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .scene-3d:hover .tilt-3d {
+    transform: rotateX(6deg) rotateY(-8deg) translateZ(26px);
+  }
+
+  .layer-3d {
+    transform: translateZ(40px);
+    transform-style: preserve-3d;
+  }
+
+  /* Extruded slab — stacked hard shadows read as physical depth. */
+  .extrude {
+    box-shadow:
+      2px 2px 0 var(--ink),
+      4px 4px 0 var(--ink),
+      6px 6px 0 var(--ink),
+      8px 8px 0 var(--ink),
+      10px 10px 0 var(--ink);
+  }
+
+  .extrude-coral {
+    box-shadow:
+      2px 2px 0 #ff4d2e,
+      4px 4px 0 #ff4d2e,
+      6px 6px 0 var(--ink),
+      9px 9px 0 var(--ink);
+  }
+
+  /* ---- Layout --------------------------------------------------------- */
 
   .section-shell {
     position: relative;
@@ -113,23 +334,8 @@ canvas {
 
   @media (min-width: 768px) {
     .section-shell {
-      padding: 8rem 0;
+      padding: 7rem 0;
     }
-  }
-
-  /* Fluid heading helpers — scale smoothly between phone and desktop. */
-  .fluid-display {
-    font-size: clamp(2rem, 8vw, 4.5rem);
-    line-height: 1.05;
-  }
-
-  .fluid-heading {
-    font-size: clamp(1.5rem, 5vw, 2.75rem);
-    line-height: 1.12;
-  }
-
-  .fluid-sub {
-    font-size: clamp(0.95rem, 2.5vw, 1.125rem);
   }
 }
 
@@ -141,5 +347,9 @@ canvas {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .scene-3d:hover .tilt-3d {
+    transform: none;
   }
 }

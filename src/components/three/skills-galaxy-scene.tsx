@@ -14,7 +14,7 @@ function OrbitPath({ radius }: { radius: number }) {
   return (
     <mesh rotation={[Math.PI / 2, 0, 0]}>
       <torusGeometry args={[radius, 0.004, 6, 160]} />
-      <meshBasicMaterial color="#A99A6B" transparent opacity={0.22} />
+      <meshBasicMaterial color="#22E0E8" transparent opacity={0.22} />
     </mesh>
   );
 }
@@ -78,8 +78,8 @@ function SkillNode({
           type="button"
           className={`hidden rounded-md border px-2.5 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition sm:block ${
             selected
-              ? "border-primary/70 bg-primary/18 text-foreground shadow-glow"
-              : "border-border bg-card/80 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+              ? "border-border bg-pop-coral text-pop-ink shadow-brutal-sm"
+              : "border-border bg-card text-foreground hover:bg-pop-lime"
           }`}
           onClick={() => onSelect(skill)}
         >
@@ -113,8 +113,8 @@ function SkillGalaxy({
         <mesh>
           <sphereGeometry args={[0.4, 48, 48]} />
           <meshPhysicalMaterial
-            color="#3A2E1F"
-            emissive="#C96442"
+            color="#14110D"
+            emissive="#FF4D2E"
             emissiveIntensity={0.7}
             roughness={0.3}
             metalness={0.3}
@@ -123,7 +123,7 @@ function SkillGalaxy({
         </mesh>
         <mesh>
           <sphereGeometry args={[0.72, 48, 48]} />
-          <meshBasicMaterial color="#C96442" transparent opacity={0.07} />
+          <meshBasicMaterial color="#FF4D2E" transparent opacity={0.07} />
         </mesh>
         {[1.32, 1.78, 2.24, 2.7].map((radius) => (
           <OrbitPath key={radius} radius={radius} />
@@ -145,7 +145,7 @@ function SkillGalaxy({
           scale={[6, 4, 4]}
           size={1.6}
           speed={0.25}
-          color="#D9A05B"
+          color="#FFC53D"
           opacity={0.22}
         />
       ) : null}
@@ -171,8 +171,8 @@ export function SkillsGalaxyScene({
         gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.6} />
-        <pointLight position={[2.6, 3, 3]} intensity={2.6} color="#C96442" />
-        <pointLight position={[-3, -1, 2]} intensity={1.4} color="#A99A6B" />
+        <pointLight position={[2.6, 3, 3]} intensity={2.6} color="#FF4D2E" />
+        <pointLight position={[-3, -1, 2]} intensity={1.4} color="#22E0E8" />
         <SkillGalaxy selectedSkill={selectedSkill} onSelect={onSelect} quality={quality} />
         <OrbitControls
           enableZoom={false}

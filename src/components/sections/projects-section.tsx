@@ -30,18 +30,19 @@ export function ProjectsSection() {
           title="Project universe, each planet carrying a real engineering proof."
           description="The orbit now reflects Rishik's resume and public GitHub work: autonomous agents, compiler engineering, LLM evaluation, computer vision, developer intelligence, and distributed systems."
           align="center"
+          tone="marigold"
         />
 
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <motion.div
-            className="relative min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-violet backdrop-blur-xl"
+            className="relative min-w-0 overflow-hidden rounded-lg border-[3px] border-border bg-card shadow-brutal-lg"
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="absolute left-5 top-5 z-10 flex items-center gap-2 rounded-md border border-border bg-card/90 px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground backdrop-blur-xl">
-              <Orbit className="h-4 w-4 text-primary" aria-hidden="true" />
+            <div className="absolute left-5 top-5 z-10 flex -rotate-2 items-center gap-2 rounded-full border-[3px] border-border bg-pop-marigold px-3 py-1.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-pop-ink shadow-brutal-sm">
+              <Orbit className="h-4 w-4" aria-hidden="true" />
               Planetary View
             </div>
             <ProjectUniverseScene selectedIndex={selectedIndex} onSelect={setSelectedIndex} />
@@ -57,9 +58,19 @@ export function ProjectsSection() {
             transition={{ duration: 0.7 }}
           >
             <Badge variant="glow">{selectedProject.metric}</Badge>
-            <h3 className="mt-5 font-display text-4xl font-bold tracking-normal text-foreground">{selectedProject.title}</h3>
-            <p className="mt-2 text-lg font-medium text-portal-terracotta-dark">{selectedProject.tagline}</p>
-            <p className="mt-5 text-base leading-7 text-muted-foreground">{selectedProject.description}</p>
+            <h3
+              className="mt-5 font-display text-4xl font-bold text-foreground"
+              style={{ textShadow: `4px 4px 0 ${selectedProject.color}` }}
+            >
+              {selectedProject.title}
+            </h3>
+            <p
+              className="mt-3 inline-block rounded-md border-[3px] border-border px-2.5 py-1 font-display text-base font-bold text-pop-ink"
+              style={{ backgroundColor: selectedProject.accent }}
+            >
+              {selectedProject.tagline}
+            </p>
+            <p className="mt-5 text-base font-medium leading-7 text-muted-foreground">{selectedProject.description}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {selectedProject.stack.map((item) => (
                 <Badge key={item} variant="muted">
@@ -67,22 +78,27 @@ export function ProjectsSection() {
                 </Badge>
               ))}
             </div>
-            <div className="mt-8 grid grid-cols-2 gap-2">
-              {projects.map((project, index) => (
-                <button
-                  key={project.title}
-                  type="button"
-                  className={`rounded-md border px-3 py-3 text-left transition ${
-                    selectedIndex === index
-                      ? "border-primary/50 bg-primary/12 text-foreground"
-                      : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"
-                  }`}
-                  onClick={() => setSelectedIndex(index)}
-                >
-                  <span className="block text-sm font-semibold">{project.title}</span>
-                  <span className="mt-1 block text-xs text-muted-foreground">{project.metric}</span>
-                </button>
-              ))}
+            <div className="mt-8 grid grid-cols-2 gap-2.5">
+              {projects.map((project, index) => {
+                const active = selectedIndex === index;
+                return (
+                  <button
+                    key={project.title}
+                    type="button"
+                    aria-pressed={active}
+                    className={`rounded-md border-[3px] border-border px-3 py-3 text-left transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal ${
+                      active ? "text-pop-ink shadow-brutal" : "bg-card text-foreground shadow-brutal-sm"
+                    }`}
+                    style={active ? { backgroundColor: project.color } : undefined}
+                    onClick={() => setSelectedIndex(index)}
+                  >
+                    <span className="block font-display text-sm font-bold">{project.title}</span>
+                    <span className={`mt-1 block text-xs font-semibold ${active ? "" : "text-muted-foreground"}`}>
+                      {project.metric}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
               {selectedProject.repoUrl ? (
@@ -143,20 +159,22 @@ export function ProjectsSection() {
                 href={repo.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group rounded-md border border-border bg-card px-3 py-3 transition hover:border-primary/45 hover:bg-primary/10"
+                className="group rounded-md border-[3px] border-border bg-card px-3 py-3 shadow-brutal-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-pop-lime hover:shadow-brutal"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: Math.min(index * 0.025, 0.35), duration: 0.45 }}
               >
                 <span className="flex items-center justify-between gap-3">
-                  <span className="min-w-0 truncate text-sm font-semibold text-foreground/82 group-hover:text-foreground">
+                  <span className="min-w-0 truncate font-display text-sm font-bold text-foreground">
                     {repo.name}
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/60 group-hover:text-primary" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden="true" />
                 </span>
-                <span className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="rounded-sm border border-border bg-card px-1.5 py-0.5">{repo.language}</span>
+                <span className="mt-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-pop-ink">
+                  <span className="rounded-sm border-[3px] border-border bg-pop-cyan px-1.5 py-0.5 text-pop-ink">
+                    {repo.language}
+                  </span>
                   <span className="truncate">{repo.signal}</span>
                 </span>
               </motion.a>

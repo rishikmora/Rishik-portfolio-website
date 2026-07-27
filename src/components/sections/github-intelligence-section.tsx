@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
-import { GitFork, Github, Star, Users, Activity, ArrowUpRight, Radio } from "lucide-react";
+import { GitFork, Github, Star, Users, Activity, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,19 +17,19 @@ type GithubPayload = {
 };
 
 const LANG_COLORS: Record<string, string> = {
-  Python: "#8FA37E",
-  TypeScript: "#8A7B52",
-  JavaScript: "#D9A05B",
-  "C++": "#C96442",
-  HTML: "#A2451C",
-  Go: "#B5532F",
-  Dart: "#A99A6B",
-  Markdown: "#9C9284",
-  Shell: "#7A4A32",
+  Python: "#C7FF3D",
+  TypeScript: "#7A3CF0",
+  JavaScript: "#FFC53D",
+  "C++": "#FF4D2E",
+  HTML: "#FF8A3D",
+  Go: "#FF2E93",
+  Dart: "#22E0E8",
+  Markdown: "#FFEA3D",
+  Shell: "#0FA396",
 };
 
 function langColor(name: string) {
-  return LANG_COLORS[name] ?? "#A99A6B";
+  return LANG_COLORS[name] ?? "#22E0E8";
 }
 
 function AnimatedNumber({ value }: { value: number }) {
@@ -71,7 +71,7 @@ function ContributionHeatmap({ seed }: { seed: number }) {
     <div className="grid grid-flow-col grid-rows-7 gap-[3px]" aria-hidden="true">
       {cells.map((intensity, i) => {
         const level = intensity < 0.2 ? 0 : intensity < 0.45 ? 1 : intensity < 0.7 ? 2 : 3;
-        const bg = ["rgba(40,36,29,0.07)", "rgba(201,100,66,0.28)", "rgba(201,100,66,0.55)", "rgba(201,100,66,0.88)"][level];
+        const bg = ["rgba(20,17,13,0.10)", "rgba(255,77,46,0.35)", "rgba(255,46,147,0.7)", "rgba(199,255,61,1)"][level];
         return (
           <motion.span
             key={i}
@@ -112,10 +112,10 @@ export function GithubIntelligenceSection() {
   }, []);
 
   const stats = [
-    { label: "Public Repos", value: data?.profile.publicRepos ?? 19, icon: Github, tone: "#C96442" },
-    { label: "Total Stars", value: data?.totals.stars ?? 24, icon: Star, tone: "#D9A05B" },
-    { label: "Forks", value: data?.totals.forks ?? 8, icon: GitFork, tone: "#A99A6B" },
-    { label: "Followers", value: data?.profile.followers ?? 12, icon: Users, tone: "#8FA37E" },
+    { label: "Public Repos", value: data?.profile.publicRepos ?? 19, icon: Github, tone: "#FF4D2E" },
+    { label: "Total Stars", value: data?.totals.stars ?? 24, icon: Star, tone: "#FFC53D" },
+    { label: "Forks", value: data?.totals.forks ?? 8, icon: GitFork, tone: "#22E0E8" },
+    { label: "Followers", value: data?.profile.followers ?? 12, icon: Users, tone: "#C7FF3D" },
   ];
 
   const languages = data?.languages ?? [];
@@ -131,34 +131,42 @@ export function GithubIntelligenceSection() {
         />
 
         {/* Live status pill */}
-        <div className="mb-6 flex justify-center">
-          <span className="flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-xl">
-            <Radio className={`h-3.5 w-3.5 ${data?.source === "live" ? "text-emerald-600" : "text-amber-600"}`} aria-hidden="true" />
+        <div className="mb-8 flex justify-center">
+          <span className="flex -rotate-1 items-center gap-2 rounded-full border-[3px] border-border bg-card px-4 py-1.5 text-xs font-bold text-foreground shadow-brutal-sm">
+            <span
+              className={`inline-block h-2.5 w-2.5 rounded-full border-2 border-border ${
+                data?.source === "live" ? "bg-pop-lime" : "bg-pop-marigold"
+              } ${!loading ? "animate-pulse" : ""}`}
+              aria-hidden="true"
+            />
             {loading ? "Connecting to GitHub…" : data?.source === "live" ? "Live data · github.com/rishikmora" : "Cached snapshot"}
           </span>
         </div>
 
         {/* Stat cards */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
           {stats.map((s, i) => {
             const Icon = s.icon;
+            const tilt = i % 2 === 0 ? "-rotate-1" : "rotate-1";
             return (
               <motion.div
                 key={s.label}
                 {...hoverSound}
-                className="relative overflow-hidden rounded-xl border border-border bg-card p-5 backdrop-blur-xl"
+                className={`relative overflow-hidden rounded-xl border-[3px] border-border p-5 text-pop-ink shadow-brutal-lg ${tilt}`}
+                style={{ backgroundColor: s.tone }}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: i * 0.07, duration: 0.6 }}
-                whileHover={{ y: -4 }}
+                whileHover={{ y: -8, rotate: 0, scale: 1.03 }}
               >
-                <div className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${s.tone}, transparent)` }} />
-                <Icon className="mb-3 h-5 w-5" style={{ color: s.tone }} aria-hidden="true" />
-                <p className="font-display text-4xl font-bold text-foreground" style={{ textShadow: `0 0 20px ${s.tone}33` }}>
+                <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-md border-[3px] border-border bg-card shadow-brutal-sm">
+                  <Icon className="h-5 w-5 text-foreground" aria-hidden="true" />
+                </span>
+                <p className="font-display text-4xl font-bold">
                   {loading ? <span className="opacity-40">—</span> : <AnimatedNumber value={s.value} />}
                 </p>
-                <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
+                <p className="mt-1 text-sm font-bold">{s.label}</p>
               </motion.div>
             );
           })}
@@ -167,14 +175,14 @@ export function GithubIntelligenceSection() {
         <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
           {/* Languages */}
           <motion.div
-            className="rounded-xl border border-border bg-card p-6 backdrop-blur-xl"
+            className="rounded-xl border-[3px] border-border bg-card p-6 shadow-brutal-lg"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7 }}
           >
-            <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-              <Activity className="h-4 w-4 text-primary" aria-hidden="true" />
+            <div className="mb-5 flex items-center gap-2 font-display text-sm font-bold text-foreground">
+              <Activity className="h-4 w-4 text-foreground" aria-hidden="true" />
               Language Distribution
             </div>
             {loading ? (
@@ -194,9 +202,9 @@ export function GithubIntelligenceSection() {
                       </span>
                       <span className="text-muted-foreground">{lang.percent}%</span>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-border">
+                    <div className="h-3.5 overflow-hidden rounded-full border-[3px] border-border bg-card">
                       <motion.div
-                        className="h-full rounded-full"
+                        className="h-full"
                         style={{ backgroundColor: langColor(lang.name) }}
                         initial={{ width: 0 }}
                         whileInView={{ width: `${lang.percent}%` }}
@@ -212,14 +220,14 @@ export function GithubIntelligenceSection() {
 
           {/* Activity heatmap */}
           <motion.div
-            className="flex flex-col rounded-xl border border-border bg-card p-6 backdrop-blur-xl"
+            className="flex flex-col rounded-xl border-[3px] border-border bg-card p-6 shadow-brutal-lg"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-              <Github className="h-4 w-4 text-primary" aria-hidden="true" />
+            <div className="mb-5 flex items-center gap-2 font-display text-sm font-bold text-foreground">
+              <Github className="h-4 w-4 text-foreground" aria-hidden="true" />
               Contribution Rhythm
             </div>
             <div className="flex flex-1 items-center overflow-x-auto">
@@ -231,7 +239,7 @@ export function GithubIntelligenceSection() {
                 <span
                   key={l}
                   className="h-2.5 w-2.5 rounded-[2px]"
-                  style={{ backgroundColor: ["rgba(40,36,29,0.07)", "rgba(201,100,66,0.28)", "rgba(201,100,66,0.55)", "rgba(201,100,66,0.88)"][l] }}
+                  style={{ backgroundColor: ["rgba(20,17,13,0.10)", "rgba(255,77,46,0.35)", "rgba(255,46,147,0.7)", "rgba(199,255,61,1)"][l] }}
                 />
               ))}
               <span>More</span>
@@ -241,7 +249,7 @@ export function GithubIntelligenceSection() {
 
         {/* Top repos */}
         <motion.div
-          className="mt-4 rounded-xl border border-border bg-card p-5 backdrop-blur-xl"
+          className="mt-4 rounded-xl border-[3px] border-border bg-card p-5 shadow-brutal-lg"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -264,7 +272,7 @@ export function GithubIntelligenceSection() {
                 target="_blank"
                 rel="noreferrer"
                 {...hoverSound}
-                className="group rounded-lg border border-border bg-card p-3.5 transition hover:border-primary/40 hover:bg-primary/8"
+                className="group rounded-lg border-[3px] border-border bg-card p-3.5 shadow-brutal-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-pop-lime hover:shadow-brutal"
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -274,7 +282,7 @@ export function GithubIntelligenceSection() {
                   <span className="min-w-0 truncate text-sm font-semibold text-foreground/85 group-hover:text-foreground">
                     {repo.name}
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/60 group-hover:text-primary" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/60 group-hover:text-foreground" aria-hidden="true" />
                 </div>
                 {repo.description ? (
                   <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-muted-foreground">{repo.description}</p>
@@ -299,7 +307,7 @@ export function GithubIntelligenceSection() {
             ))}
             {loading
               ? [0, 1, 2, 3, 4, 5].map((i) => (
-                  <div key={i} className="h-24 animate-pulse rounded-lg border border-border bg-card" />
+                  <div key={i} className="h-24 animate-pulse rounded-lg border-[3px] border-border bg-muted" />
                 ))
               : null}
           </div>

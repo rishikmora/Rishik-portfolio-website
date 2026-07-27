@@ -26,6 +26,9 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   return <motion.span ref={ref}>{rounded}</motion.span>;
 }
 
+const metricTiles = ["bg-pop-lime", "bg-pop-cyan", "bg-pop-marigold", "bg-pop-pink"];
+const panelTiles = ["bg-pop-marigold", "bg-pop-cyan", "bg-pop-lime", "bg-pop-pink"];
+
 export function AIDashboardSection() {
   return (
     <section id="dashboard" className="section-shell">
@@ -35,38 +38,41 @@ export function AIDashboardSection() {
           title="A holographic command center built from the resume's real numbers."
           description="The dashboard turns project facts into a product cockpit: public repositories, annotated ML data, model improvement, users, agent systems, and deployment readiness."
           align="center"
+          tone="pink"
         />
 
-        <div className="grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="grid gap-6 lg:grid-cols-[1.08fr_0.92fr]">
           <motion.div
-            className="relative overflow-hidden rounded-lg border border-border bg-card p-5 backdrop-blur-xl"
+            className="relative overflow-hidden rounded-lg border-[3px] border-border bg-card p-5 shadow-brutal-lg"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(201,100,66,0.05),transparent)] opacity-70 animate-scan" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(255,77,46,0.10),transparent)] opacity-70 animate-scan" />
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
                 <Badge variant="glow">Operations Layer</Badge>
-                <h3 className="mt-4 font-display text-2xl font-semibold tracking-normal text-foreground">Rishik Intelligence Grid</h3>
+                <h3 className="mt-4 font-display text-2xl font-bold text-foreground">Rishik Intelligence Grid</h3>
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-md border border-primary/30 bg-primary/10">
-                <RadioTower className="h-6 w-6 text-primary" aria-hidden="true" />
+              <div className="flex h-12 w-12 rotate-[-6deg] items-center justify-center rounded-md border-[3px] border-border bg-pop-lime shadow-brutal-sm">
+                <RadioTower className="h-6 w-6 text-pop-ink" aria-hidden="true" />
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              {dashboardMetrics.map((metric) => (
-                <div key={metric.label} className="rounded-lg border border-border bg-muted/60 p-4">
-                  <p className="text-sm text-muted-foreground">{metric.label}</p>
-                  <p className="mt-3 font-display text-4xl font-bold tracking-normal text-foreground" style={{ textShadow: `0 0 18px ${metric.tone}33` }}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {dashboardMetrics.map((metric, index) => (
+                <div
+                  key={metric.label}
+                  className={`rounded-lg border-[3px] border-border p-4 text-pop-ink shadow-brutal-sm ${metricTiles[index % metricTiles.length]}`}
+                >
+                  <p className="text-sm font-bold">{metric.label}</p>
+                  <p className="mt-3 font-display text-4xl font-bold">
                     <Counter value={metric.value} suffix={metric.suffix} />
                   </p>
-                  <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-border">
+                  <div className="mt-4 h-3 overflow-hidden rounded-full border-[3px] border-border bg-card">
                     <motion.div
-                      className="h-full rounded-full"
+                      className="h-full"
                       style={{ backgroundColor: metric.tone }}
                       initial={{ width: 0 }}
                       whileInView={{ width: `${Math.min(metric.value * 8, 100)}%` }}
@@ -78,9 +84,9 @@ export function AIDashboardSection() {
               ))}
             </div>
 
-            <div className="mt-5 rounded-lg border border-border bg-muted/60 p-4">
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                <Activity className="h-4 w-4 text-primary" aria-hidden="true" />
+            <div className="mt-5 rounded-lg border-[3px] border-border bg-pop-cream p-4 shadow-brutal-sm">
+              <div className="mb-4 flex items-center gap-2 font-display text-sm font-bold text-foreground">
+                <Activity className="h-4 w-4" aria-hidden="true" />
                 Active Pipeline
               </div>
               <div className="space-y-3">
@@ -89,7 +95,7 @@ export function AIDashboardSection() {
                     <span>{label}</span>
                     <div className="h-2 overflow-hidden rounded-full bg-border">
                       <motion.div
-                        className="h-full rounded-full bg-gradient-to-r from-primary via-portal-terracotta-dark to-portal-sand"
+                        className="h-full rounded-full rainbow-bar"
                         initial={{ width: "8%" }}
                         whileInView={{ width: `${78 + index * 5}%` }}
                         viewport={{ once: true }}
@@ -108,7 +114,7 @@ export function AIDashboardSection() {
               return (
                 <motion.div
                   key={panel.label}
-                  className="rounded-lg border border-border bg-card p-5 backdrop-blur-xl"
+                  className={`rounded-lg border-[3px] border-border p-5 text-pop-ink shadow-brutal transition-transform duration-200 hover:-translate-y-1 ${panelTiles[index % panelTiles.length]}`}
                   initial={{ opacity: 0, x: 26 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
@@ -116,38 +122,38 @@ export function AIDashboardSection() {
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-sm uppercase tracking-[0.16em] text-muted-foreground">{panel.label}</p>
-                      <p className="mt-2 font-display text-2xl font-semibold tracking-normal text-foreground">{panel.value}</p>
+                      <p className="font-display text-sm font-bold uppercase tracking-[0.16em]">{panel.label}</p>
+                      <p className="mt-2 font-display text-2xl font-bold">{panel.value}</p>
                     </div>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-md border border-primary/28 bg-primary/10">
-                      <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
+                    <div className="flex h-12 w-12 rotate-[-6deg] items-center justify-center rounded-md border-[3px] border-border bg-card shadow-brutal-sm">
+                      <Icon className="h-6 w-6 text-foreground" aria-hidden="true" />
                     </div>
                   </div>
                 </motion.div>
               );
             })}
             <motion.div
-              className="rounded-lg border border-border bg-card p-5 backdrop-blur-xl"
+              className="rounded-lg border-[3px] border-border bg-pop-ink p-5 text-pop-cream shadow-brutal-lg"
               initial={{ opacity: 0, x: 26 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ delay: 0.32, duration: 0.65 }}
             >
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                <BrainCircuit className="h-4 w-4 text-primary" aria-hidden="true" />
+              <div className="mb-4 flex items-center gap-2 font-display text-sm font-bold text-pop-cream">
+                <BrainCircuit className="h-4 w-4" aria-hidden="true" />
                 Neural Trace
               </div>
               <div className="grid grid-cols-12 gap-1.5">
                 {Array.from({ length: 72 }, (_, index) => (
                   <motion.span
                     key={index}
-                    className="h-6 rounded-sm bg-primary/10"
-                    animate={{ opacity: [0.25, 1, 0.25], backgroundColor: ["rgba(201,100,66,0.12)", "rgba(169,154,107,0.4)", "rgba(143,163,126,0.25)"] }}
+                    className="h-6 rounded-sm bg-pop-lime"
+                    animate={{ opacity: [0.25, 1, 0.25], backgroundColor: ["rgba(255,77,46,0.35)", "rgba(34,224,232,0.6)", "rgba(199,255,61,0.55)"] }}
                     transition={{ duration: 1.8, repeat: Infinity, delay: index * 0.025 }}
                   />
                 ))}
               </div>
-              <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-pop-cream/80">
                 <Cpu className="h-4 w-4" aria-hidden="true" />
                 Reasoning loop synchronized
               </div>

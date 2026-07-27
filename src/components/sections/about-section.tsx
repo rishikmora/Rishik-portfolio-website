@@ -1,25 +1,17 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { BrainCircuit, Cpu, Layers3, Zap } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { resumeHighlights } from "@/lib/data";
 
-const PortraitParallax = dynamic(
-  () => import("@/components/three/portrait-parallax").then((mod) => mod.PortraitParallax),
-  {
-    ssr: false,
-    loading: () => <div className="h-[440px] w-full animate-pulse rounded-lg border border-border bg-card" />,
-  },
-);
-
 const traits = [
-  { label: "LLM Systems", icon: BrainCircuit },
-  { label: "Full Stack Delivery", icon: Layers3 },
-  { label: "Computer Vision", icon: Zap },
-  { label: "Compiler Engineering", icon: Cpu },
+  { label: "LLM Systems", icon: BrainCircuit, tint: "bg-pop-lime", tilt: "-rotate-1" },
+  { label: "Full Stack Delivery", icon: Layers3, tint: "bg-pop-cyan", tilt: "rotate-1" },
+  { label: "Computer Vision", icon: Zap, tint: "bg-pop-marigold", tilt: "rotate-1" },
+  { label: "Compiler Engineering", icon: Cpu, tint: "bg-pop-pink", tilt: "-rotate-1" },
 ];
 
 export function AboutSection() {
@@ -35,8 +27,22 @@ export function AboutSection() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="absolute inset-x-10 bottom-10 h-28 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
-            <PortraitParallax className="h-[440px] w-full min-w-0 sm:h-[520px]" />
+            {/* Offset backing plates read as physical layers behind the canvas. */}
+            <div
+              className="absolute inset-0 translate-x-4 translate-y-4 -rotate-2 rounded-2xl border-[3px] border-border bg-pop-cyan"
+              aria-hidden="true"
+            />
+            <div className="relative overflow-hidden rounded-2xl border-[3px] border-border bg-card">
+              {/* Full frame — no crop, no zoom. Intrinsic 3:4 ratio preserved. */}
+              <Image
+                src="/rishik-fest.jpg"
+                alt="Rishik Mora at a college fest wearing sunglasses"
+                width={3000}
+                height={4000}
+                sizes="(max-width: 1024px) 90vw, 45vw"
+                className="h-auto w-full min-w-0"
+              />
+            </div>
           </motion.div>
 
           <div>
@@ -44,6 +50,7 @@ export function AboutSection() {
               eyebrow="About Me"
               title="A CSE builder turning AI ambition into working systems."
               description="Rishik Mora is a CMR College of Engineering and Technology CSE student and Hexart Full Stack Developer and ML Intern, with a portfolio spanning autonomous agents, LLM evals, computer vision, compilers, and developer intelligence."
+              tone="cyan"
               className="mx-0 mb-8"
             />
             <motion.div
@@ -61,22 +68,33 @@ export function AboutSection() {
                 return (
                   <motion.div
                     key={trait.label}
-                    className="hologram-border rounded-lg bg-card p-4 backdrop-blur-xl"
+                    className={`rounded-lg border-[3px] border-border p-4 text-pop-ink shadow-brutal transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 ${trait.tint} ${trait.tilt}`}
                     variants={{
                       hidden: { opacity: 0, y: 20 },
                       show: { opacity: 1, y: 0 },
                     }}
                   >
-                    <Icon className="mb-4 h-5 w-5 text-primary" aria-hidden="true" />
-                    <p className="font-display text-lg font-semibold text-foreground">{trait.label}</p>
+                    <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-md border-[3px] border-border bg-card">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <p className="font-display text-lg font-bold">{trait.label}</p>
                   </motion.div>
                 );
               })}
             </motion.div>
-            <div className="mt-6 space-y-2 rounded-lg border border-border bg-card p-4 backdrop-blur-xl">
+            <div className="relative mt-6 space-y-3 rounded-lg border-[3px] border-border bg-card p-5 shadow-brutal-lg">
+              <div
+                className="absolute -right-3 -top-4 rotate-[8deg] rounded-full border-[3px] border-border bg-pop-violet px-3 py-1 font-display text-xs font-bold uppercase text-pop-paper shadow-brutal-sm"
+                aria-hidden="true"
+              >
+                Receipts
+              </div>
               {resumeHighlights.map((highlight) => (
-                <div key={highlight} className="flex gap-3 text-sm leading-6 text-muted-foreground">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-glow" aria-hidden="true" />
+                <div key={highlight} className="flex gap-3 text-sm font-medium leading-6 text-foreground">
+                  <span
+                    className="mt-1.5 h-3 w-3 shrink-0 rounded-full border-[3px] border-border bg-pop-lime"
+                    aria-hidden="true"
+                  />
                   <span>{highlight}</span>
                 </div>
               ))}

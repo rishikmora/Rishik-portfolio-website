@@ -34,12 +34,12 @@ function buildPlaceholderTexture(): THREE.CanvasTexture {
   ctx.clip();
 
   const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-  gradient.addColorStop(0, "#EFE6D6");
-  gradient.addColorStop(1, "#D9C7A8");
+  gradient.addColorStop(0, "#FFE9B0");
+  gradient.addColorStop(1, "#FFC53D");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.fillStyle = "rgba(201, 100, 66, 0.82)";
+  ctx.fillStyle = "rgba(255, 77, 46, 0.9)";
   ctx.font = `600 ${size * 0.22}px serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -84,7 +84,7 @@ function TiltCard({ texture }: { texture: THREE.CanvasTexture }) {
     <group ref={group}>
       <mesh position={[0, 0, -0.03]}>
         <planeGeometry args={[CARD_WIDTH * 1.03, CARD_HEIGHT * 1.03]} />
-        <meshBasicMaterial color="#28241D" transparent opacity={0.1} />
+        <meshBasicMaterial color="#14110D" transparent opacity={0.1} />
       </mesh>
       <mesh>
         <planeGeometry args={[CARD_WIDTH, CARD_HEIGHT]} />
@@ -139,11 +139,11 @@ export function PortraitParallax({ className }: { className?: string }) {
         gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.75} />
-        <pointLight position={[2.2, 2, 2.5]} intensity={3} color="#C96442" />
-        <pointLight position={[-2.4, -1.2, 1.6]} intensity={1.4} color="#A99A6B" />
+        <pointLight position={[2.2, 2, 2.5]} intensity={3} color="#FF4D2E" />
+        <pointLight position={[-2.4, -1.2, 1.6]} intensity={1.4} color="#22E0E8" />
         <PhotoCard src={PHOTO_SRC} />
         {quality.effectsEnabled ? (
-          <ContactShadows position={[0, -1.4, 0]} opacity={0.2} blur={2.6} scale={4} color="#28241D" />
+          <ContactShadows position={[0, -1.4, 0]} opacity={0.2} blur={2.6} scale={4} color="#14110D" />
         ) : null}
       </Canvas>
     </div>

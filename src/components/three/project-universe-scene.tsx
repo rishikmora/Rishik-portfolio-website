@@ -19,10 +19,10 @@ function createPlanetTexture(color: string, accent: string) {
   if (!ctx) return null;
 
   const gradient = ctx.createRadialGradient(92, 82, 12, 128, 128, 168);
-  gradient.addColorStop(0, "#FFFDF8");
+  gradient.addColorStop(0, "#FFFDF6");
   gradient.addColorStop(0.16, accent);
   gradient.addColorStop(0.46, color);
-  gradient.addColorStop(1, "#2B2419");
+  gradient.addColorStop(1, "#14110D");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 256, 256);
 
@@ -113,8 +113,8 @@ function Planet({
           type="button"
           className={`hidden min-w-[8rem] rounded-md border px-2.5 py-1.5 text-center font-display text-[10px] font-semibold uppercase tracking-[0.12em] backdrop-blur-md transition sm:block ${
             selected
-              ? "border-primary/70 bg-primary/18 text-foreground shadow-glow"
-              : "border-border bg-card/85 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+              ? "border-border bg-pop-coral text-pop-ink shadow-brutal-sm"
+              : "border-border bg-card text-foreground hover:bg-pop-lime"
           }`}
           onClick={() => onSelect(index)}
         >
@@ -133,8 +133,8 @@ function CoreOrb() {
       <mesh>
         <sphereGeometry args={[0.36, 48, 48]} />
         <meshPhysicalMaterial
-          color="#3A2E1F"
-          emissive="#C96442"
+          color="#14110D"
+          emissive="#FF4D2E"
           emissiveIntensity={0.7}
           roughness={0.3}
           metalness={0.3}
@@ -144,7 +144,7 @@ function CoreOrb() {
       {CORE_RINGS.map((radius, index) => (
         <mesh key={radius} rotation={[Math.PI / 2, 0, index * 0.25]}>
           <torusGeometry args={[radius, 0.0035, 6, 180]} />
-          <meshBasicMaterial color={index % 2 ? "#A99A6B" : "#C96442"} transparent opacity={0.16} />
+          <meshBasicMaterial color={index % 2 ? "#22E0E8" : "#FF4D2E"} transparent opacity={0.16} />
         </mesh>
       ))}
     </>
@@ -161,7 +161,7 @@ function ProjectMonitor({ videoUrl }: { videoUrl: string }) {
     <group>
       <mesh position={[0, 0, -0.03]}>
         <boxGeometry args={[1.02, 0.68, 0.06]} />
-        <meshStandardMaterial color="#3A2E1F" roughness={0.5} metalness={0.4} />
+        <meshStandardMaterial color="#14110D" roughness={0.5} metalness={0.4} />
       </mesh>
       <mesh position={[0, 0, 0.01]}>
         <planeGeometry args={[0.92, 0.58]} />
@@ -170,7 +170,7 @@ function ProjectMonitor({ videoUrl }: { videoUrl: string }) {
       {CORE_RINGS.map((radius, index) => (
         <mesh key={radius} rotation={[Math.PI / 2, 0, index * 0.25]}>
           <torusGeometry args={[radius, 0.0035, 6, 180]} />
-          <meshBasicMaterial color={index % 2 ? "#A99A6B" : "#C96442"} transparent opacity={0.16} />
+          <meshBasicMaterial color={index % 2 ? "#22E0E8" : "#FF4D2E"} transparent opacity={0.16} />
         </mesh>
       ))}
     </group>
@@ -221,7 +221,7 @@ function ProjectSystem({
           scale={[7, 4.5, 4.5]}
           size={1.6}
           speed={0.2}
-          color="#D9A05B"
+          color="#FFC53D"
           opacity={0.2}
         />
       ) : null}
@@ -247,8 +247,8 @@ export function ProjectUniverseScene({
         gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.65} />
-        <pointLight position={[3.4, 4, 4]} intensity={2.8} color="#C96442" />
-        <pointLight position={[-4, -1, 3]} intensity={1.6} color="#A99A6B" />
+        <pointLight position={[3.4, 4, 4]} intensity={2.8} color="#FF4D2E" />
+        <pointLight position={[-4, -1, 3]} intensity={1.6} color="#22E0E8" />
         <ProjectSystem selectedIndex={selectedIndex} onSelect={onSelect} quality={quality} />
         <OrbitControls
           enableZoom={false}

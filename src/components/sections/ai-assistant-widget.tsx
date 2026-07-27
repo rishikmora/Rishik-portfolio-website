@@ -142,30 +142,30 @@ export function AIAssistantWidget() {
           <motion.div
             role="dialog"
             aria-label="RiMo AI assistant"
-            className="mb-3 flex h-[min(34rem,calc(100dvh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card/95 shadow-glow-strong backdrop-blur-2xl"
+            className="mb-3 flex h-[min(34rem,calc(100dvh-7rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border-[3px] border-border bg-card shadow-brutal-xl"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 border-b-[3px] border-border bg-pop-coral px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-primary/30 bg-primary/10">
-                  <Bot className="h-4 w-4 text-primary" aria-hidden="true" />
-                  <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/70" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span className="relative flex h-9 w-9 rotate-[-6deg] items-center justify-center rounded-lg border-[3px] border-border bg-card shadow-brutal-sm">
+                  <Bot className="h-4 w-4 text-foreground" aria-hidden="true" />
+                  <span className="absolute -right-1 -top-1 flex h-3 w-3">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pop-lime" />
+                    <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-border bg-pop-lime" />
                   </span>
                 </span>
                 <div>
-                  <p className="font-display text-sm font-semibold text-foreground">RiMo AI</p>
-                  <p className="text-[11px] text-portal-terracotta-dark/70">Ask about Rishik</p>
+                  <p className="font-display text-sm font-bold text-pop-ink">RiMo AI</p>
+                  <p className="text-[11px] font-semibold text-pop-ink/70">Ask about Rishik</p>
                 </div>
               </div>
               <button
                 type="button"
-                className="rounded-md p-2 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                className="rounded-md border-[3px] border-border bg-card p-1.5 text-foreground shadow-brutal-sm transition hover:bg-pop-marigold"
                 onClick={toggleOpen}
                 aria-label="Close assistant"
               >
@@ -187,7 +187,7 @@ export function AIAssistantWidget() {
                       key={p}
                       type="button"
                       onClick={() => ask(p)}
-                      className="block w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-left text-[13px] text-muted-foreground transition hover:border-primary/40 hover:bg-primary/10 hover:text-foreground"
+                      className="block w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-left text-[13px] text-muted-foreground transition hover:border-border hover:bg-pop-lime hover:text-foreground"
                       initial={{ opacity: 0, x: 12 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.15 + i * 0.06 }}
@@ -204,7 +204,7 @@ export function AIAssistantWidget() {
               href={RESUME_URL}
               download
               onClick={() => play("click")}
-              className="mx-4 mb-2 flex items-center justify-center gap-2 rounded-lg border border-primary/25 bg-primary/8 px-3 py-2 text-[13px] font-semibold text-portal-terracotta-dark transition hover:bg-primary/14"
+              className="mx-4 mb-2 flex items-center justify-center gap-2 rounded-lg border border-border bg-pop-lime px-3 py-2 text-[13px] font-semibold text-foreground transition hover:bg-pop-lime"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download résumé
@@ -212,7 +212,7 @@ export function AIAssistantWidget() {
 
             {/* Composer */}
             <div className="border-t border-border bg-muted/20 p-3">
-              <div className="flex items-end gap-2 rounded-xl border border-border bg-muted/50 px-3 py-2 focus-within:border-primary/40">
+              <div className="flex items-end gap-2 rounded-xl border border-border bg-muted/50 px-3 py-2 focus-within:border-border">
                 <textarea
                   ref={inputRef}
                   value={input}
@@ -232,7 +232,7 @@ export function AIAssistantWidget() {
                   type="button"
                   onClick={() => ask(input)}
                   disabled={!input.trim() || streaming}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/15 text-portal-terracotta-dark transition hover:bg-primary/25 disabled:opacity-40"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-pop-lime text-foreground transition hover:bg-pop-marigold disabled:opacity-40"
                   aria-label="Send message"
                 >
                   {streaming ? (
@@ -253,14 +253,14 @@ export function AIAssistantWidget() {
         onClick={toggleOpen}
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.94 }}
-        className="group flex items-center gap-2 rounded-full border border-primary/30 bg-card/95 py-3 pl-3 pr-4 shadow-glow backdrop-blur-2xl transition hover:border-primary/55 hover:bg-primary/10"
+        className="group flex items-center gap-2 rounded-full border-[3px] border-border bg-pop-coral py-3 pl-3 pr-4 text-pop-ink shadow-brutal-lg transition hover:bg-pop-lime"
         aria-label="Open RiMo AI assistant"
         aria-expanded={open}
       >
-        <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-primary/40 bg-primary/15">
-          <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
+        <span className="relative flex h-8 w-8 rotate-[-6deg] items-center justify-center rounded-full border-[3px] border-border bg-card shadow-brutal-sm transition-transform group-hover:rotate-0">
+          <Sparkles className="h-4 w-4 text-foreground" aria-hidden="true" />
         </span>
-        <span className="font-display text-sm font-semibold text-foreground">
+        <span className="font-display text-sm font-bold">
           Ask Rishik AI
         </span>
       </motion.button>
@@ -282,7 +282,7 @@ function MessageBubble({ msg, streaming }: { msg: Msg; streaming: boolean }) {
       <div
         className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
           isUser
-            ? "border border-primary/25 bg-primary/12 text-foreground"
+            ? "border border-border bg-pop-lime text-foreground"
             : "border border-border bg-muted/40 text-foreground/85"
         }`}
       >
@@ -291,7 +291,7 @@ function MessageBubble({ msg, streaming }: { msg: Msg; streaming: boolean }) {
             {[0, 1, 2].map((i) => (
               <motion.span
                 key={i}
-                className="h-1.5 w-1.5 rounded-full bg-primary/70"
+                className="h-1.5 w-1.5 rounded-full bg-pop-coral"
                 animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
                 transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
               />

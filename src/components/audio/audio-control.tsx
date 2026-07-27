@@ -19,7 +19,7 @@ export function AudioControl() {
       <AnimatePresence>
         {enabled && showSlider ? (
           <motion.div
-            className="flex items-center rounded-lg border border-border bg-card/95 px-3 py-2.5 shadow-glow backdrop-blur-2xl"
+            className="flex items-center rounded-lg border-[3px] border-border bg-card px-3 py-2.5 shadow-brutal"
             initial={{ opacity: 0, x: -8, width: 0 }}
             animate={{ opacity: 1, x: 0, width: "auto" }}
             exit={{ opacity: 0, x: -8, width: 0 }}
@@ -33,7 +33,7 @@ export function AudioControl() {
               value={volume}
               onChange={(e) => setVolume(parseFloat(e.target.value))}
               aria-label="Ambient volume"
-              className="h-1 w-24 cursor-pointer appearance-none rounded-full bg-border accent-primary [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary"
+              className="h-2 w-24 cursor-pointer appearance-none rounded-full border-2 border-border bg-pop-cream [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-border [&::-webkit-slider-thumb]:bg-pop-coral"
             />
           </motion.div>
         ) : null}
@@ -43,10 +43,10 @@ export function AudioControl() {
         type="button"
         onClick={toggle}
         whileTap={{ scale: 0.92 }}
-        className={`flex h-12 w-12 items-center justify-center rounded-lg border backdrop-blur-2xl transition ${
+        className={`flex h-12 w-12 items-center justify-center rounded-lg border-[3px] border-border shadow-brutal transition hover:-translate-y-0.5 ${
           enabled
-            ? "border-primary/40 bg-primary/12 text-portal-terracotta-dark shadow-glow"
-            : "border-border bg-card/80 text-muted-foreground hover:border-primary/25 hover:text-foreground"
+            ? "bg-pop-lime text-pop-ink"
+            : "bg-card text-foreground hover:bg-pop-marigold"
         }`}
         aria-label={enabled ? "Mute ambient audio" : "Enable ambient audio"}
         aria-pressed={enabled}
@@ -54,9 +54,9 @@ export function AudioControl() {
         {enabled ? (
           <span className="relative">
             <Volume2 className="h-5 w-5" aria-hidden="true" />
-            <span className="absolute -right-1 -top-1 flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+            <span className="absolute -right-1.5 -top-1.5 flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pop-coral" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-border bg-pop-coral" />
             </span>
           </span>
         ) : (

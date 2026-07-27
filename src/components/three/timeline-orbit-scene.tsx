@@ -55,8 +55,8 @@ function TimelineBeacons({ quality }: { quality: ReturnType<typeof useRenderQual
             <mesh>
               <sphereGeometry args={[active ? 0.2 : 0.14, 32, 32]} />
               <meshPhysicalMaterial
-                color={active ? "#C96442" : "#A99A6B"}
-                emissive={active ? "#C96442" : "#A99A6B"}
+                color={active ? "#FF4D2E" : "#22E0E8"}
+                emissive={active ? "#FF4D2E" : "#22E0E8"}
                 emissiveIntensity={active ? 0.6 : 0.24}
                 roughness={0.3}
                 metalness={0.25}
@@ -64,12 +64,12 @@ function TimelineBeacons({ quality }: { quality: ReturnType<typeof useRenderQual
             </mesh>
             <mesh>
               <sphereGeometry args={[active ? 0.42 : 0.3, 24, 24]} />
-              <meshBasicMaterial color={active ? "#C96442" : "#A99A6B"} transparent opacity={active ? 0.14 : 0.07} />
+              <meshBasicMaterial color={active ? "#FF4D2E" : "#22E0E8"} transparent opacity={active ? 0.14 : 0.07} />
             </mesh>
             <Html center distanceFactor={8}>
               <span
                 className={`rounded-md border px-2 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md ${
-                  active ? "border-primary/60 bg-primary/14 text-foreground" : "border-border bg-card/80 text-muted-foreground"
+                  active ? "border-border bg-pop-cyan text-pop-ink shadow-brutal-sm" : "border-border bg-card text-foreground"
                 }`}
               >
                 {item.stage}
@@ -80,7 +80,7 @@ function TimelineBeacons({ quality }: { quality: ReturnType<typeof useRenderQual
       })}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[2.1, 0.006, 8, 180]} />
-        <meshBasicMaterial color="#A99A6B" transparent opacity={0.2} />
+        <meshBasicMaterial color="#22E0E8" transparent opacity={0.2} />
       </mesh>
       {quality.effectsEnabled ? (
         <Sparkles
@@ -88,7 +88,7 @@ function TimelineBeacons({ quality }: { quality: ReturnType<typeof useRenderQual
           scale={[5, 3, 3]}
           size={1.5}
           speed={0.24}
-          color="#D9A05B"
+          color="#FFC53D"
           opacity={0.18}
         />
       ) : null}
@@ -108,8 +108,8 @@ export function TimelineOrbitScene() {
         gl={{ antialias: quality.antialias, alpha: true, powerPreference: quality.powerPreference }}
       >
         <ambientLight intensity={0.62} />
-        <pointLight position={[3, 3, 3]} intensity={2.2} color="#C96442" />
-        <pointLight position={[-3, -1, 2]} intensity={1.2} color="#A99A6B" />
+        <pointLight position={[3, 3, 3]} intensity={2.2} color="#FF4D2E" />
+        <pointLight position={[-3, -1, 2]} intensity={1.2} color="#22E0E8" />
         <TimelineBeacons quality={quality} />
       </Canvas>
     </div>

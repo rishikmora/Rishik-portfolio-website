@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Sparkles, Stars } from "@react-three/drei";
+import { Float, Outlines, RoundedBox, Sparkles, Stars } from "@react-three/drei";
 import * as React from "react";
 import * as THREE from "three";
 import * as easing from "maath/easing";
@@ -75,11 +75,11 @@ function ParticleField({ count = 1800 }: { count?: number }) {
 
     const colorArray = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color("#C96442"),
-      new THREE.Color("#B5532F"),
-      new THREE.Color("#A99A6B"),
-      new THREE.Color("#D9A05B"),
-      new THREE.Color("#8A7B52"),
+      new THREE.Color("#FF4D2E"),
+      new THREE.Color("#FF2E93"),
+      new THREE.Color("#22E0E8"),
+      new THREE.Color("#FFC53D"),
+      new THREE.Color("#7A3CF0"),
     ];
 
     for (let i = 0; i < count; i += 1) {
@@ -150,7 +150,7 @@ function ConstellationWeb() {
 
   return (
     <lineSegments ref={lines} geometry={geometry}>
-      <lineBasicMaterial transparent opacity={0.1} color="#8A7B52" />
+      <lineBasicMaterial transparent opacity={0.1} color="#7A3CF0" />
     </lineSegments>
   );
 }
@@ -184,7 +184,7 @@ function ShootingStars() {
       {stars.map((star, index) => (
         <mesh key={`${star.x}-${index}`} rotation={[0, 0, -0.42]}>
           <boxGeometry args={[1.05, 0.012, 0.012]} />
-          <meshBasicMaterial color="#D9A05B" transparent opacity={0.4} />
+          <meshBasicMaterial color="#FFC53D" transparent opacity={0.4} />
         </mesh>
       ))}
     </group>
@@ -201,7 +201,7 @@ function OrbitingSatellites({ count = 5 }: { count?: number }) {
         tilt: (i / Math.max(count, 1)) * Math.PI,
         phase: i * 1.3,
         size: 0.04 + (i % 2) * 0.02,
-        color: i % 2 === 0 ? "#C96442" : "#A99A6B",
+        color: i % 2 === 0 ? "#FF4D2E" : "#22E0E8",
       })),
     [count],
   );
@@ -231,10 +231,98 @@ function OrbitingSatellites({ count = 5 }: { count?: number }) {
   );
 }
 
+// Chunky candy solids with thick ink outlines — the 3D counterpart to the
+// neo-brutalist surfaces in the DOM. Toon shading keeps them friendly and flat
+// rather than glossy, and inverted-hull Outlines give a real cartoon edge that
+// (unlike line width) renders consistently across platforms.
+const CHUNKY_SHAPES = [
+  { kind: "box", position: [-4.6, 1.9, -4.4], scale: 0.62, color: "#C7FF3D", speed: 1.1 },
+  { kind: "torus", position: [4.9, 2.3, -5.2], scale: 0.58, color: "#22E0E8", speed: 1.4 },
+  { kind: "ico", position: [-5.4, -1.9, -5.8], scale: 0.66, color: "#FF2E93", speed: 0.9 },
+  { kind: "cone", position: [5.3, -2.2, -4.8], scale: 0.6, color: "#FFC53D", speed: 1.25 },
+  { kind: "knot", position: [-1.9, 3.1, -7.2], scale: 0.42, color: "#7A3CF0", speed: 1.55 },
+  { kind: "capsule", position: [2.4, -3.2, -6.4], scale: 0.5, color: "#FF4D2E", speed: 1.05 },
+  { kind: "octa", position: [0.4, 3.6, -8.4], scale: 0.54, color: "#FF8A3D", speed: 1.35 },
+] as const;
+
+function ChunkyShape({
+  shape,
+  reducedMotion,
+}: {
+  shape: (typeof CHUNKY_SHAPES)[number];
+  reducedMotion: boolean;
+}) {
+  const mesh = React.useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    if (!mesh.current || reducedMotion) return;
+    const t = clock.elapsedTime * 0.24 * shape.speed;
+    mesh.current.rotation.x = t;
+    mesh.current.rotation.y = t * 0.8;
+  });
+
+  const geometry = () => {
+    switch (shape.kind) {
+      case "torus":
+        return <torusGeometry args={[0.7, 0.3, 20, 36]} />;
+      case "ico":
+        return <icosahedronGeometry args={[0.8, 0]} />;
+      case "cone":
+        return <coneGeometry args={[0.7, 1.2, 7]} />;
+      case "knot":
+        return <torusKnotGeometry args={[0.6, 0.22, 72, 12]} />;
+      case "capsule":
+        return <capsuleGeometry args={[0.42, 0.7, 6, 14]} />;
+      case "octa":
+        return <octahedronGeometry args={[0.85, 0]} />;
+      default:
+        return null;
+    }
+  };
+
+  const material = (
+    <meshToonMaterial color={shape.color} transparent opacity={0.92} />
+  );
+  const outline = <Outlines thickness={0.05} color="#14110D" />;
+
+  return (
+    <Float
+      speed={reducedMotion ? 0 : 1.5 * shape.speed}
+      rotationIntensity={reducedMotion ? 0 : 0.5}
+      floatIntensity={reducedMotion ? 0 : 1.1}
+      position={shape.position as unknown as [number, number, number]}
+    >
+      {/* RoundedBox needs its own element, so boxes take a separate branch. */}
+      {shape.kind === "box" ? (
+        <RoundedBox ref={mesh} args={[1.2, 1.2, 1.2]} radius={0.18} smoothness={4} scale={shape.scale}>
+          {material}
+          {outline}
+        </RoundedBox>
+      ) : (
+        <mesh ref={mesh} scale={shape.scale}>
+          {geometry()}
+          {material}
+          {outline}
+        </mesh>
+      )}
+    </Float>
+  );
+}
+
+function ChunkyShapes({ count, reducedMotion }: { count: number; reducedMotion: boolean }) {
+  return (
+    <group>
+      {CHUNKY_SHAPES.slice(0, count).map((shape) => (
+        <ChunkyShape key={shape.kind} shape={shape} reducedMotion={reducedMotion} />
+      ))}
+    </group>
+  );
+}
+
 function EnergyPulses() {
   const rings = React.useRef<THREE.Group>(null);
   const data = React.useMemo(
-    () => Array.from({ length: 3 }, (_, i) => ({ delay: i * 2.2, color: i === 1 ? "#A99A6B" : "#C96442" })),
+    () => Array.from({ length: 3 }, (_, i) => ({ delay: i * 2.2, color: i === 1 ? "#22E0E8" : "#FF4D2E" })),
     [],
   );
 
@@ -308,6 +396,7 @@ export function UniverseScene() {
           sparkles: 14,
           stars: 200,
           satellites: 3,
+          chunkyShapes: 3,
           showAurora: false,
           showPulses: false,
           dpr: [1, 1.3] as [number, number],
@@ -319,6 +408,7 @@ export function UniverseScene() {
           sparkles: 24,
           stars: 340,
           satellites: 4,
+          chunkyShapes: 5,
           showAurora: true,
           showPulses: true,
           dpr: [1, 1.5] as [number, number],
@@ -330,6 +420,7 @@ export function UniverseScene() {
           sparkles: 40,
           stars: 550,
           satellites: 5,
+          chunkyShapes: 7,
           showAurora: true,
           showPulses: true,
           dpr: [1, 1.8] as [number, number],
@@ -351,23 +442,24 @@ export function UniverseScene() {
           powerPreference: tier === "low" ? "low-power" : "high-performance",
         }}
       >
-        <color attach="background" args={["#F7F4EC"]} />
-        <fog attach="fog" args={["#F7F4EC", 7, 26]} />
+        <color attach="background" args={["#FFF3D6"]} />
+        <fog attach="fog" args={["#FFF3D6", 7, 26]} />
         <ambientLight intensity={0.62} />
-        <pointLight position={[3, 3, 4]} intensity={1.4} color="#C96442" />
-        <pointLight position={[-4, -2, 3]} intensity={1} color="#A99A6B" />
+        <pointLight position={[3, 3, 4]} intensity={1.4} color="#FF4D2E" />
+        <pointLight position={[-4, -2, 3]} intensity={1} color="#22E0E8" />
         {settings.showAurora ? <AuroraVeil /> : null}
         <ParticleField count={settings.particles} />
         <ConstellationWeb />
         {!reducedMotion ? <ShootingStars /> : null}
         <OrbitingSatellites count={settings.satellites} />
+        <ChunkyShapes count={settings.chunkyShapes} reducedMotion={reducedMotion} />
         {settings.showPulses && !reducedMotion ? <EnergyPulses /> : null}
         <Sparkles
           count={settings.sparkles}
           scale={[12, 6, 8]}
           size={1.8}
           speed={reducedMotion ? 0 : 0.22}
-          color="#D9A05B"
+          color="#FFC53D"
           opacity={0.2}
         />
         <Stars

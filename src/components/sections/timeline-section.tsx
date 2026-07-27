@@ -16,6 +16,16 @@ const TimelineOrbitScene = dynamic(
   },
 );
 
+// Cycled per journey step so each card carries its own accent.
+const stepStyles = [
+  { tint: "bg-pop-coral", tilt: "-rotate-1" },
+  { tint: "bg-pop-marigold", tilt: "rotate-1" },
+  { tint: "bg-pop-lime", tilt: "-rotate-1" },
+  { tint: "bg-pop-cyan", tilt: "rotate-1" },
+  { tint: "bg-pop-pink", tilt: "-rotate-2" },
+  { tint: "bg-pop-violet", tilt: "rotate-1" },
+];
+
 export function TimelineSection() {
   const rootRef = React.useRef<HTMLElement>(null);
 
@@ -52,31 +62,44 @@ export function TimelineSection() {
           title="A scroll-driven journey from CSE fundamentals to AI-native systems."
           description="The path now follows the resume directly: education, full stack depth, Hexart internship work, project ownership, AI systems, and founder-grade ambition."
           align="center"
+          tone="cyan"
         />
         <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="sticky top-28 min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-glow backdrop-blur-xl max-lg:static">
+          <div className="sticky top-28 min-w-0 overflow-hidden rounded-lg border-[3px] border-border bg-card shadow-brutal-lg max-lg:static">
             <TimelineOrbitScene />
           </div>
           <div className="relative">
-            <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-primary via-portal-sand to-transparent" aria-hidden="true" />
-            <div className="space-y-5 pl-10">
-              {journey.map((item, index) => (
-                <motion.article
-                  key={item.stage}
-                  className="timeline-card rounded-lg border border-border bg-card p-5 backdrop-blur-xl"
-                  whileHover={{ y: -4, rotateX: 2, rotateY: -2 }}
-                  transition={{ type: "spring", stiffness: 240, damping: 22 }}
-                >
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-md border border-primary/30 bg-primary/10 font-display text-sm font-bold text-portal-terracotta-dark">
+            {/* Chunky outlined spine instead of a hairline gradient. */}
+            <div
+              className="absolute left-3 top-0 h-full w-2.5 rounded-full border-[3px] border-border rainbow-bar"
+              aria-hidden="true"
+            />
+            <div className="space-y-6 pl-12">
+              {journey.map((item, index) => {
+                const step = stepStyles[index % stepStyles.length];
+                return (
+                  <motion.article
+                    key={item.stage}
+                    className={`timeline-card relative rounded-lg border-[3px] border-border bg-card p-5 shadow-brutal-lg ${step.tilt}`}
+                    whileHover={{ y: -6, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 240, damping: 22 }}
+                  >
+                    {/* Numbered node sitting on the spine. */}
+                    <span
+                      className={`absolute -left-[2.55rem] top-5 flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-border font-display text-sm font-bold text-pop-ink shadow-brutal-sm ${step.tint}`}
+                    >
                       {index + 1}
                     </span>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-portal-terracotta-dark">{item.stage}</p>
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-normal text-foreground">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
-                </motion.article>
-              ))}
+                    <p
+                      className={`inline-block rounded-full border-[3px] border-border px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-pop-ink ${step.tint}`}
+                    >
+                      {item.stage}
+                    </p>
+                    <h3 className="mt-3 font-display text-2xl font-bold text-foreground">{item.title}</h3>
+                    <p className="mt-3 text-sm font-medium leading-6 text-muted-foreground">{item.description}</p>
+                  </motion.article>
+                );
+              })}
             </div>
           </div>
         </div>
