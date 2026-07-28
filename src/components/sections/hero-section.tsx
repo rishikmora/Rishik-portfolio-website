@@ -40,17 +40,22 @@ export function HeroSection() {
   const y = useTransform(scrollYProgress, [0, 0.25], [0, 120]);
   const opacity = useTransform(scrollYProgress, [0, 0.22], [1, 0]);
 
+  // z-20 matters: `scene-3d` sets a perspective, which opens a stacking
+  // context. Without an explicit z-index the whole hero paints *under* the
+  // fixed multiply grain on body::after, greying out the largest type on the
+  // page. Other sections escape it via .section-shell's z-10.
   return (
     <section
       id="top"
-      className="scene-3d relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-24 pt-32"
+      className="scene-3d relative z-20 flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pb-24 pt-32"
     >
-      {/* Decorative candy shapes floating behind the content. */}
+      {/* Decorative candy shapes floating behind the content — kept faint and
+          pushed to the edges so they frame the type instead of crowding it. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute left-[5%] top-[16%] h-24 w-24 animate-float rounded-full border-[3px] border-border bg-pop-lime opacity-80" />
-        <div className="absolute right-[7%] top-[24%] h-16 w-16 animate-bounce-soft rounded-md border-[3px] border-border bg-pop-cyan opacity-80" />
-        <div className="absolute bottom-[20%] left-[10%] h-14 w-14 animate-wobble border-[3px] border-border bg-pop-pink" />
-        <div className="absolute bottom-[26%] right-[12%] h-20 w-20 animate-spin-slow border-[3px] border-border bg-pop-marigold" />
+        <div className="absolute left-[3%] top-[14%] h-20 w-20 animate-float rounded-full border-[3px] border-border bg-pop-lime opacity-45" />
+        <div className="absolute right-[5%] top-[22%] h-14 w-14 animate-bounce-soft rounded-md border-[3px] border-border bg-pop-cyan opacity-45" />
+        <div className="absolute bottom-[18%] left-[6%] h-12 w-12 animate-wobble border-[3px] border-border bg-pop-pink opacity-45" />
+        <div className="absolute bottom-[24%] right-[8%] h-16 w-16 animate-spin-slow border-[3px] border-border bg-pop-marigold opacity-45" />
       </div>
 
       <motion.div

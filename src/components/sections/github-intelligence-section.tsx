@@ -3,7 +3,8 @@
 import * as React from "react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { GitFork, Github, Star, Users, Activity, ArrowUpRight } from "lucide-react";
-import { SectionHeading } from "@/components/section-heading";
+import { SectionHeading, SubHeading } from "@/components/section-heading";
+import { AIDashboardPanels } from "@/components/sections/ai-dashboard-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useHoverSound } from "@/components/audio/audio-provider";
@@ -312,6 +313,15 @@ export function GithubIntelligenceSection() {
               : null}
           </div>
         </motion.div>
+
+        {/* Second beat of the same chapter: the same story as a cockpit view. */}
+        <SubHeading
+          eyebrow="AI Command Center"
+          title="The same numbers, read as an operations cockpit."
+          description="Repositories, annotated ML data, model improvement, users, agent systems, and deployment readiness — rolled up into the metrics a team would actually watch."
+          align="center"
+        />
+        <AIDashboardPanels />
       </div>
     </section>
   );

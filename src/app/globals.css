@@ -18,7 +18,7 @@
   --secondary: 182 81% 52%;
   --secondary-foreground: 34 21% 6%;
   --muted: 45 62% 87%;
-  --muted-foreground: 40 14% 32%;
+  --muted-foreground: 40 18% 24%;
   --accent: 77 100% 62%;
   --accent-foreground: 34 21% 6%;
   --border: 34 21% 6%;
@@ -50,26 +50,29 @@ body {
   overflow-x: hidden;
   overscroll-behavior-y: none;
   -webkit-text-size-adjust: 100%;
+  /* Colour washes are kept low so type always wins over the backdrop. */
   background:
-    radial-gradient(circle at 18% -8%, rgba(255, 77, 46, 0.22), transparent 30rem),
-    radial-gradient(circle at 88% 6%, rgba(34, 224, 232, 0.24), transparent 28rem),
-    radial-gradient(circle at 70% 55%, rgba(255, 46, 147, 0.14), transparent 32rem),
-    radial-gradient(circle at 10% 88%, rgba(199, 255, 61, 0.22), transparent 30rem),
-    linear-gradient(180deg, #fff7e2 0%, #fff3d6 45%, #ffeccb 100%);
+    radial-gradient(circle at 18% -8%, rgba(255, 77, 46, 0.13), transparent 30rem),
+    radial-gradient(circle at 88% 6%, rgba(34, 224, 232, 0.14), transparent 28rem),
+    radial-gradient(circle at 70% 55%, rgba(255, 46, 147, 0.08), transparent 32rem),
+    radial-gradient(circle at 10% 88%, rgba(199, 255, 61, 0.13), transparent 30rem),
+    linear-gradient(180deg, #fff9e9 0%, #fff5dd 45%, #fff0d2 100%);
   color: hsl(var(--foreground));
   font-feature-settings: "ss01", "ss03";
 }
 
-/* Fixed grain + halftone dots over everything — the maximalist texture layer. */
+/* Fixed grain + halftone dots — the maximalist texture layer. Deliberately
+   faint: it is a paper texture, not a screen over the copy. Sections sit at
+   z-index 10 (see .section-shell) so they render above it. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.5;
-  background-image: radial-gradient(rgba(20, 17, 13, 0.14) 1px, transparent 1.2px);
-  background-size: 16px 16px;
+  opacity: 0.24;
+  background-image: radial-gradient(rgba(20, 17, 13, 0.12) 1px, transparent 1.2px);
+  background-size: 18px 18px;
   mix-blend-mode: multiply;
 }
 
@@ -175,17 +178,42 @@ canvas {
     animation: shimmer 9s linear infinite;
   }
 
-  /* Outlined display type — pure Y2K poster energy. */
+  /* Outlined display type — pure Y2K poster energy. The hard ink drop behind
+     the letterform is what keeps a hollow fill legible on cream paper; without
+     it the word reads at ~1:1 against the background. */
   .text-outline {
     color: hsl(var(--card));
-    -webkit-text-stroke: 3px var(--ink);
+    -webkit-text-stroke: 4px var(--ink);
     paint-order: stroke fill;
+    text-shadow:
+      4px 4px 0 var(--ink),
+      8px 8px 0 var(--coral);
   }
 
+  /* Coral display type only clears 3:1 on its own, so it gets an ink stroke
+     for weight plus the stacked drop shadow. */
   .text-shadow-pop {
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
     text-shadow:
-      3px 3px 0 var(--ink),
-      6px 6px 0 rgba(255, 77, 46, 0.35);
+      4px 4px 0 var(--ink),
+      8px 8px 0 rgba(122, 60, 240, 0.55);
+  }
+
+  @media (max-width: 640px) {
+    .text-outline {
+      -webkit-text-stroke-width: 2.5px;
+      text-shadow:
+        3px 3px 0 var(--ink),
+        5px 5px 0 var(--coral);
+    }
+
+    .text-shadow-pop {
+      -webkit-text-stroke-width: 1.5px;
+      text-shadow:
+        3px 3px 0 var(--ink),
+        5px 5px 0 rgba(122, 60, 240, 0.55);
+    }
   }
 
   .fluid-display {
@@ -211,15 +239,15 @@ canvas {
     background-image:
       linear-gradient(
         45deg,
-        rgba(20, 17, 13, 0.09) 25%,
+        rgba(20, 17, 13, 0.05) 25%,
         transparent 25% 75%,
-        rgba(20, 17, 13, 0.09) 75%
+        rgba(20, 17, 13, 0.05) 75%
       ),
       linear-gradient(
         45deg,
-        rgba(20, 17, 13, 0.09) 25%,
+        rgba(20, 17, 13, 0.05) 25%,
         transparent 25% 75%,
-        rgba(20, 17, 13, 0.09) 75%
+        rgba(20, 17, 13, 0.05) 75%
       );
     background-size: 28px 28px;
     background-position:
@@ -231,14 +259,14 @@ canvas {
   .pattern-stripes {
     background-image: repeating-linear-gradient(
       45deg,
-      rgba(20, 17, 13, 0.12) 0 8px,
+      rgba(20, 17, 13, 0.07) 0 8px,
       transparent 8px 16px
     );
   }
 
   .pattern-dots {
-    background-image: radial-gradient(rgba(20, 17, 13, 0.22) 2px, transparent 2.2px);
-    background-size: 16px 16px;
+    background-image: radial-gradient(rgba(20, 17, 13, 0.12) 2px, transparent 2.2px);
+    background-size: 18px 18px;
   }
 
   .rainbow-bar {

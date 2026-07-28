@@ -5,7 +5,8 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SectionHeading } from "@/components/section-heading";
+import { SectionHeading, SubHeading } from "@/components/section-heading";
+import { AchievementsGrid } from "@/components/sections/achievements-section";
 import { journey } from "@/lib/data";
 
 const TimelineOrbitScene = dynamic(
@@ -17,13 +18,15 @@ const TimelineOrbitScene = dynamic(
 );
 
 // Cycled per journey step so each card carries its own accent.
+// `ink` is carried per-step because violet is too dark to take ink text at
+// this size — it needs the paper foreground to stay readable.
 const stepStyles = [
-  { tint: "bg-pop-coral", tilt: "-rotate-1" },
-  { tint: "bg-pop-marigold", tilt: "rotate-1" },
-  { tint: "bg-pop-lime", tilt: "-rotate-1" },
-  { tint: "bg-pop-cyan", tilt: "rotate-1" },
-  { tint: "bg-pop-pink", tilt: "-rotate-2" },
-  { tint: "bg-pop-violet", tilt: "rotate-1" },
+  { tint: "bg-pop-coral", ink: "text-pop-ink", tilt: "-rotate-1" },
+  { tint: "bg-pop-marigold", ink: "text-pop-ink", tilt: "rotate-1" },
+  { tint: "bg-pop-lime", ink: "text-pop-ink", tilt: "-rotate-1" },
+  { tint: "bg-pop-cyan", ink: "text-pop-ink", tilt: "rotate-1" },
+  { tint: "bg-pop-pink", ink: "text-pop-ink", tilt: "-rotate-2" },
+  { tint: "bg-pop-violet", ink: "text-pop-paper", tilt: "rotate-1" },
 ];
 
 export function TimelineSection() {
@@ -58,9 +61,9 @@ export function TimelineSection() {
     <section id="timeline" ref={rootRef} className="section-shell">
       <div className="container mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Experience Timeline"
-          title="A scroll-driven journey from CSE fundamentals to AI-native systems."
-          description="The path now follows the resume directly: education, full stack depth, Hexart internship work, project ownership, AI systems, and founder-grade ambition."
+          eyebrow="Journey & Proof"
+          title="From CSE fundamentals to AI-native systems — and the proof behind it."
+          description="The path follows the resume directly: education, full stack depth, Hexart internship work, project ownership, and AI systems — each stage backed by the achievements below."
           align="center"
           tone="cyan"
         />
@@ -91,7 +94,7 @@ export function TimelineSection() {
                       {index + 1}
                     </span>
                     <p
-                      className={`inline-block rounded-full border-[3px] border-border px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-pop-ink ${step.tint}`}
+                      className={`inline-block rounded-full border-[3px] border-border px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-[0.16em] ${step.ink} ${step.tint}`}
                     >
                       {item.stage}
                     </p>
@@ -103,6 +106,15 @@ export function TimelineSection() {
             </div>
           </div>
         </div>
+
+        {/* Second beat of the same chapter: the proof points behind the path. */}
+        <SubHeading
+          eyebrow="Achievement Showcase"
+          title="Signals of leadership, execution, and technical range."
+          description="Resume-backed proof points: internship ownership, CSE fundamentals, agent systems, LLM evals, compiler engineering, and a fast-growing public GitHub body of work."
+          align="center"
+        />
+        <AchievementsGrid />
       </div>
     </section>
   );

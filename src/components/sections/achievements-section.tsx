@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
-import { SectionHeading } from "@/components/section-heading";
 import { achievements } from "@/lib/data";
 
 function AchievementCard({ item, index }: { item: (typeof achievements)[number]; index: number }) {
@@ -43,23 +42,19 @@ function AchievementCard({ item, index }: { item: (typeof achievements)[number];
   );
 }
 
-export function AchievementsSection() {
+/**
+ * Body only — no <section>, no heading, no scroll anchor.
+ *
+ * Achievements used to be their own chapter but they are proof for the
+ * journey, not a separate story, so TimelineSection now renders this inline
+ * under a SubHeading.
+ */
+export function AchievementsGrid() {
   return (
-    <section id="achievements" className="section-shell">
-      <div className="container mx-auto max-w-7xl">
-        <SectionHeading
-          eyebrow="Achievement Showcase"
-          title="Signals of leadership, execution, and technical range."
-          description="These are the resume-backed proof points: internship ownership, CSE fundamentals, agent systems, LLM evals, compiler engineering, and a fast-growing public GitHub body of work."
-          align="center"
-          tone="violet"
-        />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {achievements.map((item, index) => (
-            <AchievementCard key={item.title} item={item} index={index} />
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {achievements.map((item, index) => (
+        <AchievementCard key={item.title} item={item} index={index} />
+      ))}
+    </div>
   );
 }

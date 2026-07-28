@@ -39,10 +39,11 @@ export function SectionHeading({
         className,
       )}
     >
-      {/* Loud blob behind the heading. */}
+      {/* Accent blob behind the heading — sits on its own layer below the type
+          so it tints the corner rather than competing with the words. */}
       <div
         className={cn(
-          "pointer-events-none absolute -top-10 h-28 w-28 rounded-full border-[3px] border-border opacity-70",
+          "pointer-events-none absolute -top-10 -z-10 h-24 w-24 rounded-full border-[3px] border-border opacity-35",
           t.blob,
           align === "center" ? "left-1/2 -translate-x-1/2" : "-left-6",
         )}
@@ -70,6 +71,55 @@ export function SectionHeading({
       <p className="fluid-sub relative mt-5 font-medium leading-7 text-muted-foreground">
         {description}
       </p>
+    </div>
+  );
+}
+
+/**
+ * Second-tier heading for the back half of a merged section.
+ *
+ * Sections were consolidated (journey+achievements, github+dashboard,
+ * hire+testimonials) so a recruiter scans fewer chapters. This keeps the two
+ * halves legible as separate ideas without minting a new scroll anchor: the
+ * dashed rule reads as "still the same chapter, next beat".
+ */
+export function SubHeading({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  className,
+}: {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative mb-8 mt-16 border-t-[3px] border-dashed border-border pt-10",
+        align === "center" ? "text-center" : "text-left",
+        className,
+      )}
+    >
+      <div className={cn("flex", align === "center" ? "justify-center" : "justify-start")}>
+        <Badge variant="muted" className="mb-4">
+          {eyebrow}
+        </Badge>
+      </div>
+      <h3 className="font-display text-2xl font-bold text-foreground sm:text-3xl">{title}</h3>
+      {description ? (
+        <p
+          className={cn(
+            "mt-3 max-w-2xl text-sm font-medium leading-6 text-muted-foreground sm:text-base",
+            align === "center" && "mx-auto",
+          )}
+        >
+          {description}
+        </p>
+      ) : null}
     </div>
   );
 }

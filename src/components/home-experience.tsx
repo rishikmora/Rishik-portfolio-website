@@ -14,10 +14,7 @@ import { SkillsSection } from "@/components/sections/skills-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { GithubIntelligenceSection } from "@/components/sections/github-intelligence-section";
 import { TimelineSection } from "@/components/sections/timeline-section";
-import { AchievementsSection } from "@/components/sections/achievements-section";
-import { AIDashboardSection } from "@/components/sections/ai-dashboard-section";
 import { WhyHireSection } from "@/components/sections/why-hire-section";
-import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { Footer } from "@/components/sections/footer";
 import { AIAssistantWidget } from "@/components/sections/ai-assistant-widget";
@@ -63,23 +60,19 @@ export function HomeExperience() {
             separator="◆"
             speed={34}
           />
-          {/* Chapter V — Live GitHub Intelligence */}
+          {/* Chapter V — Live GitHub Intelligence (absorbs the AI command
+              center dashboard as its second beat) */}
           <GithubIntelligenceSection />
-          {/* Chapter VI — Experience Timeline */}
+          {/* Chapter VI — Journey & Proof (absorbs the achievement showcase) */}
           <TimelineSection />
-          {/* Achievement Command Center */}
-          <AchievementsSection />
-          {/* AI Command Center dashboard */}
-          <AIDashboardSection />
           <Marquee
             items={["Hire Rishik", "Available Now", "Let's Talk", "AI × Full Stack"]}
             className="-rotate-1 scale-105 bg-pop-violet text-pop-paper"
             separator="★"
             speed={26}
           />
-          {/* Chapter VII — Why Hire (recruiter conversion) */}
+          {/* Chapter VII — Why Hire (absorbs testimonials, closes on the CTA) */}
           <WhyHireSection />
-          <TestimonialsSection />
           {/* Chapter VIII — Contact Portal */}
           <ContactSection />
         </main>

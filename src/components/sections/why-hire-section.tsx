@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   Send,
 } from "lucide-react";
-import { SectionHeading } from "@/components/section-heading";
+import { SectionHeading, SubHeading } from "@/components/section-heading";
+import { TestimonialsGrid } from "@/components/sections/testimonials-section";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/effects/magnetic";
 import { useHoverSound, useAudio } from "@/components/audio/audio-provider";
@@ -157,7 +158,16 @@ export function WhyHireSection() {
           ))}
         </div>
 
-        {/* CTA */}
+        {/* Second beat of the same chapter: supporting signal cards. */}
+        <SubHeading
+          eyebrow="Signal Cards"
+          title="What collaborators would point to first."
+          description="Until named endorsements are in place, these frame the observable strengths from the resume and public GitHub work."
+          align="center"
+        />
+        <TestimonialsGrid />
+
+        {/* CTA closes the whole hire case — reasons, signals, then the ask. */}
         <motion.div
           className="relative mt-8 overflow-hidden rounded-2xl border-[3px] border-border bg-pop-violet p-8 text-center text-pop-paper shadow-brutal-xl"
           initial={{ opacity: 0, y: 24 }}
