@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, Bot, Download, Loader2, Sparkles, X } from "lucide-react";
+import { ArrowUp, Bot, Download, Loader2, Mic, MicOff, Sparkles, X } from "lucide-react";
 import { SUGGESTED_PROMPTS, offlineAnswer, RESUME_URL } from "@/lib/knowledge";
 import { useAudio } from "@/components/audio/audio-provider";
+import { useVoice } from "@/components/audio/voice-provider";
 
 type Msg = { id: string; role: "user" | "assistant"; content: string };
 
@@ -17,6 +18,8 @@ function uid() {
 
 export function AIAssistantWidget() {
   const { play } = useAudio();
+  const { voiceEnabled, sttSupported, status, speak, startListening, stopListening } = useVoice();
+  const listening = status === "listening";
   const [open, setOpen] = React.useState(false);
   const [messages, setMessages] = React.useState<Msg[]>([
     { id: "greeting", role: "assistant", content: GREETING },
@@ -56,6 +59,10 @@ export function AIAssistantWidget() {
       setInput("");
       setStreaming(true);
 
+      // Mirror of the streamed reply, kept locally so it can be spoken once the
+      // response is complete (reading state back out would race the stream).
+      let reply = "";
+
       const setAssistant = (updater: (prev: string) => string) =>
         setMessages((prev) =>
           prev.map((m) => (m.id === assistantId ? { ...m, content: updater(m.content) } : m)),
@@ -63,6 +70,7 @@ export function AIAssistantWidget() {
 
       const typeOut = async (text: string) => {
         // Smoothly reveal fallback text so it feels live too.
+        reply = text;
         const words = text.split(" ");
         for (let i = 0; i < words.length; i += 1) {
           setAssistant((prev) => (prev ? prev + " " : "") + words[i]);
@@ -105,6 +113,7 @@ export function AIAssistantWidget() {
             try {
               const text = JSON.parse(data) as string;
               got = true;
+              reply += text;
               setAssistant((prev) => prev + text);
               scrollToBottom();
             } catch {
@@ -119,10 +128,11 @@ export function AIAssistantWidget() {
         await typeOut(offlineAnswer(q));
       } finally {
         setStreaming(false);
+        if (voiceEnabled) speak(reply);
         requestAnimationFrame(() => inputRef.current?.focus());
       }
     },
-    [messages, streaming, play, scrollToBottom],
+    [messages, streaming, play, scrollToBottom, voiceEnabled, speak],
   );
 
   const toggleOpen = () => {
@@ -224,10 +234,39 @@ export function AIAssistantWidget() {
                     }
                   }}
                   rows={1}
-                  placeholder="Ask anything about Rishik…"
+                  placeholder={listening ? "Listening…" : "Ask anything about Rishik…"}
                   className="max-h-24 flex-1 resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
                   aria-label="Message"
                 />
+
+                {/* Dictation. Chromium-only API, so the control is hidden rather
+                    than shown-and-broken everywhere else. */}
+                {sttSupported ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      listening
+                        ? stopListening()
+                        : startListening((transcript) => {
+                            setInput(transcript);
+                            void ask(transcript);
+                          })
+                    }
+                    disabled={streaming}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border text-foreground transition disabled:opacity-40 ${
+                      listening ? "bg-pop-cyan" : "bg-card hover:bg-pop-marigold"
+                    }`}
+                    aria-label={listening ? "Stop listening" : "Ask by voice"}
+                    aria-pressed={listening}
+                  >
+                    {listening ? (
+                      <MicOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Mic className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                ) : null}
+
                 <button
                   type="button"
                   onClick={() => ask(input)}

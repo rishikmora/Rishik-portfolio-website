@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProjectSimulations } from "@/components/simulations/project-simulations";
+import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { githubRepos, projects } from "@/lib/data";
 
 const ProjectUniverseScene = dynamic(
@@ -125,6 +126,16 @@ export function ProjectsSection() {
               </Button>
             </div>
           </motion.aside>
+        </div>
+
+        {/* Architecture for whichever planet is selected above. Keyed on the
+            title so switching projects re-runs the stagger animation. */}
+        <div className="mt-8">
+          <ArchitectureDiagram
+            key={selectedProject.title}
+            architecture={selectedProject.architecture}
+            title={selectedProject.title}
+          />
         </div>
 
         <div className="mt-8">

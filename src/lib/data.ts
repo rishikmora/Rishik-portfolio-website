@@ -89,11 +89,32 @@ export const skills = [
   },
 ];
 
+/** Palette slot for a diagram stage — maps to the pop-* Tailwind colours. */
+export type ArchTone = "coral" | "cyan" | "lime" | "marigold" | "pink" | "violet";
+
+/**
+ * One left-to-right stage of a system design diagram. Rendered as real text
+ * rather than an exported image so the diagrams stay searchable, translatable,
+ * legible at any zoom, and readable by screen readers.
+ */
+export type ArchLayer = {
+  stage: string;
+  tone: ArchTone;
+  nodes: string[];
+};
+
+export type Architecture = {
+  /** One-line framing of the data path, shown above the diagram. */
+  summary: string;
+  layers: ArchLayer[];
+};
+
 type Project = {
   title: string;
   tagline: string;
   description: string;
   stack: string[];
+  architecture: Architecture;
   metric: string;
   color: string;
   accent: string;
@@ -111,6 +132,16 @@ export const projects: Project[] = [
     description:
       "A ten-agent engineering org that plans, builds, reviews, tests, secures, and ships software with memory, GitHub integration, approval gates, and an operations dashboard.",
     stack: ["Python", "FastAPI", "Next.js", "Postgres", "Redis", "Docker"],
+    architecture: {
+      summary: "A task brief enters the console, fans out across the agent mesh, and only ships once an approval gate clears.",
+      layers: [
+        { stage: "Intake", tone: "coral", nodes: ["Next.js console", "Task brief"] },
+        { stage: "Orchestration", tone: "marigold", nodes: ["FastAPI orchestrator", "Approval gates"] },
+        { stage: "Agent mesh", tone: "violet", nodes: ["Planner", "Builder", "Reviewer", "Tester", "Security"] },
+        { stage: "State", tone: "cyan", nodes: ["Postgres memory", "Redis queue"] },
+        { stage: "Delivery", tone: "lime", nodes: ["GitHub integration", "Ops dashboard", "Docker runtime"] },
+      ],
+    },
     metric: "10 Agents",
     color: "#FF4D2E",
     accent: "#FFC53D",
@@ -122,6 +153,15 @@ export const projects: Project[] = [
     description:
       "A full compiler pipeline with lexer, recursive-descent parser, AST, SSA optimizations, graph-coloring register allocation, LLVM IR, bytecode VM, and x86-64 output.",
     stack: ["C++17", "SSA", "x86-64", "LLVM IR", "CI/CD"],
+    architecture: {
+      summary: "A classic three-stage compiler: source is lowered to SSA, optimized, register-allocated, then emitted to three separate targets.",
+      layers: [
+        { stage: "Front end", tone: "cyan", nodes: ["Source (.mini)", "Lexer", "Recursive-descent parser"] },
+        { stage: "Middle end", tone: "violet", nodes: ["AST", "SSA construction", "Optimization passes"] },
+        { stage: "Back end", tone: "marigold", nodes: ["Graph-colouring regalloc", "Instruction selection"] },
+        { stage: "Targets", tone: "coral", nodes: ["LLVM IR", "Bytecode VM", "x86-64"] },
+      ],
+    },
     metric: "Systems",
     color: "#22E0E8",
     accent: "#FF4D2E",
@@ -133,6 +173,15 @@ export const projects: Project[] = [
     description:
       "A real-time research assistant where planner, dual researchers, critic, skeptic, and synthesizer agents debate through SSE streams and surface confidence scores.",
     stack: ["React", "TypeScript", "FastAPI", "Python", "SSE"],
+    architecture: {
+      summary: "Six agents argue over a question in parallel; the debate is streamed to the client token-by-token over SSE rather than batched.",
+      layers: [
+        { stage: "Client", tone: "pink", nodes: ["React + TypeScript UI", "SSE subscriber"] },
+        { stage: "Gateway", tone: "coral", nodes: ["FastAPI stream server"] },
+        { stage: "Debate mesh", tone: "violet", nodes: ["Planner", "Researcher A", "Researcher B", "Critic", "Skeptic"] },
+        { stage: "Resolution", tone: "lime", nodes: ["Synthesizer", "Confidence scores"] },
+      ],
+    },
     metric: "6 Agents",
     color: "#FF2E93",
     accent: "#FF4D2E",
@@ -144,6 +193,15 @@ export const projects: Project[] = [
     description:
       "An eval platform for adversarial prompts, LLM-as-judge scoring, eight quality metrics, MLflow tracking, Streamlit dashboards, tests, and regression alerts.",
     stack: ["Python", "FastAPI", "Celery", "Redis", "FAISS", "MLflow"],
+    architecture: {
+      summary: "Eval suites are queued to Celery workers, scored by an LLM judge across eight metrics, and tracked in MLflow so regressions alert on the next run.",
+      layers: [
+        { stage: "Inputs", tone: "marigold", nodes: ["Prompt suites", "Adversarial set"] },
+        { stage: "Queue", tone: "coral", nodes: ["FastAPI API", "Celery workers", "Redis broker"] },
+        { stage: "Scoring", tone: "violet", nodes: ["LLM-as-judge", "8 quality metrics", "FAISS retrieval"] },
+        { stage: "Reporting", tone: "lime", nodes: ["MLflow tracking", "Streamlit dashboard", "Regression alerts"] },
+      ],
+    },
     metric: "8 Metrics",
     color: "#FFC53D",
     accent: "#FF2E93",
@@ -155,6 +213,15 @@ export const projects: Project[] = [
     description:
       "A seven-agent platform that analyzes GitHub profiles across architecture, code quality, security, career readiness, resume bullets, and interview questions.",
     stack: ["JavaScript", "Node.js", "Express", "Supabase", "Chart.js"],
+    architecture: {
+      summary: "A GitHub profile is crawled once, then scored in parallel by seven specialist agents whose findings are persisted and charted.",
+      layers: [
+        { stage: "Input", tone: "coral", nodes: ["GitHub profile", "Repo crawler"] },
+        { stage: "Service", tone: "marigold", nodes: ["Express API", "Rate-limit cache"] },
+        { stage: "Agents", tone: "violet", nodes: ["Architecture", "Code quality", "Security", "Career readiness", "Resume bullets", "Interview prep"] },
+        { stage: "Output", tone: "cyan", nodes: ["Supabase store", "Chart.js report"] },
+      ],
+    },
     metric: "7 Agents",
     color: "#FF8A3D",
     accent: "#C7FF3D",
@@ -167,6 +234,15 @@ export const projects: Project[] = [
     description:
       "A Hexart internship build integrating annotated training data, YOLOv8 inference, full stack workflows, and a REST API returning image results in under two seconds.",
     stack: ["YOLOv8", "Computer Vision", "REST API", "React", "FastAPI"],
+    architecture: {
+      summary: "An offline training loop produces the weights; the serving path keeps upload-to-detection under two seconds end to end.",
+      layers: [
+        { stage: "Data", tone: "lime", nodes: ["500+ annotated images", "Augmentation"] },
+        { stage: "Training", tone: "violet", nodes: ["YOLOv8 training", "Weight checkpoints"] },
+        { stage: "Serving", tone: "coral", nodes: ["FastAPI REST", "Inference under 2s"] },
+        { stage: "Client", tone: "cyan", nodes: ["React upload UI", "Detection overlay"] },
+      ],
+    },
     metric: "500+ Images",
     color: "#C7FF3D",
     accent: "#FF4D2E",
@@ -177,6 +253,15 @@ export const projects: Project[] = [
     description:
       "A deployed IPL auction experience from the public GitHub portfolio, built as a fast web interface for player comparison and franchise-style decision making.",
     stack: ["HTML", "JavaScript", "Vercel", "Sports Analytics"],
+    architecture: {
+      summary: "Fully client-side: the player dataset ships with the bundle, so auction state and budget maths run locally with no backend round trip.",
+      layers: [
+        { stage: "Data", tone: "marigold", nodes: ["Player dataset", "Role and rating index"] },
+        { stage: "Client", tone: "coral", nodes: ["HTML + JavaScript UI", "Comparison engine"] },
+        { stage: "Auction loop", tone: "pink", nodes: ["Bid state", "Franchise budget", "Squad constraints"] },
+        { stage: "Delivery", tone: "lime", nodes: ["Vercel static hosting"] },
+      ],
+    },
     metric: "Live Demo",
     color: "#FFC53D",
     accent: "#FF8A3D",
@@ -189,6 +274,15 @@ export const projects: Project[] = [
     description:
       "A Go-based distributed key-value store project showing systems thinking across storage primitives, reliability concerns, and backend architecture.",
     stack: ["Go", "Distributed Systems", "Storage", "Concurrency"],
+    architecture: {
+      summary: "Keys are hashed to a node, written through a log-structured engine, and replicated so a single node loss does not lose data.",
+      layers: [
+        { stage: "Client", tone: "cyan", nodes: ["Go client", "Get / Put / Delete API"] },
+        { stage: "Coordination", tone: "coral", nodes: ["Coordinator", "Consistent hashing"] },
+        { stage: "Nodes", tone: "violet", nodes: ["Node A", "Node B", "Node C"] },
+        { stage: "Storage", tone: "lime", nodes: ["Log-structured store", "Replication", "Compaction"] },
+      ],
+    },
     metric: "Go Systems",
     color: "#FF4D2E",
     accent: "#FFC53D",

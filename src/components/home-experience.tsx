@@ -6,6 +6,8 @@ import { CustomCursor } from "@/components/effects/custom-cursor";
 import { ScrollProgress } from "@/components/effects/scroll-progress";
 import { AudioProvider } from "@/components/audio/audio-provider";
 import { AudioControl } from "@/components/audio/audio-control";
+import { VoiceProvider } from "@/components/audio/voice-provider";
+import { VoiceHUD } from "@/components/audio/voice-hud";
 import { ChapterRail } from "@/components/sections/chapter-rail";
 import { SiteNav } from "@/components/sections/site-nav";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -31,55 +33,58 @@ const UniverseScene = dynamic(
 export function HomeExperience() {
   return (
     <AudioProvider>
-      <SmoothScrollProvider>
-        <ScrollProgress />
-        <CustomCursor />
-        <UniverseScene />
-        <SiteNav />
-        <ChapterRail />
-        <main className="relative z-10 overflow-hidden">
-          {/* Chapter I — Command Center */}
-          <HeroSection />
-          {/* Chapter II — Meet Rishik */}
-          <AboutSection />
-          {/* Ticker strips break up the chapters — a signature Y2K divider. */}
-          <Marquee
-            items={["Skills", "Stack", "Systems", "Shipped"]}
-            className="-rotate-1 scale-105 bg-pop-lime"
-            separator="●"
-            speed={30}
-          />
-          {/* Chapter III — Skill Galaxy */}
-          <SkillsSection />
-          {/* Chapter IV — Project Universe (now with interactive simulations) */}
-          <ProjectsSection />
-          <Marquee
-            items={["Real Code", "Real Users", "Real Metrics", "Open Source"]}
-            className="rotate-1 scale-105 bg-pop-pink"
-            reverse
-            separator="◆"
-            speed={34}
-          />
-          {/* Chapter V — Live GitHub Intelligence (absorbs the AI command
+      <VoiceProvider>
+        <SmoothScrollProvider>
+          <ScrollProgress />
+          <CustomCursor />
+          <UniverseScene />
+          <SiteNav />
+          <ChapterRail />
+          <main className="relative z-10 overflow-hidden">
+            {/* Chapter I — Command Center */}
+            <HeroSection />
+            {/* Chapter II — Meet Rishik */}
+            <AboutSection />
+            {/* Ticker strips break up the chapters — a signature Y2K divider. */}
+            <Marquee
+              items={["Skills", "Stack", "Systems", "Shipped"]}
+              className="-rotate-1 scale-105 bg-pop-lime"
+              separator="●"
+              speed={30}
+            />
+            {/* Chapter III — Skill Galaxy */}
+            <SkillsSection />
+            {/* Chapter IV — Project Universe (now with interactive simulations) */}
+            <ProjectsSection />
+            <Marquee
+              items={["Real Code", "Real Users", "Real Metrics", "Open Source"]}
+              className="rotate-1 scale-105 bg-pop-pink"
+              reverse
+              separator="◆"
+              speed={34}
+            />
+            {/* Chapter V — Live GitHub Intelligence (absorbs the AI command
               center dashboard as its second beat) */}
-          <GithubIntelligenceSection />
-          {/* Chapter VI — Journey & Proof (absorbs the achievement showcase) */}
-          <TimelineSection />
-          <Marquee
-            items={["Hire Rishik", "Available Now", "Let's Talk", "AI × Full Stack"]}
-            className="-rotate-1 scale-105 bg-pop-violet text-pop-paper"
-            separator="★"
-            speed={26}
-          />
-          {/* Chapter VII — Why Hire (absorbs testimonials, closes on the CTA) */}
-          <WhyHireSection />
-          {/* Chapter VIII — Contact Portal */}
-          <ContactSection />
-        </main>
-        <Footer />
-        <AIAssistantWidget />
-        <AudioControl />
-      </SmoothScrollProvider>
+            <GithubIntelligenceSection />
+            {/* Chapter VI — Journey & Proof (absorbs the achievement showcase) */}
+            <TimelineSection />
+            <Marquee
+              items={["Hire Rishik", "Available Now", "Let's Talk", "AI × Full Stack"]}
+              className="-rotate-1 scale-105 bg-pop-violet text-pop-paper"
+              separator="★"
+              speed={26}
+            />
+            {/* Chapter VII — Why Hire (absorbs testimonials, closes on the CTA) */}
+            <WhyHireSection />
+            {/* Chapter VIII — Contact Portal */}
+            <ContactSection />
+          </main>
+          <Footer />
+          <AIAssistantWidget />
+          <AudioControl />
+          <VoiceHUD />
+        </SmoothScrollProvider>
+      </VoiceProvider>
     </AudioProvider>
   );
 }
