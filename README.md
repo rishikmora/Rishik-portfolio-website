@@ -14,7 +14,7 @@ To build for production:
 
 ```bash
 npm run build
-npm run start
+npm run start 
 ```
 
 > Note: the build fetches Google Fonts (Inter + Space Grotesk) at build time, so it needs
